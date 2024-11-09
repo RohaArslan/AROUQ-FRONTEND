@@ -1,0 +1,66 @@
+import React from 'react';
+import {
+  createNavigationContainerRef,
+  NavigationContainer,
+  ParamListBase,
+} from '@react-navigation/native';
+import {CommonActions} from '@react-navigation/native';
+import {createStackNavigator} from '@react-navigation/stack';
+
+import SplashScreen from '../screens/SplashScreen';
+import DonateWelcomeScreen from '../screens/WelcomeScreen/DonateWelcomeScreen';
+import RequestWelcomeScreen from '../screens/WelcomeScreen/RequestWelcomeScreen';
+import TrackWelcomeScreen from '../screens/WelcomeScreen/TrackWelcomeScreen';
+import SignInScreen from '../screens/Authentication/SignInScreen';
+
+const Stack = createStackNavigator();
+
+export const navigationRef = createNavigationContainerRef<ParamListBase>();
+export function navigate(
+  name: keyof ParamListBase,
+  params?: ParamListBase[keyof ParamListBase],
+) {
+  if (navigationRef.isReady()) {
+    navigationRef.navigate(name, params);
+  }
+}
+
+export function replace(
+  name: keyof ParamListBase,
+  params?: ParamListBase[keyof ParamListBase],
+) {
+  if (navigationRef.isReady()) {
+    navigationRef.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{name, params}],
+      }),
+    );
+  }
+}
+const MainNavigator = () => {
+  return (
+    <NavigationContainer ref={navigationRef}>
+      <Stack.Navigator
+        initialRouteName="SplashScreen"
+        screenOptions={{headerShown: false}}>
+        <Stack.Screen name="SplashScreen" component={SplashScreen} />
+        <Stack.Screen
+          name="DonateWelcomeScreen"
+          component={DonateWelcomeScreen}
+        />
+        <Stack.Screen
+          name="RequestWelcomeScreen"
+          component={RequestWelcomeScreen}
+        />
+        <Stack.Screen
+          name="TrackWelcomeScreen"
+          component={TrackWelcomeScreen}
+        />
+        <Stack.Screen name="SignInScreen" component={SignInScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+};
+
+export default MainNavigator;
