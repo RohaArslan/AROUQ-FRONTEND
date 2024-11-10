@@ -11,6 +11,7 @@ export const lightTheme = {
     secondary: '#28A745',
     text: '#000',
     background: '#ffffff',
+    error: '#FF0000',
   },
 };
 
@@ -22,5 +23,6 @@ export const darkTheme = {
     secondary: '#FF0000',
     text: '#fff',
     background: '#0E1217',
+    error: '#FF0000',
   },
 };

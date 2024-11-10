@@ -4,5 +4,6 @@ export type CustomTheme = {
     background: string;
     text: string;
     secondary: string;
+    error: string;
   };
 };
