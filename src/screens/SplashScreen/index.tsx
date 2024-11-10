@@ -1,14 +1,17 @@
 import {Text, View} from 'react-native';
 import React from 'react';
 
-// import Images from '../../assets/images';
 import {styles} from './styles';
+import {useAppSelector} from '../../redux/store';
+import {darkTheme, lightTheme} from '../../theme/theme';
 
 const SplashScreen = () => {
+  const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
+  const style = styles(isDarkMode ? darkTheme : lightTheme);
+
   return (
-    <View style={styles.Container}>
-      {/* <Image style={styles.logoStyle} source={Images.logo} /> */}
-      <Text style={styles.title}>Urooq</Text>
+    <View style={style.Container}>
+      <Text style={style.title}>Urooq</Text>
     </View>
   );
 };
