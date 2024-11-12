@@ -8,7 +8,6 @@ import {useForm, Controller} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
 import {TextInput} from 'react-native-paper';
-import {Button, ButtonSize} from 'react-native-ui-lib';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import Fonts from '../../../styles/font';
@@ -118,14 +117,14 @@ const SignInScreen = () => {
           <Text style={style.forgotPassText}>Forgot Password?</Text>
         </View>
       </View>
-      <Button
+      {/* <Button
         label="Sign in"
         size={ButtonSize.large}
         backgroundColor={isDarkMode ? '#9C2A25' : '#9C2A25'}
         style={style.btnStyle}
         labelStyle={{padding: 7, fontWeight: '800', fontFamily: Fonts.poppins}}
         // onPress={() => navigation.replace('RequestWelcomeScreen')}
-      />
+      /> */}
       <Text style={style.noAccountText}>
         Don't have an account? <Text style={style.signUpText}>Sign up</Text>
       </Text>
