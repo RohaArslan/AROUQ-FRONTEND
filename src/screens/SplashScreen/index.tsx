@@ -11,7 +11,7 @@ const SplashScreen = () => {
 
   return (
     <View style={style.Container}>
-      <Text style={style.title}>Urooq</Text>
+      <Text style={style.title}>Arouq</Text>
     </View>
   );
 };

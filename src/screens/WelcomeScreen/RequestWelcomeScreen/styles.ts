@@ -39,6 +39,7 @@ export const styles = (theme: CustomTheme) =>
     btnStyle: {
       width: '90%',
       borderRadius: 8,
+      boxShadow: '0px 10px 20px 0px #CBD6FF',
     },
     textContainer: {
       display: 'flex',
