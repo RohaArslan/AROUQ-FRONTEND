@@ -6,6 +6,8 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {useNavigation} from '@react-navigation/native';
 import {useAppSelector} from '../../../redux/store';
 import {darkTheme, lightTheme} from '../../../theme/theme';
+import {Button} from 'react-native-paper';
+import Fonts from '../../../styles/font';
 
 const DonateWelcomeScreen = () => {
   const navigation = useNavigation<StackNavigationProp<any>>();
@@ -26,14 +28,19 @@ const DonateWelcomeScreen = () => {
             See local requests and offer help to those in need nearby.
           </Text>
         </View>
-        {/* <Button
-          label="Next"
-          size={ButtonSize.large}
-          backgroundColor={isDarkMode ? '#9C2A25' : '#9C2A25'}
-          style={style.btnStyle}
-          labelStyle={{padding: 7, fontWeight: '800'}}
+        <Button
           onPress={() => navigation.replace('RequestWelcomeScreen')}
-        /> */}
+          style={style.btnStyle}
+          buttonColor="#9C2A25"
+          labelStyle={{
+            padding: 7,
+            fontWeight: '800',
+            fontFamily: Fonts.poppins,
+            width: '100%',
+            color: 'white',
+          }}>
+          <Text>Next</Text>
+        </Button>
       </View>
     </>
   );

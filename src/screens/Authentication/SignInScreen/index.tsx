@@ -7,7 +7,7 @@ import {createStyle} from './styles';
 import {useForm, Controller} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
-import {TextInput} from 'react-native-paper';
+import {Button, TextInput} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import Fonts from '../../../styles/font';
@@ -43,7 +43,7 @@ const SignInScreen = () => {
     <View style={commonStyle.authContainer}>
       <View style={style.headerTextContainer}>
         <Text style={style.headerText}>
-          Welcome to <Text style={style.companyName}>UROOQ!</Text>
+          Welcome to <Text style={style.companyName}>Arouq!</Text>
         </Text>
         <Text style={style.headerDescription}>
           Enter your phone number and password to login
@@ -117,14 +117,18 @@ const SignInScreen = () => {
           <Text style={style.forgotPassText}>Forgot Password?</Text>
         </View>
       </View>
-      {/* <Button
-        label="Sign in"
-        size={ButtonSize.large}
-        backgroundColor={isDarkMode ? '#9C2A25' : '#9C2A25'}
+      <Button
         style={style.btnStyle}
-        labelStyle={{padding: 7, fontWeight: '800', fontFamily: Fonts.poppins}}
-        // onPress={() => navigation.replace('RequestWelcomeScreen')}
-      /> */}
+        buttonColor="#9C2A25"
+        labelStyle={{
+          padding: 7,
+          fontWeight: '800',
+          fontFamily: Fonts.poppins,
+          width: '100%',
+          color: 'white',
+        }}>
+        <Text>Sign in</Text>
+      </Button>
       <Text style={style.noAccountText}>
         Don't have an account? <Text style={style.signUpText}>Sign up</Text>
       </Text>
