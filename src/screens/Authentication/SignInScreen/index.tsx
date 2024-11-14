@@ -71,6 +71,7 @@ const SignInScreen = () => {
                   mode="outlined"
                   keyboardType="number-pad"
                   autoCapitalize="none"
+                  maxLength={11}
                   error={!!errors.phoneNumber}
                 />
               </>
@@ -91,6 +92,7 @@ const SignInScreen = () => {
                 <Text style={style.inputHeader}>Password</Text>
 
                 <TextInput
+                  secureTextEntry
                   outlineColor="transparent"
                   outlineStyle={{borderRadius: 10}}
                   style={{
@@ -102,7 +104,7 @@ const SignInScreen = () => {
                   value={value}
                   onChangeText={onChange}
                   mode="outlined"
-                  keyboardType="number-pad"
+                  keyboardType="default"
                   autoCapitalize="none"
                   error={!!errors.password}
                 />
