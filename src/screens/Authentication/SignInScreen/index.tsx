@@ -25,19 +25,22 @@ const SignInScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
   const style = createStyle(isDarkMode ? darkTheme : lightTheme);
-  // const navigation = useNavigation<StackNavigationProp<any>>();
+  const navigation = useNavigation<StackNavigationProp<any>>();
 
   const {
     control,
-    // handleSubmit,
+    handleSubmit,
     formState: {errors},
   } = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
   });
 
-  // const handleSignIn = async (values: {email: string; password: string}) => {
-  //   console.log(values);
-  // };
+  const handleSignIn = async (values: {
+    phoneNumber: string;
+    password: string;
+  }) => {
+    console.log(values);
+  };
 
   return (
     <View style={commonStyle.authContainer}>
@@ -116,10 +119,15 @@ const SignInScreen = () => {
               {errors.password.message as string}
             </Text>
           )}
-          <Text style={style.forgotPassText}>Forgot Password?</Text>
+          <Text
+            onPress={() => navigation.navigate('ForgotPasswordScreen')}
+            style={style.forgotPassText}>
+            Forgot Password?
+          </Text>
         </View>
       </View>
       <Button
+        onPress={handleSubmit(handleSignIn)}
         style={style.btnStyle}
         buttonColor="#9C2A25"
         labelStyle={{
