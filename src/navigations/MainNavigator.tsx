@@ -12,6 +12,9 @@ import DonateWelcomeScreen from '../screens/WelcomeScreen/DonateWelcomeScreen';
 import RequestWelcomeScreen from '../screens/WelcomeScreen/RequestWelcomeScreen';
 import TrackWelcomeScreen from '../screens/WelcomeScreen/TrackWelcomeScreen';
 import SignInScreen from '../screens/Authentication/SignInScreen';
+import ForgotPasswordScreen from '../screens/Authentication/ForgotPasswordScreen';
+import ResetPasswordScreen from '../screens/Authentication/ResetPasswordScreen';
+import NewPasswordScreen from '../screens/Authentication/NewPasswordScreen';
 
 const Stack = createStackNavigator();
 
@@ -58,6 +61,15 @@ const MainNavigator = () => {
           component={TrackWelcomeScreen}
         />
         <Stack.Screen name="SignInScreen" component={SignInScreen} />
+        <Stack.Screen
+          name="ForgotPasswordScreen"
+          component={ForgotPasswordScreen}
+        />
+        <Stack.Screen
+          name="ResetPasswordScreen"
+          component={ResetPasswordScreen}
+        />
+        <Stack.Screen name="NewPasswordScreen" component={NewPasswordScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
