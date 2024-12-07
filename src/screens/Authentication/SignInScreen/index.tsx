@@ -140,7 +140,12 @@ const SignInScreen = () => {
         <Text>Sign in</Text>
       </Button>
       <Text style={style.noAccountText}>
-        Don't have an account? <Text style={style.signUpText}>Sign up</Text>
+        Don't have an account?{' '}
+        <Text
+          onPress={() => navigation.navigate('SignUpScreen')}
+          style={style.signUpText}>
+          Sign up
+        </Text>
       </Text>
     </View>
   );
