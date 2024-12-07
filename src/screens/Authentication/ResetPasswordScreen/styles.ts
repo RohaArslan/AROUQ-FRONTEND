@@ -19,6 +19,7 @@ export const createStyle = (theme: CustomTheme) =>
       fontSize: 16,
     },
     error: {
+      textAlign: 'center',
       color: theme.colors.error,
     },
     resetPassContainer: {

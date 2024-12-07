@@ -7,12 +7,13 @@ import {createStyle} from './styles';
 import {useForm, Controller} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
-import {Button, TextInput} from 'react-native-paper';
+import {Button} from 'react-native-paper';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import ErrorToast from '../../../components/ErrorToast';
 import Fonts from '../../../styles/font';
 import {Toast} from 'react-native-toast-notifications';
+import CustomOTPInput from '../../../components/CustomOtp/CustomOtp';
 
 type VerificationType = {
   params: {
@@ -21,10 +22,7 @@ type VerificationType = {
 };
 
 const formSchema = z.object({
-  phoneNumber: z.string().optional(),
-  // .min(1, 'Phone number is required')
-  // .max(11, 'Please enter a valid phone number')
-  // .min(11, 'Please enter a valid phone number'),
+  otp: z.string().min(4, 'Please enter valid otp'),
 });
 
 const ResetPasswordScreen = () => {
@@ -74,37 +72,18 @@ const ResetPasswordScreen = () => {
         </View>
         <View style={{marginBottom: 34, marginTop: 54}}>
           <Controller
-            name="phoneNumber"
+            name="otp"
             control={control}
-            render={({field: {onChange, value}}) => (
-              // <TextInput
-              //   outlineColor="transparent"
-              //   outlineStyle={{borderRadius: 10}}
-              //   style={{
-              //     backgroundColor: '#FFF1F1',
-              //     height: 64,
-              //   }}
-              //   placeholderTextColor={'#A9A9A9'}
-              //   placeholder="Phone Number"
-              //   value={value}
-              //   onChangeText={onChange}
-              //   mode="outlined"
-              //   keyboardType="number-pad"
-              //   autoCapitalize="none"
-              //   maxLength={11}
-              //   error={!!errors.phoneNumber}
-              // />
-              <Text>Insert OTP input here</Text>
+            render={({field: {onChange}}) => (
+              <CustomOTPInput onChange={onChange} />
             )}
           />
-          {errors.phoneNumber && (
-            <Text style={[styles.error]}>
-              {errors.phoneNumber.message as string}
-            </Text>
+          {errors.otp && (
+            <Text style={[styles.error]}>{errors.otp.message as string}</Text>
           )}
         </View>
         <View style={styles.resetTextWrapper}>
-          <Text style={styles.resetTimeText}>Resend code in 04:24</Text>
+          {/* <Text style={styles.resetTimeText}>Resend code in 04:24</Text> */}
           <Text style={styles.resendText}>
             Didn’t receive the code? <Text style={styles.resend}>Resend</Text>
           </Text>
@@ -112,6 +91,7 @@ const ResetPasswordScreen = () => {
         <Button
           onPress={handleSubmit(handleVerifyOtp)}
           style={styles.btnStyle}
+          disabled={loading}
           buttonColor="#9C2A25"
           labelStyle={{
             padding: 7,

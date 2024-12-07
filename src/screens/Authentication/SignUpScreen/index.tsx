@@ -1,0 +1,301 @@
+import React, {useState} from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import CommonStyles from '../../../assets/CommonStyles';
+import {darkTheme, lightTheme} from '../../../theme/theme';
+import {useAppSelector} from '../../../redux/store';
+import {StackNavigationProp} from '@react-navigation/stack';
+import {useNavigation} from '@react-navigation/native';
+import {createStyle} from './styles';
+import {Controller, useForm} from 'react-hook-form';
+import {TextInput} from 'react-native-paper';
+import {z} from 'zod';
+import {zodResolver} from '@hookform/resolvers/zod';
+import DropDownPicker, {ValueType} from 'react-native-dropdown-picker';
+import DiseasePicker from '../../../components/DiseasePicker';
+
+const formSchema = z.object({
+  phoneNumber: z
+    .string()
+    .min(1, 'Phone number is required')
+    .max(11, 'Please enter a valid phone number')
+    .min(11, 'Please enter a valid phone number'),
+  password: z.string().min(8, 'Password must be at least 8 characters long'),
+  confirmPassword: z
+    .string()
+    .min(8, 'Password must be at least 8 characters long'),
+  name: z.string(),
+  email: z.string().email('Please enter a valid email address'),
+});
+
+const SignUpScreen = () => {
+  const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
+  const navigation = useNavigation<StackNavigationProp<any>>();
+  const [open, setOpen] = useState(false);
+  const [disease, setDisease] = useState<ValueType[]>([]);
+
+  const [value, setValue] = useState(null);
+  const [items, setItems] = useState([
+    {label: 'A+', value: 'A+'},
+    {label: 'A-', value: 'A-'},
+    {label: 'B+', value: 'B+'},
+    {label: 'B-', value: 'B-'},
+    {label: 'O+', value: 'O+'},
+    {label: 'O-', value: 'O-'},
+    {label: 'AB+', value: 'AB+'},
+    {label: 'AB-', value: 'AB-'},
+  ]);
+
+  const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
+  const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+
+  const {
+    control,
+    // handleSubmit,
+    formState: {errors},
+  } = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+  });
+
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={{flex: 1}}>
+      <ScrollView
+        style={[commonStyle.authContainer, {height: '100%'}]}
+        contentContainerStyle={{paddingBottom: 20}}
+        keyboardShouldPersistTaps="handled">
+        <Icon
+          onPress={() => navigation.navigate('SignInScreen')}
+          name="arrow-left"
+          size={25}
+          color={isDarkMode ? '#fff' : '#000'}
+          style={styles.backArrow}
+        />
+        <View style={styles.signUpContainer}>
+          <View>
+            <Text style={styles.signUpText}>Create an account</Text>
+            <Text style={styles.signUpDesc}>
+              Already have an account?{' '}
+              <Text
+                onPress={() => navigation.navigate('SignInScreen')}
+                style={styles.signInText}>
+                Sign in
+              </Text>
+            </Text>
+          </View>
+          <View>
+            <Controller
+              name="name"
+              control={control}
+              render={({field: {onChange, value}}) => (
+                <>
+                  <Text style={styles.inputHeader}>Name*</Text>
+
+                  <TextInput
+                    outlineColor="transparent"
+                    outlineStyle={{borderRadius: 10}}
+                    style={{
+                      backgroundColor: '#FFF1F1',
+                      height: 64,
+                      marginBottom: 20,
+                    }}
+                    placeholderTextColor={'#A9A9A9'}
+                    placeholder="Name"
+                    value={value}
+                    onChangeText={onChange}
+                    mode="outlined"
+                    keyboardType="number-pad"
+                    autoCapitalize="none"
+                    maxLength={11}
+                    error={!!errors.name}
+                  />
+                </>
+              )}
+            />
+            {errors.name && (
+              <Text style={[styles.error]}>
+                {errors.name.message as string}
+              </Text>
+            )}
+          </View>
+          <View>
+            <Controller
+              name="phoneNumber"
+              control={control}
+              render={({field: {onChange, value}}) => (
+                <>
+                  <Text style={styles.inputHeader}>Phone Number*</Text>
+
+                  <TextInput
+                    outlineColor="transparent"
+                    outlineStyle={{borderRadius: 10}}
+                    style={{
+                      backgroundColor: '#FFF1F1',
+                      height: 64,
+                      marginBottom: 20,
+                    }}
+                    placeholderTextColor={'#A9A9A9'}
+                    placeholder="Phone Number"
+                    value={value}
+                    onChangeText={onChange}
+                    mode="outlined"
+                    keyboardType="number-pad"
+                    autoCapitalize="none"
+                    maxLength={11}
+                    error={!!errors.phoneNumber}
+                  />
+                </>
+              )}
+            />
+            {errors.phoneNumber && (
+              <Text style={[styles.error]}>
+                {errors.phoneNumber.message as string}
+              </Text>
+            )}
+          </View>
+          <View>
+            <Controller
+              name="password"
+              control={control}
+              render={({field: {onChange, value}}) => (
+                <>
+                  <Text style={styles.inputHeader}>Password*</Text>
+
+                  <TextInput
+                    outlineColor="transparent"
+                    outlineStyle={{borderRadius: 10}}
+                    style={{
+                      backgroundColor: '#FFF1F1',
+                      height: 64,
+                      marginBottom: 20,
+                    }}
+                    placeholderTextColor={'#A9A9A9'}
+                    placeholder="Password"
+                    value={value}
+                    onChangeText={onChange}
+                    mode="outlined"
+                    keyboardType="number-pad"
+                    autoCapitalize="none"
+                    maxLength={11}
+                    error={!!errors.password}
+                  />
+                </>
+              )}
+            />
+            {errors.password && (
+              <Text style={[styles.error]}>
+                {errors.password.message as string}
+              </Text>
+            )}
+          </View>
+          <View>
+            <Controller
+              name="confirmPassword"
+              control={control}
+              render={({field: {onChange, value}}) => (
+                <>
+                  <Text style={styles.inputHeader}>Confirm Password*</Text>
+
+                  <TextInput
+                    outlineColor="transparent"
+                    outlineStyle={{borderRadius: 10}}
+                    style={{
+                      backgroundColor: '#FFF1F1',
+                      height: 64,
+                      marginBottom: 20,
+                    }}
+                    placeholderTextColor={'#A9A9A9'}
+                    placeholder="Confirm Password"
+                    value={value}
+                    onChangeText={onChange}
+                    mode="outlined"
+                    keyboardType="number-pad"
+                    autoCapitalize="none"
+                    maxLength={11}
+                    error={!!errors.confirmPassword}
+                  />
+                </>
+              )}
+            />
+            {errors.confirmPassword && (
+              <Text style={[styles.error]}>
+                {errors.confirmPassword.message as string}
+              </Text>
+            )}
+          </View>
+          <View>
+            <Controller
+              name="email"
+              control={control}
+              render={({field: {onChange, value}}) => (
+                <>
+                  <Text style={styles.inputHeader}>Email Address*</Text>
+
+                  <TextInput
+                    outlineColor="transparent"
+                    outlineStyle={{borderRadius: 10}}
+                    style={{
+                      backgroundColor: '#FFF1F1',
+                      height: 64,
+                      marginBottom: 20,
+                    }}
+                    placeholderTextColor={'#A9A9A9'}
+                    placeholder="Email"
+                    value={value}
+                    onChangeText={onChange}
+                    mode="outlined"
+                    keyboardType="number-pad"
+                    autoCapitalize="none"
+                    maxLength={11}
+                    error={!!errors.email}
+                  />
+                </>
+              )}
+            />
+            {errors.email && (
+              <Text style={[styles.error]}>
+                {errors.email.message as string}
+              </Text>
+            )}
+          </View>
+          <Text style={styles.inputHeader}>Blood Group*</Text>
+          <DropDownPicker
+            placeholder="Select Blood Group"
+            open={open}
+            value={value}
+            items={items}
+            setOpen={setOpen}
+            setValue={setValue}
+            setItems={setItems}
+            dropDownDirection="TOP"
+            closeOnBackPressed
+            style={styles.dropdown}
+            textStyle={styles.text}
+            placeholderStyle={styles.placeholder}
+            dropDownContainerStyle={styles.dropDownContainer}
+            ArrowDownIconComponent={({style}) => (
+              <View style={[style, styles.icon]}>
+                <Icon name="chevron-down" size={20} color="#888" />
+              </View>
+            )}
+            ArrowUpIconComponent={({style}) => (
+              <View style={[style, styles.icon]}>
+                <Icon name="chevron-up" size={20} color="#888" />
+              </View>
+            )}
+          />
+          <DiseasePicker disease={disease} setDisease={setDisease} />
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+};
+
+export default SignUpScreen;
