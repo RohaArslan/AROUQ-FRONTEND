@@ -177,7 +177,7 @@ const SignUpScreen = () => {
                       marginBottom: 20,
                     }}
                     placeholderTextColor={'#A9A9A9'}
-                    placeholder="Phone Number"
+                    placeholder="Password"
                     value={value}
                     onChangeText={onChange}
                     mode="outlined"
@@ -212,7 +212,7 @@ const SignUpScreen = () => {
                       marginBottom: 20,
                     }}
                     placeholderTextColor={'#A9A9A9'}
-                    placeholder="Phone Number"
+                    placeholder="Confirm Password"
                     value={value}
                     onChangeText={onChange}
                     mode="outlined"
