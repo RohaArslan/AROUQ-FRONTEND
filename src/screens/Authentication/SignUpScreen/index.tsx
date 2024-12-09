@@ -14,11 +14,12 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {useNavigation} from '@react-navigation/native';
 import {createStyle} from './styles';
 import {Controller, useForm} from 'react-hook-form';
-import {TextInput} from 'react-native-paper';
+import {Button, TextInput} from 'react-native-paper';
 import {z} from 'zod';
 import {zodResolver} from '@hookform/resolvers/zod';
 import DropDownPicker, {ValueType} from 'react-native-dropdown-picker';
 import DiseasePicker from '../../../components/DiseasePicker';
+import Fonts from '../../../styles/font';
 
 const formSchema = z.object({
   phoneNumber: z
@@ -293,9 +294,19 @@ const SignUpScreen = () => {
           />
           <DiseasePicker disease={disease} setDisease={setDisease} />
         </View>
+        <Button
+          style={styles.btnStyle}
+          buttonColor="#9C2A25"
+          labelStyle={{
+            padding: 7,
+            fontFamily: Fonts.poppins,
+            width: '100%',
+            color: 'white',
+          }}>
+          <Text>Sign Up</Text>
+        </Button>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 };
-
 export default SignUpScreen;

@@ -71,6 +71,12 @@ export const createStyle = (theme: CustomTheme) =>
       flexDirection: 'row',
       flexWrap: 'wrap',
     },
+    btnStyle: {
+      borderRadius: 10,
+      marginBottom: 50,
+      boxShadow: '0px 10px 20px 0px #A9A9A9',
+    },
+
     badgeContainer: {
       backgroundColor: '#FF5733', // Badge background color
       paddingVertical: 8,
