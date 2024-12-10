@@ -46,7 +46,7 @@ export const createStyle = (theme: CustomTheme) =>
     btnStyle: {
       borderRadius: 10,
       marginBottom: 50,
-      boxShadow: '0px 10px 20px 0px #CBD6FF',
+      boxShadow: '0px 10px 20px 0px #A9A9A9',
     },
 
     noAccountText: {

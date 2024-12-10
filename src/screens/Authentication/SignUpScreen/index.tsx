@@ -1,4 +1,6 @@
 import React, {useState} from 'react';
+import DatePicker from 'react-native-date-picker';
+
 import {
   KeyboardAvoidingView,
   Platform,
@@ -14,11 +16,12 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {useNavigation} from '@react-navigation/native';
 import {createStyle} from './styles';
 import {Controller, useForm} from 'react-hook-form';
-import {TextInput} from 'react-native-paper';
+import {Button, TextInput} from 'react-native-paper';
 import {z} from 'zod';
 import {zodResolver} from '@hookform/resolvers/zod';
 import DropDownPicker, {ValueType} from 'react-native-dropdown-picker';
 import DiseasePicker from '../../../components/DiseasePicker';
+import Fonts from '../../../styles/font';
 
 const formSchema = z.object({
   phoneNumber: z
@@ -37,8 +40,6 @@ const formSchema = z.object({
 const SignUpScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const navigation = useNavigation<StackNavigationProp<any>>();
-  const [open, setOpen] = useState(false);
-  const [disease, setDisease] = useState<ValueType[]>([]);
 
   const [value, setValue] = useState(null);
   const [items, setItems] = useState([
@@ -54,6 +55,9 @@ const SignUpScreen = () => {
 
   const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const [date, setDate] = useState(new Date());
+  const [open, setOpen] = useState(false);
+  const [disease, setDisease] = useState<ValueType[]>([]);
 
   const {
     control,
@@ -293,9 +297,40 @@ const SignUpScreen = () => {
           />
           <DiseasePicker disease={disease} setDisease={setDisease} />
         </View>
+        <>
+          <>
+            <Button onPress={() => setOpen(true)}>
+              <Text>Date of Birth</Text>
+            </Button>
+            <DatePicker
+              modal
+              mode="date"
+              open={open}
+              date={date}
+              onConfirm={selectedDate => {
+                setOpen(false);
+                setDate(selectedDate);
+              }}
+              onCancel={() => {
+                setOpen(false);
+              }}
+            />
+          </>
+
+          <Button
+            style={styles.btnStyle}
+            buttonColor="#9C2A25"
+            labelStyle={{
+              padding: 7,
+              fontFamily: Fonts.poppins,
+              width: '100%',
+              color: 'white',
+            }}>
+            <Text>Sign Up</Text>
+          </Button>
+        </>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 };
-
 export default SignUpScreen;

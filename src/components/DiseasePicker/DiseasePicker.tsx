@@ -26,6 +26,7 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
     {label: 'Sickle Cell Disease', value: 'Sickle Cell Disease'},
     {label: 'Thalassemia', value: 'Thalassemia'},
     {label: 'Von Willebrand Disease', value: 'Von Willebrand Disease'},
+    {label: 'Others', value: 'Others'},
   ]);
   const [openDisease, setOpenDisease] = useState(false);
   return (
