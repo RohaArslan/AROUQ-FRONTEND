@@ -35,6 +35,13 @@ export const createStyle = (theme: CustomTheme) =>
       paddingBottom: 4,
       fontSize: 16,
     },
+    dobTextWrapper: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexDirection: 'row',
+      width: '100%',
+    },
 
     dropdown: {
       backgroundColor: '#fff',
@@ -50,7 +57,7 @@ export const createStyle = (theme: CustomTheme) =>
       height: 64,
       borderWidth: 0,
       boxShadow: ' 0px 4px 14px 0px rgba(0, 0, 0, 0.10)',
-      marginBottom: 50,
+      marginBottom: 20,
     },
     placeholder: {
       color: '#888',
@@ -75,6 +82,11 @@ export const createStyle = (theme: CustomTheme) =>
       borderRadius: 10,
       marginBottom: 50,
       boxShadow: '0px 10px 20px 0px #A9A9A9',
+    },
+    dobPicker: {
+      borderRadius: 10,
+      marginBottom: 50,
+      boxShadow: '0px 4px 14px 0px rgba(0, 0, 0, 0.10)',
     },
 
     badgeContainer: {
