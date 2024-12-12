@@ -55,8 +55,9 @@ const SignUpScreen = () => {
 
   const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
-  const [date, setDate] = useState(new Date());
+  const [date, setDate] = useState('');
   const [open, setOpen] = useState(false);
+  const [dob, setDOB] = useState(false);
   const [disease, setDisease] = useState<ValueType[]>([]);
 
   const {
@@ -296,39 +297,52 @@ const SignUpScreen = () => {
             )}
           />
           <DiseasePicker disease={disease} setDisease={setDisease} />
-        </View>
-        <>
-          <>
-            <Button onPress={() => setOpen(true)}>
-              <Text>Date of Birth</Text>
-            </Button>
-            <DatePicker
-              modal
-              mode="date"
-              open={open}
-              date={date}
-              onConfirm={selectedDate => {
-                setOpen(false);
-                setDate(selectedDate);
-              }}
-              onCancel={() => {
-                setOpen(false);
-              }}
-            />
-          </>
-
+          <Text style={styles.inputHeader}>Date of Birth*</Text>
           <Button
-            style={styles.btnStyle}
-            buttonColor="#9C2A25"
+            style={styles.dobPicker}
+            buttonColor="00FFFFFF"
             labelStyle={{
               padding: 7,
+              fontWeight: '800',
               fontFamily: Fonts.poppins,
               width: '100%',
-              color: 'white',
-            }}>
-            <Text>Sign Up</Text>
+              color: '#9C2A25',
+            }}
+            onPress={() => setDOB(true)}>
+            <View style={styles.dobTextWrapper}>
+              <Text>{date ? date.toString() : 'Date of Birth'}</Text>
+              <View style={styles.icon}>
+                <Icon name="calendar" size={20} color="#888" />
+              </View>
+            </View>
           </Button>
-        </>
+          <DatePicker
+            modal
+            mode="date"
+            open={dob}
+            date={new Date()}
+            onConfirm={selectedDate => {
+              setDOB(false);
+              setDate(selectedDate.toString());
+            }}
+            onCancel={() => {
+              setDOB(false);
+            }}
+          />
+        </View>
+
+        <Button
+          style={styles.btnStyle}
+          buttonColor="#9C2A25"
+          labelStyle={{
+            padding: 7,
+            fontWeight: '800',
+            fontFamily: Fonts.poppins,
+            width: '100%',
+            color: 'white',
+          }}>
+          <Text>Sign Up</Text>
+        </Button>
       </ScrollView>
     </KeyboardAvoidingView>
   );
