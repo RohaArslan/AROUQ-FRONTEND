@@ -4,17 +4,19 @@ import {persistReducer} from 'redux-persist';
 import persistStore from 'redux-persist/es/persistStore';
 import {TypedUseSelectorHook, useDispatch, useSelector} from 'react-redux';
 import themeSlice from './slice/themeSlice';
+import authSlice from './slice/authSlice';
 
 // Combine reducers
 const reducers = combineReducers({
   theme: themeSlice,
+  auth: authSlice,
 });
 
 // Configuration for redux-persist
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['theme'],
+  whitelist: ['theme', 'auth'],
 };
 
 // Create a persisted reducer

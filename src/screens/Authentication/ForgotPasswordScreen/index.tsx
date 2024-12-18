@@ -14,13 +14,10 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import ErrorToast from '../../../components/ErrorToast';
 import Fonts from '../../../styles/font';
 import {Toast} from 'react-native-toast-notifications';
+import forgotPassword from '../../../services/auth/forgotPassword';
 
 const formSchema = z.object({
-  phoneNumber: z
-    .string()
-    .min(1, 'Phone number is required')
-    .max(11, 'Please enter a valid phone number')
-    .min(11, 'Please enter a valid phone number'),
+  email: z.string().email('Enter a valid email'),
 });
 
 const ForgotPasswordScreen = () => {
@@ -45,13 +42,14 @@ const ForgotPasswordScreen = () => {
   const handlePasswordReset = async (values: z.infer<typeof formSchema>) => {
     setLoading(true);
     try {
-      console.log(values);
+      const resp = await forgotPassword(values.email);
+      console.log({resp});
       navigation.navigate('ResetPasswordScreen', {
-        phoneNumber: values.phoneNumber,
+        email: values.email,
       });
       Toast.show('Otp has been sent!');
     } catch (err: any) {
-      ErrorToast(err.message);
+      ErrorToast('Email not found');
     } finally {
       setLoading(false);
       console.log(loading);
@@ -77,7 +75,7 @@ const ForgotPasswordScreen = () => {
         </View>
         <View>
           <Controller
-            name="phoneNumber"
+            name="email"
             control={control}
             render={({field: {onChange, value}}) => (
               <TextInput
@@ -88,21 +86,19 @@ const ForgotPasswordScreen = () => {
                   height: 64,
                 }}
                 placeholderTextColor={'#A9A9A9'}
-                placeholder="Phone Number"
+                placeholder="Email"
                 value={value}
+                textColor={isDarkMode ? '#fff' : '#000'}
                 onChangeText={onChange}
                 mode="outlined"
-                keyboardType="number-pad"
+                keyboardType="default"
                 autoCapitalize="none"
-                maxLength={11}
-                error={!!errors.phoneNumber}
+                error={!!errors.email}
               />
             )}
           />
-          {errors.phoneNumber && (
-            <Text style={[styles.error]}>
-              {errors.phoneNumber.message as string}
-            </Text>
+          {errors.email && (
+            <Text style={[styles.error]}>{errors.email.message as string}</Text>
           )}
         </View>
         <Button

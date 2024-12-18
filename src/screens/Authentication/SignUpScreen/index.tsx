@@ -22,6 +22,9 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import DropDownPicker, {ValueType} from 'react-native-dropdown-picker';
 import DiseasePicker from '../../../components/DiseasePicker';
 import Fonts from '../../../styles/font';
+import register from '../../../services/auth/register';
+import ErrorToast from '../../../components/ErrorToast';
+import {Toast} from 'react-native-toast-notifications';
 
 const formSchema = z.object({
   phoneNumber: z
@@ -41,7 +44,7 @@ const SignUpScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const navigation = useNavigation<StackNavigationProp<any>>();
 
-  const [value, setValue] = useState(null);
+  const [value, setValue] = useState<string | null>(null);
   const [items, setItems] = useState([
     {label: 'A+', value: 'A+'},
     {label: 'A-', value: 'A-'},
@@ -55,18 +58,45 @@ const SignUpScreen = () => {
 
   const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
-  const [date, setDate] = useState('');
-  const [open, setOpen] = useState(false);
-  const [dob, setDOB] = useState(false);
+  const [date, setDate] = useState<Date>();
+  const [open, setOpen] = useState<boolean>(false);
+  const [dob, setDOB] = useState<boolean>(false);
   const [disease, setDisease] = useState<ValueType[]>([]);
 
   const {
     control,
-    // handleSubmit,
+    handleSubmit,
     formState: {errors},
   } = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
   });
+
+  const handleSignUp = async (values: {
+    name: string;
+    phoneNumber: string;
+    email: string;
+    password: string;
+    confirmPassword: string;
+  }) => {
+    if (value === null) {
+      ErrorToast('Please enter your blood group');
+      return;
+    }
+    if (!date) {
+      ErrorToast('Please enter your date of birth');
+      return;
+    }
+    const signUpData = {
+      ...values,
+      bloodGroup: value,
+      bloodDisease: disease,
+      dateOfBirth: date,
+    };
+
+    await register(signUpData as any);
+    Toast.show('Account created successfully');
+    navigation.push('SignInScreen');
+  };
 
   return (
     <KeyboardAvoidingView
@@ -116,10 +146,11 @@ const SignUpScreen = () => {
                     value={value}
                     onChangeText={onChange}
                     mode="outlined"
-                    keyboardType="number-pad"
+                    keyboardType="default"
                     autoCapitalize="none"
                     maxLength={11}
                     error={!!errors.name}
+                    textColor={isDarkMode ? '#fff' : '#000'}
                   />
                 </>
               )}
@@ -139,6 +170,7 @@ const SignUpScreen = () => {
                   <Text style={styles.inputHeader}>Phone Number*</Text>
 
                   <TextInput
+                    textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
                     outlineStyle={{borderRadius: 10}}
                     style={{
@@ -174,6 +206,7 @@ const SignUpScreen = () => {
                   <Text style={styles.inputHeader}>Password*</Text>
 
                   <TextInput
+                    textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
                     outlineStyle={{borderRadius: 10}}
                     style={{
@@ -184,9 +217,10 @@ const SignUpScreen = () => {
                     placeholderTextColor={'#A9A9A9'}
                     placeholder="Password"
                     value={value}
+                    secureTextEntry
                     onChangeText={onChange}
                     mode="outlined"
-                    keyboardType="number-pad"
+                    keyboardType="default"
                     autoCapitalize="none"
                     maxLength={11}
                     error={!!errors.password}
@@ -209,6 +243,7 @@ const SignUpScreen = () => {
                   <Text style={styles.inputHeader}>Confirm Password*</Text>
 
                   <TextInput
+                    textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
                     outlineStyle={{borderRadius: 10}}
                     style={{
@@ -221,7 +256,8 @@ const SignUpScreen = () => {
                     value={value}
                     onChangeText={onChange}
                     mode="outlined"
-                    keyboardType="number-pad"
+                    keyboardType="default"
+                    secureTextEntry
                     autoCapitalize="none"
                     maxLength={11}
                     error={!!errors.confirmPassword}
@@ -244,6 +280,7 @@ const SignUpScreen = () => {
                   <Text style={styles.inputHeader}>Email Address*</Text>
 
                   <TextInput
+                    textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
                     outlineStyle={{borderRadius: 10}}
                     style={{
@@ -256,9 +293,8 @@ const SignUpScreen = () => {
                     value={value}
                     onChangeText={onChange}
                     mode="outlined"
-                    keyboardType="number-pad"
+                    keyboardType="default"
                     autoCapitalize="none"
-                    maxLength={11}
                     error={!!errors.email}
                   />
                 </>
@@ -270,14 +306,15 @@ const SignUpScreen = () => {
               </Text>
             )}
           </View>
+
           <Text style={styles.inputHeader}>Blood Group*</Text>
           <DropDownPicker
             placeholder="Select Blood Group"
             open={open}
             value={value}
             items={items}
-            setOpen={setOpen}
             setValue={setValue}
+            setOpen={setOpen}
             setItems={setItems}
             dropDownDirection="TOP"
             closeOnBackPressed
@@ -296,13 +333,14 @@ const SignUpScreen = () => {
               </View>
             )}
           />
+
           <DiseasePicker disease={disease} setDisease={setDisease} />
           <Text style={styles.inputHeader}>Date of Birth*</Text>
           <Button
             style={styles.dobPicker}
             buttonColor="00FFFFFF"
             labelStyle={{
-              padding: 7,
+              padding: 10,
               fontWeight: '800',
               fontFamily: Fonts.poppins,
               width: '100%',
@@ -321,9 +359,9 @@ const SignUpScreen = () => {
             mode="date"
             open={dob}
             date={new Date()}
-            onConfirm={selectedDate => {
+            onConfirm={(selectedDate: Date) => {
               setDOB(false);
-              setDate(selectedDate.toString());
+              setDate(selectedDate);
             }}
             onCancel={() => {
               setDOB(false);
@@ -332,6 +370,7 @@ const SignUpScreen = () => {
         </View>
 
         <Button
+          onPress={handleSubmit(handleSignUp)}
           style={styles.btnStyle}
           buttonColor="#9C2A25"
           labelStyle={{

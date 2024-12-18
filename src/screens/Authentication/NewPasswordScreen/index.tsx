@@ -8,11 +8,18 @@ import {useForm, Controller} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
 import {Button, TextInput} from 'react-native-paper';
-import {useNavigation} from '@react-navigation/native';
+import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import ErrorToast from '../../../components/ErrorToast';
 import Fonts from '../../../styles/font';
 import {Toast} from 'react-native-toast-notifications';
+import ResetPassword from '../../../services/auth/resetPassword';
+
+type VerificationType = {
+  params: {
+    email: string;
+  };
+};
 
 const formSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters long'),
@@ -26,6 +33,9 @@ const NewPasswordScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
 
   const [loading, setLoading] = useState<boolean>();
+  const route = useRoute<RouteProp<VerificationType>>();
+
+  const email = route.params?.email;
 
   const navigation = useNavigation<StackNavigationProp<any>>();
 
@@ -48,11 +58,16 @@ const NewPasswordScreen = () => {
         ErrorToast('Both passwords must be same.');
         return;
       }
-      console.log(values);
+      const resp = await ResetPassword({
+        email,
+        newPassword: values.password,
+        confirmPassword: values.resetPassword,
+      });
+      console.log(resp);
       Toast.show('Password Reset Successfully', {
         normalColor: '#6DC276',
       });
-      navigation.navigate('SignInScreen');
+      navigation.push('SignInScreen');
     } catch (err: any) {
       ErrorToast(err.message);
     } finally {
@@ -76,6 +91,7 @@ const NewPasswordScreen = () => {
             control={control}
             render={({field: {onChange, value}}) => (
               <TextInput
+                textColor={isDarkMode ? '#fff' : '#000'}
                 outlineColor="transparent"
                 outlineStyle={{borderRadius: 10}}
                 style={{
@@ -106,6 +122,7 @@ const NewPasswordScreen = () => {
             control={control}
             render={({field: {onChange, value}}) => (
               <TextInput
+                textColor={isDarkMode ? '#fff' : '#000'}
                 outlineColor="transparent"
                 outlineStyle={{borderRadius: 10}}
                 style={{
