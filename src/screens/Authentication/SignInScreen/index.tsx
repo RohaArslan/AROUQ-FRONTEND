@@ -11,6 +11,11 @@ import {Button, TextInput} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import Fonts from '../../../styles/font';
+import login from '../../../services/auth/login';
+import {useDispatch} from 'react-redux';
+import {setUserData} from '../../../redux/slice/userSlice';
+import {Toast} from 'react-native-toast-notifications';
+import ErrorToast from '../../../components/ErrorToast';
 
 const formSchema = z.object({
   phoneNumber: z
@@ -26,6 +31,7 @@ const SignInScreen = () => {
   const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
   const style = createStyle(isDarkMode ? darkTheme : lightTheme);
   const navigation = useNavigation<StackNavigationProp<any>>();
+  const dispatch = useDispatch();
 
   const {
     control,
@@ -39,7 +45,16 @@ const SignInScreen = () => {
     phoneNumber: string;
     password: string;
   }) => {
-    console.log(values);
+    try {
+      const resp = await login(values);
+      console.log(resp);
+      dispatch(setUserData(resp.user));
+      Toast.show(resp.message);
+      navigation.replace('Home');
+    } catch (error: any) {
+      console.log(error.message);
+      ErrorToast('Invalid Credentials');
+    }
   };
 
   return (
@@ -61,6 +76,7 @@ const SignInScreen = () => {
               <>
                 <Text style={style.inputHeader}>Phone Number</Text>
                 <TextInput
+                  textColor={isDarkMode ? '#fff' : '#000'}
                   outlineColor="transparent"
                   outlineStyle={{borderRadius: 10}}
                   style={{
@@ -95,6 +111,7 @@ const SignInScreen = () => {
                 <Text style={style.inputHeader}>Password</Text>
 
                 <TextInput
+                  textColor={isDarkMode ? '#fff' : '#000'}
                   secureTextEntry
                   outlineColor="transparent"
                   outlineStyle={{borderRadius: 10}}

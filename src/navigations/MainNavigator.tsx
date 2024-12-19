@@ -16,6 +16,8 @@ import ForgotPasswordScreen from '../screens/Authentication/ForgotPasswordScreen
 import ResetPasswordScreen from '../screens/Authentication/ResetPasswordScreen';
 import NewPasswordScreen from '../screens/Authentication/NewPasswordScreen';
 import SignUpScreen from '../screens/Authentication/SignUpScreen';
+import TabNavigator from './TabNavigator';
+import Conversation from '../screens/Chat/Conversation';
 
 const Stack = createStackNavigator();
 
@@ -70,8 +72,11 @@ const MainNavigator = () => {
           name="ResetPasswordScreen"
           component={ResetPasswordScreen}
         />
+        {/* <Stack.Screen name="Home" component={Home} /> */}
         <Stack.Screen name="NewPasswordScreen" component={NewPasswordScreen} />
         <Stack.Screen name="SignUpScreen" component={SignUpScreen} />
+        <Stack.Screen name="Home" component={TabNavigator} />
+        <Stack.Screen name="Conversation" component={Conversation} />
       </Stack.Navigator>
     </NavigationContainer>
   );
