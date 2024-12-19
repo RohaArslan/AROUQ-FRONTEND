@@ -50,7 +50,7 @@ const SignInScreen = () => {
       console.log(resp);
       dispatch(setUserData(resp.user));
       Toast.show(resp.message);
-      navigation.navigate('Home');
+      navigation.replace('Home');
     } catch (error: any) {
       console.log(error.message);
       ErrorToast('Invalid Credentials');
