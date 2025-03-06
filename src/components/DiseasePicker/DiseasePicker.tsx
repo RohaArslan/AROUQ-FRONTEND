@@ -27,6 +27,7 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
     {label: 'Thalassemia', value: 'Thalassemia'},
     {label: 'Von Willebrand Disease', value: 'Von Willebrand Disease'},
     {label: 'Others', value: 'Others'},
+    {label: 'None', value: 'None'},
   ]);
   const [openDisease, setOpenDisease] = useState(false);
   return (
@@ -42,6 +43,7 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
       <DropDownPicker
         placeholder="Select Diseases"
         multiple
+        listMode="SCROLLVIEW"
         open={openDisease}
         value={disease}
         items={bloodDiseases}
@@ -69,6 +71,7 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
             <Icon name="chevron-up" size={20} color="#888" />
           </View>
         )}
+
       />
     </>
   );

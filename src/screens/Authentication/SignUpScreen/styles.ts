@@ -28,13 +28,30 @@ export const createStyle = (theme: CustomTheme) =>
     },
     error: {
       color: theme.colors.error,
+ 
+      
     },
     inputHeader: {
       color: theme.colors.text,
       fontFamily: Fonts.poppins,
-      paddingBottom: 4,
+      //paddingBottom: 4,
       fontSize: 16,
+      display: 'flex',
+      width: '84%',
+      justifyContent: 'space-between',
+      flexDirection :'row',
+      alignItems: 'center'
     },
+    text_title: {
+      color: theme.colors.text,
+      fontFamily: Fonts.poppins,
+      //paddingBottom: 4,
+      fontSize: 16,
+      display: 'flex',
+      width: '100%',
+      justifyContent: 'space-between',
+    },
+
     dobTextWrapper: {
       display: 'flex',
       justifyContent: 'space-between',
