@@ -59,6 +59,7 @@ const TabNavigator = () => {
         name="EmergencyContacts"
         options={{
           headerShown: false,
+
           tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons
               name="alarm-light"

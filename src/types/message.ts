@@ -27,3 +27,5 @@ interface MessageUser {
   isEmailVerified: boolean;
   image: string;
 }
+
+export type MessageType = 'text' | 'image';
