@@ -131,7 +131,14 @@ const SignUpScreen = () => {
               control={control}
               render={({field: {onChange, value}}) => (
                 <>
-                  <Text style={styles.inputHeader}>Name*</Text>
+                  <View style={styles.inputHeader}>
+                    <Text style={styles.text_title}>Name*</Text>
+                    {errors.confirmPassword && (
+                      <Text style={[styles.error]}>
+                        {errors.confirmPassword.message as string}
+                      </Text>
+                    )}{' '}
+                  </View>
 
                   <TextInput
                     outlineColor="transparent"
@@ -155,11 +162,6 @@ const SignUpScreen = () => {
                 </>
               )}
             />
-            {errors.name && (
-              <Text style={[styles.error]}>
-                {errors.name.message as string}
-              </Text>
-            )}
           </View>
           <View>
             <Controller
@@ -167,8 +169,14 @@ const SignUpScreen = () => {
               control={control}
               render={({field: {onChange, value}}) => (
                 <>
-                  <Text style={styles.inputHeader}>Phone Number*</Text>
-
+                  <View style={styles.inputHeader}>
+                    <Text style={styles.text_title}>Phone Number*</Text>
+                    {errors.confirmPassword && (
+                      <Text style={[styles.error]}>
+                        {errors.confirmPassword.message as string}
+                      </Text>
+                    )}{' '}
+                  </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
@@ -191,11 +199,6 @@ const SignUpScreen = () => {
                 </>
               )}
             />
-            {errors.phoneNumber && (
-              <Text style={[styles.error]}>
-                {errors.phoneNumber.message as string}
-              </Text>
-            )}
           </View>
           <View>
             <Controller
@@ -203,8 +206,14 @@ const SignUpScreen = () => {
               control={control}
               render={({field: {onChange, value}}) => (
                 <>
-                  <Text style={styles.inputHeader}>Password*</Text>
-
+                  <View style={styles.inputHeader}>
+                    <Text style={styles.text_title}>Password*</Text>
+                    {errors.confirmPassword && (
+                      <Text style={[styles.error]}>
+                        {errors.confirmPassword.message as string}
+                      </Text>
+                    )}
+                  </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
@@ -228,11 +237,6 @@ const SignUpScreen = () => {
                 </>
               )}
             />
-            {errors.password && (
-              <Text style={[styles.error]}>
-                {errors.password.message as string}
-              </Text>
-            )}
           </View>
           <View>
             <Controller
@@ -240,8 +244,14 @@ const SignUpScreen = () => {
               control={control}
               render={({field: {onChange, value}}) => (
                 <>
-                  <Text style={styles.inputHeader}>Confirm Password*</Text>
-
+                  <View style={styles.inputHeader}>
+                    <Text style={styles.text_title}>Confirm Password*</Text>
+                    {errors.confirmPassword && (
+                      <Text style={[styles.error]}>
+                        {errors.confirmPassword.message as string}
+                      </Text>
+                    )}
+                  </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
@@ -265,11 +275,6 @@ const SignUpScreen = () => {
                 </>
               )}
             />
-            {errors.confirmPassword && (
-              <Text style={[styles.error]}>
-                {errors.confirmPassword.message as string}
-              </Text>
-            )}
           </View>
           <View>
             <Controller
@@ -277,8 +282,14 @@ const SignUpScreen = () => {
               control={control}
               render={({field: {onChange, value}}) => (
                 <>
-                  <Text style={styles.inputHeader}>Email Address*</Text>
-
+                  <View style={styles.inputHeader}>
+                    <Text style={styles.text_title}>Email Address*</Text>
+                    {errors.confirmPassword && (
+                      <Text style={[styles.error]}>
+                        {errors.confirmPassword.message as string}
+                      </Text>
+                    )}
+                  </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
                     outlineColor="transparent"
@@ -300,16 +311,12 @@ const SignUpScreen = () => {
                 </>
               )}
             />
-            {errors.email && (
-              <Text style={[styles.error]}>
-                {errors.email.message as string}
-              </Text>
-            )}
           </View>
 
           <Text style={styles.inputHeader}>Blood Group*</Text>
           <DropDownPicker
             placeholder="Select Blood Group"
+            listMode="SCROLLVIEW"
             open={open}
             value={value}
             items={items}
@@ -348,7 +355,7 @@ const SignUpScreen = () => {
             }}
             onPress={() => setDOB(true)}>
             <View style={styles.dobTextWrapper}>
-              <Text>{date ? date.toString() : 'Date of Birth'}</Text>
+              <Text>{date ? date.toDateString() : 'Date of Birth'}</Text>
               <View style={styles.icon}>
                 <Icon name="calendar" size={20} color="#888" />
               </View>
