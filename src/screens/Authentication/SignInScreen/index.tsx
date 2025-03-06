@@ -16,6 +16,7 @@ import {useDispatch} from 'react-redux';
 import {setUserData} from '../../../redux/slice/userSlice';
 import {Toast} from 'react-native-toast-notifications';
 import ErrorToast from '../../../components/ErrorToast';
+import webSocketSingleton from '../../../../socket';
 
 const formSchema = z.object({
   phoneNumber: z
@@ -49,6 +50,8 @@ const SignInScreen = () => {
       const resp = await login(values);
       console.log(resp);
       dispatch(setUserData(resp.user));
+      webSocketSingleton.init();
+
       Toast.show(resp.message);
       navigation.replace('Home');
     } catch (error: any) {

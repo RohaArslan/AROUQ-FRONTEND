@@ -16,6 +16,7 @@ import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useAppSelector} from '../../../redux/store';
 import moment from 'moment';
 import {User} from '../../../types/user';
+import Images from '../../../assets/images';
 
 const Conversation = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -35,7 +36,7 @@ const Conversation = () => {
   );
 
   const getOtherUser = (participants: User[]) => {
-    return participants.find(item => item.id !== user.id);
+    return participants.find(item => item._id !== user.id);
   };
 
   const handleGetConversations = async () => {
@@ -102,6 +103,7 @@ const Conversation = () => {
           {allConversation?.length && filteredUsers?.length ? (
             filteredUsers.map((item, index) => {
               const otherUser = getOtherUser(item.participants);
+              console.log(otherUser);
 
               return (
                 <TouchableOpacity
@@ -114,7 +116,7 @@ const Conversation = () => {
                   <View style={styles.chatContent}>
                     <Image
                       style={styles.userIcon}
-                      // source={isDarkMode ? Images.userLight : Images.user}
+                      source={isDarkMode ? Images.userLight : Images.user}
                     />
                     <View>
                       <Text style={styles.chatName}>

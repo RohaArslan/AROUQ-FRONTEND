@@ -18,6 +18,7 @@ import NewPasswordScreen from '../screens/Authentication/NewPasswordScreen';
 import SignUpScreen from '../screens/Authentication/SignUpScreen';
 import TabNavigator from './TabNavigator';
 import Conversation from '../screens/Chat/Conversation';
+import ChatArea from '../screens/Chat/ChatArea/chatArea';
 
 const Stack = createStackNavigator();
 
@@ -77,6 +78,7 @@ const MainNavigator = () => {
         <Stack.Screen name="SignUpScreen" component={SignUpScreen} />
         <Stack.Screen name="Home" component={TabNavigator} />
         <Stack.Screen name="Conversation" component={Conversation} />
+        <Stack.Screen name="ChatArea" component={ChatArea} />
       </Stack.Navigator>
     </NavigationContainer>
   );
