@@ -110,15 +110,15 @@ export const createStyle = (theme: CustomTheme) =>
       flexDirection: 'row',
       flexWrap: 'wrap',
     },
-    // dobtext: {
-    //   color: '#888',
-    //   fontSize: 16,
-    //   textAlign: 'left', // Ensures left alignment
-    //   flex: 1,
-    //   backgroundColor: 'rgba(0,255,0,0.1)', // Light green background
+    dobtext: {
+      color: '#888',
+      fontSize: 16,
+      textAlign: 'left', // Ensures left alignment
+      flex: 1,
+      backgroundColor: 'rgba(0,255,0,0.1)', // Light green background
 
-    //   paddingLeft: 10,
-    // },
+      paddingLeft: 10,
+    },
     btnStyle: {
       marginTop: 50,
       borderRadius: 10,
