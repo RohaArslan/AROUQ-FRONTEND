@@ -67,9 +67,6 @@ export const createStyle = (theme: CustomTheme) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       width: '100%',
-      borderWidth: 1, // Debug border
-      borderColor: 'red', // Visible red border
-      backgroundColor: 'rgba(255,0,0,0.1)', // Light red background
     },
 
     dropdown: {
@@ -104,7 +101,6 @@ export const createStyle = (theme: CustomTheme) =>
       marginRight: 10,
     },
     iconcal: {
-      marginRight: 45,
     },
     container: {
       flexDirection: 'row',
@@ -115,9 +111,7 @@ export const createStyle = (theme: CustomTheme) =>
       fontSize: 16,
       textAlign: 'left', // Ensures left alignment
       flex: 1,
-      backgroundColor: 'rgba(0,255,0,0.1)', // Light green background
 
-      paddingLeft: 10,
     },
     btnStyle: {
       marginTop: 50,
@@ -129,6 +123,7 @@ export const createStyle = (theme: CustomTheme) =>
       borderRadius: 10,
       marginBottom: 5,
       boxShadow: '0px 4px 14px 0px rgba(0, 0, 0, 0.10)',
+      backgroundColor: '#FFF1F1',
     },
 
     badgeContainer: {

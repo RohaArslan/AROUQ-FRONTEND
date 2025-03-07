@@ -35,7 +35,7 @@ export const createStyle = (theme: CustomTheme) =>
       fontSize: 14,
     },
     multiSelectDropdown: {
-      backgroundColor: '#fff',
+      backgroundColor: '#FFF1F1',
       borderRadius: 12,
       height: 64,
       borderWidth: 0,
