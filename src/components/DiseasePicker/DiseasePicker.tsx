@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {ScrollView, Text, View} from 'react-native';
+import { Text, View} from 'react-native';
 import DropDownPicker, {
   ItemType,
   ValueType,
@@ -52,7 +52,6 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
         setItems={setBloodDiseases}
         dropDownDirection="TOP"
         closeOnBackPressed
-        
         style={styles.multiSelectDropdown}
         textStyle={styles.text}
         badgeDotColors={[

@@ -12,12 +12,13 @@ const TabNavigator = () => {
 
   return (
     <Tab.Navigator
+    
       initialRouteName="Home"
       screenOptions={{
         tabBarStyle: {
-          backgroundColor: isDarkMode
-            ? darkTheme.colors.background
-            : lightTheme.colors.background,
+          backgroundColor:'#FFF1F1',
+          paddingTop:15,
+          height:70
         },
         tabBarActiveTintColor: isDarkMode
           ? darkTheme.colors.primary
