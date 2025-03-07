@@ -27,24 +27,24 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
     {label: 'Thalassemia', value: 'Thalassemia'},
     {label: 'Von Willebrand Disease', value: 'Von Willebrand Disease'},
     {label: 'Others', value: 'Others'},
-    {label: 'None', value: 'None'},
   ]);
   const [openDisease, setOpenDisease] = useState(false);
   return (
     <>
       <Text style={styles.inputHeader}>Any Diseases</Text>
-      <ScrollView horizontal style={styles.container}>
+      {/* <ScrollView horizontal style={styles.container}>
         {disease.map((disease, index) => (
           <View key={index} style={styles.badgeContainer}>
             <Text style={styles.badgeText}>{disease}</Text>
           </View>
         ))}
-      </ScrollView>
+      </ScrollView> */}
       <DropDownPicker
         placeholder="Select Diseases"
         multiple
         listMode="SCROLLVIEW"
         open={openDisease}
+        mode="BADGE"
         value={disease}
         items={bloodDiseases}
         setOpen={setOpenDisease}
@@ -52,8 +52,20 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
         setItems={setBloodDiseases}
         dropDownDirection="TOP"
         closeOnBackPressed
+        
         style={styles.multiSelectDropdown}
         textStyle={styles.text}
+        badgeDotColors={[
+          '#e76f51',
+          '#e76f51',
+          '#e76f51',
+          '#e76f51',
+          '#e76f51',
+          '#e76f51',
+          '#e76f51',
+          '#e76f51',
+          '#e76f51',
+        ]}
         CloseIconComponent={({style}) => (
           <View style={[style, styles.icon]}>
             <Icon name="close" size={20} color="#888" />
@@ -71,7 +83,6 @@ const DiseasePicker = ({disease, setDisease}: DiseasePickerProps) => {
             <Icon name="chevron-up" size={20} color="#888" />
           </View>
         )}
-
       />
     </>
   );

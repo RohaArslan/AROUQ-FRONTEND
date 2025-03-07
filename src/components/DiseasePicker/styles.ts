@@ -27,6 +27,7 @@ export const createStyle = (theme: CustomTheme) =>
       fontFamily: Fonts.poppins,
       paddingBottom: 4,
       fontSize: 16,
+      marginTop: 18,
     },
     badgeText: {
       color: theme.colors.text,

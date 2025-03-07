@@ -38,6 +38,8 @@ const formSchema = z.object({
     .min(8, 'Password must be at least 8 characters long'),
   name: z.string(),
   email: z.string().email('Please enter a valid email address'),
+  bloodGroup: z.string().min(1, 'Blood group is required'),
+  dob: z.string().min(1, 'Date of birth is required'),
 });
 
 const SignUpScreen = () => {
@@ -133,11 +135,6 @@ const SignUpScreen = () => {
                 <>
                   <View style={styles.inputHeader}>
                     <Text style={styles.text_title}>Name*</Text>
-                    {errors.confirmPassword && (
-                      <Text style={[styles.error]}>
-                        {errors.confirmPassword.message as string}
-                      </Text>
-                    )}{' '}
                   </View>
 
                   <TextInput
@@ -146,7 +143,7 @@ const SignUpScreen = () => {
                     style={{
                       backgroundColor: '#FFF1F1',
                       height: 64,
-                      marginBottom: 20,
+                      marginBottom: 5,
                     }}
                     placeholderTextColor={'#A9A9A9'}
                     placeholder="Name"
@@ -162,6 +159,11 @@ const SignUpScreen = () => {
                 </>
               )}
             />
+            {errors.name && (
+              <Text style={[styles.error]}>
+                {errors.name.message as string}
+              </Text>
+            )}{' '}
           </View>
           <View>
             <Controller
@@ -171,11 +173,6 @@ const SignUpScreen = () => {
                 <>
                   <View style={styles.inputHeader}>
                     <Text style={styles.text_title}>Phone Number*</Text>
-                    {errors.confirmPassword && (
-                      <Text style={[styles.error]}>
-                        {errors.confirmPassword.message as string}
-                      </Text>
-                    )}{' '}
                   </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
@@ -184,7 +181,7 @@ const SignUpScreen = () => {
                     style={{
                       backgroundColor: '#FFF1F1',
                       height: 64,
-                      marginBottom: 20,
+                      marginBottom: 5,
                     }}
                     placeholderTextColor={'#A9A9A9'}
                     placeholder="Phone Number"
@@ -199,6 +196,11 @@ const SignUpScreen = () => {
                 </>
               )}
             />
+            {errors.phoneNumber && (
+              <Text style={[styles.error]}>
+                {errors.phoneNumber.message as string}
+              </Text>
+            )}{' '}
           </View>
           <View>
             <Controller
@@ -208,11 +210,6 @@ const SignUpScreen = () => {
                 <>
                   <View style={styles.inputHeader}>
                     <Text style={styles.text_title}>Password*</Text>
-                    {errors.confirmPassword && (
-                      <Text style={[styles.error]}>
-                        {errors.confirmPassword.message as string}
-                      </Text>
-                    )}
                   </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
@@ -221,7 +218,7 @@ const SignUpScreen = () => {
                     style={{
                       backgroundColor: '#FFF1F1',
                       height: 64,
-                      marginBottom: 20,
+                      marginBottom: 5,
                     }}
                     placeholderTextColor={'#A9A9A9'}
                     placeholder="Password"
@@ -237,6 +234,11 @@ const SignUpScreen = () => {
                 </>
               )}
             />
+            {errors.password && (
+              <Text style={[styles.error]}>
+                {errors.password.message as string}
+              </Text>
+            )}
           </View>
           <View>
             <Controller
@@ -246,11 +248,6 @@ const SignUpScreen = () => {
                 <>
                   <View style={styles.inputHeader}>
                     <Text style={styles.text_title}>Confirm Password*</Text>
-                    {errors.confirmPassword && (
-                      <Text style={[styles.error]}>
-                        {errors.confirmPassword.message as string}
-                      </Text>
-                    )}
                   </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
@@ -259,7 +256,7 @@ const SignUpScreen = () => {
                     style={{
                       backgroundColor: '#FFF1F1',
                       height: 64,
-                      marginBottom: 20,
+                      marginBottom: 5,
                     }}
                     placeholderTextColor={'#A9A9A9'}
                     placeholder="Confirm Password"
@@ -275,6 +272,11 @@ const SignUpScreen = () => {
                 </>
               )}
             />
+            {errors.confirmPassword && (
+              <Text style={[styles.error]}>
+                {errors.confirmPassword.message as string}
+              </Text>
+            )}
           </View>
           <View>
             <Controller
@@ -284,11 +286,6 @@ const SignUpScreen = () => {
                 <>
                   <View style={styles.inputHeader}>
                     <Text style={styles.text_title}>Email Address*</Text>
-                    {errors.confirmPassword && (
-                      <Text style={[styles.error]}>
-                        {errors.confirmPassword.message as string}
-                      </Text>
-                    )}
                   </View>
                   <TextInput
                     textColor={isDarkMode ? '#fff' : '#000'}
@@ -297,7 +294,7 @@ const SignUpScreen = () => {
                     style={{
                       backgroundColor: '#FFF1F1',
                       height: 64,
-                      marginBottom: 20,
+                      marginBottom: 5,
                     }}
                     placeholderTextColor={'#A9A9A9'}
                     placeholder="Email"
@@ -311,9 +308,16 @@ const SignUpScreen = () => {
                 </>
               )}
             />
+            {errors.email && (
+              <Text style={[styles.error]}>
+                {errors.email.message as string}
+              </Text>
+            )}
           </View>
-
-          <Text style={styles.inputHeader}>Blood Group*</Text>
+          {/* <Text style={styles.inputHeader}>Blood Group*</Text> */}
+          <View style={styles.inputHeader}>
+            <Text style={styles.text_title}>Blood Group*</Text>
+          </View>
           <DropDownPicker
             placeholder="Select Blood Group"
             listMode="SCROLLVIEW"
@@ -341,8 +345,17 @@ const SignUpScreen = () => {
             )}
           />
 
+          {errors.bloodGroup && (
+            <Text style={styles.error}>{errors.bloodGroup.message}</Text>
+          )}
+        </View>
+        <View>
           <DiseasePicker disease={disease} setDisease={setDisease} />
-          <Text style={styles.inputHeader}>Date of Birth*</Text>
+          {/* <Text style={styles.inputHeader}>Date of Birth*</Text> */}
+          <View style={styles.inputHeader}>
+            <Text style={styles.text_title}>Date of Birth*</Text>
+          </View>
+
           <Button
             style={styles.dobPicker}
             buttonColor="00FFFFFF"
@@ -355,8 +368,9 @@ const SignUpScreen = () => {
             }}
             onPress={() => setDOB(true)}>
             <View style={styles.dobTextWrapper}>
-              <Text>{date ? date.toDateString() : 'Date of Birth'}</Text>
-              <View style={styles.icon}>
+              <Text style= {styles.dobtext}> 
+                {date ? date.toDateString() : 'Date of Birth'}</Text>
+              <View style={styles.iconcal}>
                 <Icon name="calendar" size={20} color="#888" />
               </View>
             </View>
@@ -374,6 +388,7 @@ const SignUpScreen = () => {
               setDOB(false);
             }}
           />
+          {errors.dob && <Text style={styles.error}>{errors.dob.message}</Text>}
         </View>
 
         <Button
