@@ -4,7 +4,8 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import {useAppSelector} from '../redux/store';
 import {darkTheme, lightTheme} from '../theme/theme';
 import Home from '../screens/Home';
-
+import {View, TouchableOpacity, StyleSheet} from 'react-native';
+import { TouchableOpacityProps } from 'react-native';
 const Tab = createBottomTabNavigator();
 
 const TabNavigator = () => {
@@ -12,28 +13,20 @@ const TabNavigator = () => {
 
   return (
     <Tab.Navigator
-    
       initialRouteName="Home"
       screenOptions={{
+        tabBarActiveTintColor: '#9C2A25',
+        tabBarInactiveTintColor: 'gray',
         tabBarStyle: {
-          backgroundColor:'#FFF1F1',
-          paddingTop:15,
-          height:70
+          height: 85, // Increase height a bit
+          //paddingBottom: 25, // More bottom padding
+          paddingTop: 10,
+          borderTopLeftRadius: 20,
+          borderTopRightRadius: 20,
+          backgroundColor: 'white',
+          elevation: 5,
+
         },
-        tabBarActiveTintColor: isDarkMode
-          ? darkTheme.colors.primary
-          : lightTheme.colors.primary,
-        headerStyle: {
-          backgroundColor: isDarkMode
-            ? darkTheme.colors.background
-            : lightTheme.colors.background,
-          borderBottomColor: '#B0B0B0',
-          borderBottomWidth: 1,
-        },
-        headerTintColor: isDarkMode
-          ? darkTheme.colors.text
-          : lightTheme.colors.text,
-        headerTitleAlign: 'center',
         tabBarShowLabel: false,
       }}>
       <Tab.Screen
@@ -42,45 +35,87 @@ const TabNavigator = () => {
         options={{
           header: () => <></>,
           tabBarIcon: ({color, size}) => (
-            <MaterialCommunityIcons name="home" color={color} size={size} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        component={() => <></>}
-        name="Chats"
-        options={{
-          tabBarIcon: ({color, size}) => (
-            <MaterialCommunityIcons name="chat" color={color} size={size} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        component={() => <></>}
-        name="EmergencyContacts"
-        options={{
-          headerShown: false,
-
-          tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons
-              name="alarm-light"
+              name="home-variant"
               color={color}
-              size={size}
+              size={30}
             />
           ),
         }}
       />
       <Tab.Screen
         component={() => <></>}
-        name="Settings"
+        name="Search"
         options={{
           tabBarIcon: ({color, size}) => (
-            <MaterialCommunityIcons name="cog" color={color} size={size} />
+            <MaterialCommunityIcons name="magnify" color={color} size={30} />
+          ),
+        }}
+      />
+
+      <Tab.Screen
+        name="Create-request"
+        component={() => <></>}
+        options={{
+          tabBarButton: props => (
+            <TouchableOpacity
+              {...(props as TouchableOpacityProps)}
+              style={styles.customButton}
+              onPress={props.onPress}>
+              <View style={styles.innerCircle}>
+                <MaterialCommunityIcons name="water" color="#fff" size={30} />
+              </View>
+            </TouchableOpacity>
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Bloodbanks"
+        component={() => <></>}
+        options={{
+          tabBarIcon: ({color, size}) => (
+            <MaterialCommunityIcons
+              name="home-city-outline"
+              color={color}
+              size={30}
+            />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={() => <></>}
+        options={{
+          tabBarIcon: ({color, size}) => (
+            <MaterialCommunityIcons
+              name="account-outline"
+              color={color}
+              size={30}
+            />
           ),
         }}
       />
     </Tab.Navigator>
   );
 };
-
+const styles = StyleSheet.create({
+  customButton: {
+    top: -30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  innerCircle: {
+    width: 65,
+    height: 65,
+    backgroundColor: '#8B0000', // Dark Red color for the middle button
+    borderRadius: 35,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 8,
+  },
+});
 export default TabNavigator;
