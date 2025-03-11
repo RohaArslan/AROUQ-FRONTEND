@@ -1,8 +1,25 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useNavigation } from '@react-navigation/native';
+
+// 🔹 Function to Render Each Option Button
+const renderOption = (iconName: string, label: string) => {
+  return (
+    <Pressable 
+      style={({ pressed }) => [styles.optionButton, pressed && styles.optionButtonPressed]} 
+      onPress={() => console.log(`${label} Pressed`)}
+    >
+      <MaterialCommunityIcons name={iconName} size={24} color="black" />
+      <Text style={styles.optionText}>{label}</Text>
+      <MaterialCommunityIcons name="chevron-right" size={24} color="black" />
+    </Pressable>
+  );
+};
 
 const ProfileScreen = () => {
+  const navigation = useNavigation(); // ✅ Navigation Hook
+
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const userName = "Ali Aslam";
   const userAge = 24;
@@ -29,7 +46,10 @@ const ProfileScreen = () => {
       <Text style={styles.userInfo}>{userAge} | {userBloodGroup}</Text>
 
       {/* 🔹 View Profile Details Button */}
-      <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} onPress={() => console.log('View Profile Pressed')}>
+      <Pressable 
+        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} 
+        onPress={() => navigation.navigate('ProfileDetailsScreen')}  
+      >
         <Text style={styles.buttonText}>View Profile Details</Text>
       </Pressable>
 
@@ -54,27 +74,13 @@ const ProfileScreen = () => {
   );
 };
 
-// 🔹 Function to Render Each Option Button
-const renderOption = (iconName: string, label: string) => {
-  return (
-    <Pressable 
-      style={({ pressed }) => [styles.optionButton, pressed && styles.optionButtonPressed]} 
-      onPress={() => console.log(`${label} Pressed`)}
-    >
-      <MaterialCommunityIcons name={iconName} size={24} color="black" />
-      <Text style={styles.optionText}>{label}</Text>
-      <MaterialCommunityIcons name="chevron-right" size={24} color="black" />
-    </Pressable>
-  );
-};
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'flex-start',
     alignItems: 'center',
     backgroundColor: 'white',
-    paddingTop: 50,
+    paddingTop: 25,
   },
   title: {
     fontSize: 18,
@@ -148,7 +154,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     position: 'absolute',
-    bottom: 40,
+    bottom: 65,
     left: 28,
     padding: 10,
   },
