@@ -6,6 +6,8 @@ import {darkTheme, lightTheme} from '../theme/theme';
 import Home from '../screens/Home';
 import {View, TouchableOpacity, StyleSheet} from 'react-native';
 import { TouchableOpacityProps } from 'react-native';
+import ProfileScreen from '../screens/ProfileScreen'; 
+
 const Tab = createBottomTabNavigator();
 
 const TabNavigator = () => {
@@ -84,7 +86,7 @@ const TabNavigator = () => {
       />
       <Tab.Screen
         name="Profile"
-        component={() => <></>}
+        component={ProfileScreen}
         options={{
           tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons

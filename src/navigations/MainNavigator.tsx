@@ -7,6 +7,7 @@ import {
 import {CommonActions} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 
+import ProfileScreen from '../screens/ProfileScreen';
 import SplashScreen from '../screens/SplashScreen';
 import DonateWelcomeScreen from '../screens/WelcomeScreen/DonateWelcomeScreen';
 import RequestWelcomeScreen from '../screens/WelcomeScreen/RequestWelcomeScreen';
@@ -79,6 +80,7 @@ const MainNavigator = () => {
         <Stack.Screen name="Home" component={TabNavigator} />
         <Stack.Screen name="Conversation" component={Conversation} />
         <Stack.Screen name="ChatArea" component={ChatArea} />
+        <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
