@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
+import {navigate} from '../../navigations/MainNavigator';
 
 // 🔹 Function to Render Each Option Button
 const renderOption = (iconName: string, label: string) => {
@@ -84,7 +85,7 @@ const ProfileScreen = () => {
           styles.signOutButton,
           pressed && styles.signOutButtonPressed,
         ]}
-        onPress={() => console.log('Sign Out Pressed')}>
+        onPress={() => navigation.navigate('SignInScreen')}>
         <MaterialCommunityIcons name="logout" size={24} color="#9C2A25" />
         <Text style={styles.signOutText}>Sign Out</Text>
       </Pressable>
