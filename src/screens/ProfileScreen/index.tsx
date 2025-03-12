@@ -1,15 +1,24 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, Image, Pressable } from 'react-native';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  Pressable,
+  ScrollView,
+} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
 // 🔹 Function to Render Each Option Button
 const renderOption = (iconName: string, label: string) => {
   return (
-    <Pressable 
-      style={({ pressed }) => [styles.optionButton, pressed && styles.optionButtonPressed]} 
-      onPress={() => console.log(`${label} Pressed`)}
-    >
+    <Pressable
+      style={({pressed}) => [
+        styles.optionButton,
+        pressed && styles.optionButtonPressed,
+      ]}
+      onPress={() => console.log(`${label} Pressed`)}>
       <MaterialCommunityIcons name={iconName} size={24} color="black" />
       <Text style={styles.optionText}>{label}</Text>
       <MaterialCommunityIcons name="chevron-right" size={24} color="black" />
@@ -18,24 +27,30 @@ const renderOption = (iconName: string, label: string) => {
 };
 
 const ProfileScreen = () => {
-  const navigation = useNavigation(); // ✅ Navigation Hook
-
+  const navigation = useNavigation();
   const [profileImage, setProfileImage] = useState<string | null>(null);
-  const userName = "Ali Aslam";
+  const userName = 'Ali Aslam';
   const userAge = 24;
-  const userBloodGroup = "AB+";
+  const userBloodGroup = 'AB+';
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.scrollContainer}
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled">
       {/* 🔹 Title at the Top */}
       <Text style={styles.title}>Your Profile</Text>
 
       {/* 🔹 Profile Image or Default Icon */}
       {profileImage ? (
-        <Image source={{ uri: profileImage }} style={styles.profileImage} />
+        <Image source={{uri: profileImage}} style={styles.profileImage} />
       ) : (
         <View style={styles.iconContainer}>
-          <MaterialCommunityIcons name="account-circle" size={130} color="gray" />
+          <MaterialCommunityIcons
+            name="account-circle"
+            size={130}
+            color="gray"
+          />
         </View>
       )}
 
@@ -43,44 +58,48 @@ const ProfileScreen = () => {
       <Text style={styles.userName}>{userName}</Text>
 
       {/* 🔹 Age & Blood Group */}
-      <Text style={styles.userInfo}>{userAge} | {userBloodGroup}</Text>
+      <Text style={styles.userInfo}>
+        {userAge} | {userBloodGroup}
+      </Text>
 
       {/* 🔹 View Profile Details Button */}
-      <Pressable 
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} 
-        onPress={() => navigation.navigate('ProfileDetailsScreen')}  
-      >
+      <Pressable
+        style={({pressed}) => [styles.button, pressed && styles.buttonPressed]}
+        onPress={() => navigation.navigate('ProfileDetailsScreen')}>
         <Text style={styles.buttonText}>View Profile Details</Text>
       </Pressable>
 
       {/* 🔹 Options List */}
       <View style={styles.optionsContainer}>
-        {renderOption("clipboard-check", "Track Your Eligibility")}
-        {renderOption("history", "Requests History")}
-        {renderOption("charity", "Donations History")}
-        {renderOption("file-document-outline", "Terms & Conditions")}
-        {renderOption("alert-circle-outline", "Report a Problem")}
+        {renderOption('clipboard-check', 'Track Your Eligibility')}
+        {renderOption('history', 'Requests History')}
+        {renderOption('charity', 'Donations History')}
+        {renderOption('file-document-outline', 'Terms & Conditions')}
+        {renderOption('alert-circle-outline', 'Report a Problem')}
       </View>
 
-      {/* 🔹 Sign Out Button (Bottom Left) */}
-      <Pressable 
-        style={({ pressed }) => [styles.signOutButton, pressed && styles.signOutButtonPressed]} 
-        onPress={() => console.log('Sign Out Pressed')}
-      >
+      {/* 🔹 Sign Out Button */}
+      <Pressable
+        style={({pressed}) => [
+          styles.signOutButton,
+          pressed && styles.signOutButtonPressed,
+        ]}
+        onPress={() => console.log('Sign Out Pressed')}>
         <MaterialCommunityIcons name="logout" size={24} color="#9C2A25" />
         <Text style={styles.signOutText}>Sign Out</Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  scrollContainer: {
     flex: 1,
-    justifyContent: 'flex-start',
-    alignItems: 'center',
     backgroundColor: 'white',
-    paddingTop: 25,
+  },
+  container: {
+    alignItems: 'center',
+    paddingVertical: 25,
   },
   title: {
     fontSize: 18,
@@ -121,7 +140,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   buttonPressed: {
-    backgroundColor: '#750D1D', // Darker red when pressed
+    backgroundColor: '#750D1D',
   },
   buttonText: {
     color: 'white',
@@ -141,7 +160,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#E0E0E0',
   },
   optionButtonPressed: {
-    backgroundColor: '#F5F5F5', // Light gray hover effect
+    backgroundColor: '#F5F5F5',
   },
   optionText: {
     flex: 1,
@@ -149,18 +168,16 @@ const styles = StyleSheet.create({
     color: 'black',
     marginLeft: 10,
   },
-  // 🔹 Sign Out Button Styles
   signOutButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    position: 'absolute',
-    bottom: 65,
-    left: 28,
+    marginTop: 30,
     padding: 10,
+    backgroundColor: '#FFF0F0',
+    borderRadius: 10,
   },
   signOutButtonPressed: {
-    backgroundColor: '#F8E0E0', // Light red effect when pressed
-    borderRadius: 5,
+    backgroundColor: '#F8E0E0',
   },
   signOutText: {
     fontSize: 16,
