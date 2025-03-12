@@ -21,7 +21,7 @@ import TabNavigator from './TabNavigator';
 import Conversation from '../screens/Chat/Conversation';
 import ChatArea from '../screens/Chat/ChatArea/chatArea';
 import ProfileDetailsScreen from '../screens/ProfileDetailsScreen';  
-import ProfileEditScreen from '../screens/ProfileEditScreen.tsx'; // ✅ Import Profile Edit Screen
+import ProfileEditScreen from '../screens/ProfileEditScreen/ProfileEditScreen.tsx'; // ✅ Import Profile Edit Screen
 
 
 

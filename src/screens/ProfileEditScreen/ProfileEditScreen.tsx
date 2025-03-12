@@ -1,7 +1,15 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, Image, Pressable, ScrollView } from 'react-native';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  Image,
+  Pressable,
+  ScrollView,
+} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 
 const ProfileEditScreen = () => {
   const navigation = useNavigation();
@@ -16,11 +24,10 @@ const ProfileEditScreen = () => {
   const [diseases, setDiseases] = useState('None');
 
   return (
-    <ScrollView 
-      contentContainerStyle={styles.scrollContainer} 
+    <ScrollView
+      contentContainerStyle={styles.scrollContainer}
       showsVerticalScrollIndicator={false}
-      keyboardShouldPersistTaps="handled"
-    >
+      keyboardShouldPersistTaps="handled">
       <View style={styles.container}>
         {/* 🔹 Header with Back Button */}
         <View style={styles.header}>
@@ -32,8 +39,16 @@ const ProfileEditScreen = () => {
 
         {/* 🔹 Profile Image or Default Icon */}
         <View style={styles.profileImageContainer}>
-          <Image source={{ uri: 'https://via.placeholder.com/130' }} style={styles.profileImage} />
-          <MaterialCommunityIcons name="account-circle" size={130} color="gray" style={styles.profileIcon} />
+          <Image
+            source={{uri: 'https://via.placeholder.com/130'}}
+            style={styles.profileImage}
+          />
+          <MaterialCommunityIcons
+            name="account-circle"
+            size={130}
+            color="gray"
+            style={styles.profileIcon}
+          />
         </View>
 
         {/* 🔹 Editable Profile Fields */}
@@ -48,7 +63,9 @@ const ProfileEditScreen = () => {
         </View>
 
         {/* 🔹 Save Button */}
-        <Pressable style={styles.saveButton} onPress={() => console.log('Profile Saved')}>
+        <Pressable
+          style={styles.saveButton}
+          onPress={() => console.log('Profile Saved')}>
           <Text style={styles.saveButtonText}>Save Changes</Text>
         </Pressable>
       </View>
@@ -56,7 +73,12 @@ const ProfileEditScreen = () => {
   );
 
   // 🔹 Function to Render Editable Input Fields
-  function renderEditableField(label: string, value: string, setValue: (text: string) => void, isPassword: boolean = false) {
+  function renderEditableField(
+    label: string,
+    value: string,
+    setValue: (text: string) => void,
+    isPassword: boolean = false,
+  ) {
     return (
       <View style={styles.field}>
         <Text style={styles.label}>{label}</Text>
@@ -77,26 +99,24 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',  // Ensures vertical alignment
     marginBottom: 20,
-    position: 'relative',  // Allows absolute positioning for title
+    paddingHorizontal: 10,
   },
   headerTitle: {
+    flex: 1, // Ensures the title takes available space and is centered
     fontSize: 20,
     fontWeight: 'bold',
     color: 'black',
-    position: 'absolute', // Centers independently of buttons
-    left: 0,
-    right: 0,
     textAlign: 'center',
   },
+
   scrollContainer: {
     flexGrow: 1, // Allows the scroll view to grow beyond screen height
     paddingBottom: 50, // Adds space at the bottom
   },
   container: {
     backgroundColor: 'white',
-    padding: 30,
+    padding: 20,
   },
 
   profileImageContainer: {
