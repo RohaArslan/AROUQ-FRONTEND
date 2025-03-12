@@ -7,6 +7,7 @@ import {
 import {CommonActions} from '@react-navigation/native';
 import {createStackNavigator} from '@react-navigation/stack';
 
+import ProfileScreen from '../screens/ProfileScreen';
 import SplashScreen from '../screens/SplashScreen';
 import DonateWelcomeScreen from '../screens/WelcomeScreen/DonateWelcomeScreen';
 import RequestWelcomeScreen from '../screens/WelcomeScreen/RequestWelcomeScreen';
@@ -19,6 +20,10 @@ import SignUpScreen from '../screens/Authentication/SignUpScreen';
 import TabNavigator from './TabNavigator';
 import Conversation from '../screens/Chat/Conversation';
 import ChatArea from '../screens/Chat/ChatArea/chatArea';
+import ProfileDetailsScreen from '../screens/ProfileDetailsScreen';  
+import ProfileEditScreen from '../screens/ProfileEditScreen.tsx'; // ✅ Import Profile Edit Screen
+
+
 
 const Stack = createStackNavigator();
 
@@ -60,6 +65,10 @@ const MainNavigator = () => {
           name="RequestWelcomeScreen"
           component={RequestWelcomeScreen}
         />
+        <Stack.Screen 
+         name="ProfileDetailsScreen" 
+         component={ProfileDetailsScreen} 
+        />
         <Stack.Screen
           name="TrackWelcomeScreen"
           component={TrackWelcomeScreen}
@@ -69,16 +78,22 @@ const MainNavigator = () => {
           name="ForgotPasswordScreen"
           component={ForgotPasswordScreen}
         />
+        
         <Stack.Screen
           name="ResetPasswordScreen"
           component={ResetPasswordScreen}
         />
+        
         {/* <Stack.Screen name="Home" component={Home} /> */}
         <Stack.Screen name="NewPasswordScreen" component={NewPasswordScreen} />
         <Stack.Screen name="SignUpScreen" component={SignUpScreen} />
         <Stack.Screen name="Home" component={TabNavigator} />
         <Stack.Screen name="Conversation" component={Conversation} />
         <Stack.Screen name="ChatArea" component={ChatArea} />
+        <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+        <Stack.Screen name="ProfileEditScreen" component={ProfileEditScreen} />
+
+
       </Stack.Navigator>
     </NavigationContainer>
   );
