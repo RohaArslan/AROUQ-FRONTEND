@@ -21,7 +21,11 @@ import TabNavigator from './TabNavigator';
 import Conversation from '../screens/Chat/Conversation';
 import ChatArea from '../screens/Chat/ChatArea/chatArea';
 import ProfileDetailsScreen from '../screens/ProfileDetailsScreen';  
-import ProfileEditScreen from '../screens/ProfileEditScreen/ProfileEditScreen.tsx'; // ✅ Import Profile Edit Screen
+import ProfileEditScreen from '../screens/ProfileEditScreen/ProfileEditScreen.tsx'; 
+import ReportAProblemScreen from '../screens/ReportAProblem';
+import DonationHistoryScreen from '../screens/DonationHistory';
+
+
 
 
 
@@ -92,6 +96,11 @@ const MainNavigator = () => {
         <Stack.Screen name="ChatArea" component={ChatArea} />
         <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
         <Stack.Screen name="ProfileEditScreen" component={ProfileEditScreen} />
+        <Stack.Screen name="ReportAProblemScreen" component={ReportAProblemScreen} />
+        <Stack.Screen name="DonationHistoryScreen" component={DonationHistoryScreen} />
+
+
+
 
 
       </Stack.Navigator>
