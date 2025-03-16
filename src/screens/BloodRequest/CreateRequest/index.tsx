@@ -1,0 +1,285 @@
+import React, {useEffect, useState} from 'react';
+import {View, Text, TextInput, useColorScheme} from 'react-native';
+import {useForm, Controller} from 'react-hook-form';
+import {zodResolver} from '@hookform/resolvers/zod';
+import {z} from 'zod';
+import {Button, RadioButton} from 'react-native-paper';
+import createStyles from './styles';
+import {darkTheme, lightTheme} from '../../../theme/theme';
+import Fonts from '../../../styles/font';
+import DatePicker from 'react-native-date-picker';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {ScrollView} from 'react-native-gesture-handler';
+import DropDownPicker from 'react-native-dropdown-picker';
+
+// **Validation Schema**
+const schema = z.object({
+  requester: z.enum(['myself', 'someoneElse']),
+  recipientName: z.string().min(2, 'Recipient Name is required').optional(),
+  amount: z.string().min(1, 'Amount is required'),
+  hospital: z.string().min(1, 'Hospital is required'),
+  reason: z.string().min(1, 'Reason is required'),
+});
+
+const CreateRequestScreen = () => {
+  const [requester, setRequester] = useState('myself');
+  const [open, setOpen] = useState<boolean>(false);
+  const [bloodGroup, setBloodGroup] = useState<string | null>(null);
+  const [bloodGroupError, setBloodGroupError] = useState<string | null>(null);
+  const [dateError, setDateError] = useState<string | null>(null);
+  const [items, setItems] = useState([
+    {label: 'A+', value: 'A+'},
+    {label: 'A-', value: 'A-'},
+    {label: 'B+', value: 'B+'},
+    {label: 'B-', value: 'B-'},
+    {label: 'O+', value: 'O+'},
+    {label: 'O-', value: 'O-'},
+    {label: 'AB+', value: 'AB+'},
+    {label: 'AB-', value: 'AB-'},
+  ]);
+  const isDarkMode = useColorScheme() === 'dark';
+
+  // Generate styles based on theme
+  const styles = createStyles(isDarkMode ? darkTheme : lightTheme);
+  const [dob, setDOB] = useState<boolean>(false);
+  const [date, setDate] = useState<Date>();
+
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    formState: {errors},
+    watch,
+  } = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      requester: 'myself',
+      recipientName: '',
+      amount: '',
+      hospital: '',
+      reason: '',
+    },
+  });
+
+  const request = watch('requester');
+
+  const onSubmit = async (data: z.infer<typeof schema>) => {
+    if (!bloodGroup) setBloodGroupError('Blood group is required');
+    if (!date) setDateError('Date is required');
+    console.log('hello');
+    console.log(bloodGroup);
+    console.log(date);
+    console.log('Form Data:', data);
+  };
+
+  useEffect(() => {
+    if (request === 'myself') {
+      setValue('recipientName', 'Me'); // Set default when "Myself" is selected
+    } else {
+      setValue('recipientName', ''); // Reset when "Someone Else" is selected
+    }
+  }, [request, setValue]);
+
+  return (
+    <ScrollView style={styles.container}>
+      {/* Requesting Blood For */}
+      <Text style={styles.label}>Requesting Blood For *</Text>
+      <View style={styles.radioGroup}>
+        <RadioButton.Group
+          onValueChange={value => setRequester(value)}
+          value={requester}>
+          <View style={styles.radioItem}>
+            <RadioButton value="myself" color={isDarkMode ? '#fff' : '#000'} />
+            <Text style={styles.label}>Myself</Text>
+          </View>
+        </RadioButton.Group>
+        <RadioButton.Group
+          onValueChange={value => setRequester(value)}
+          value={requester}>
+          <View style={styles.radioItem}>
+            <RadioButton
+              value="someoneElse"
+              color={isDarkMode ? '#fff' : '#000'}
+            />
+            <Text style={styles.label}>Someone Else</Text>
+          </View>
+        </RadioButton.Group>
+      </View>
+
+      {/* Recipient Name (Conditional) */}
+      {requester === 'someoneElse' && (
+        <>
+          <Text style={styles.label}>Recipient Name *</Text>
+          <Controller
+            control={control}
+            name="recipientName"
+            render={({field: {onChange, value}}) => (
+              <TextInput
+                style={styles.input}
+                placeholder="Enter recipient name"
+                onChangeText={onChange}
+                value={value}
+                placeholderTextColor={"'#A9A9A9'"}
+              />
+            )}
+          />
+          {errors.recipientName && (
+            <Text style={styles.errorText}>{errors.recipientName.message}</Text>
+          )}
+        </>
+      )}
+
+      {/* Blood Group */}
+      <Text style={styles.label}>Select Group *</Text>
+      <DropDownPicker
+        placeholder="Select Blood Group"
+        listMode="SCROLLVIEW"
+        open={open}
+        value={bloodGroup}
+        items={items}
+        setValue={setBloodGroup}
+        setOpen={setOpen}
+        setItems={setItems}
+        dropDownDirection="BOTTOM"
+        closeOnBackPressed
+        style={styles.dropdown}
+        textStyle={styles.text}
+        placeholderStyle={styles.placeholder}
+        dropDownContainerStyle={styles.dropDownContainer}
+        ArrowDownIconComponent={({style}) => (
+          <View style={[style, styles.icon]}>
+            <Icon name="chevron-down" size={20} color="#888" />
+          </View>
+        )}
+        ArrowUpIconComponent={({style}) => (
+          <View style={[style, styles.icon]}>
+            <Icon name="chevron-up" size={20} color="#888" />
+          </View>
+        )}
+      />
+
+      {bloodGroupError && (
+        <Text style={styles.errorText}>{'Blood group is required'}</Text>
+      )}
+
+      {/* Amount of Blood Required */}
+      <Text style={styles.label}>Amount of Blood Required *</Text>
+      <Controller
+        control={control}
+        name="amount"
+        render={({field: {onChange, value}}) => (
+          <TextInput
+            style={styles.input}
+            placeholder="No. of Bottles (Pints)"
+            keyboardType="numeric"
+            onChangeText={onChange}
+            value={value}
+            placeholderTextColor={"'#A9A9A9'"}
+          />
+        )}
+      />
+      {errors.amount && (
+        <Text style={styles.errorText}>{errors.amount.message}</Text>
+      )}
+
+      {/* Date and Time */}
+      <Text style={styles.label}>Date and Time *</Text>
+      <View>
+        {/* <Text style={styles.inputHeader}>Date of Birth*</Text> */}
+        <Button
+          style={styles.dobPicker}
+          buttonColor="00FFFFFF"
+          labelStyle={{
+            padding: 10,
+            fontWeight: '800',
+            fontFamily: Fonts.poppins,
+            width: '100%',
+            color: '#9C2A25',
+          }}
+          onPress={() => setDOB(true)}>
+          <View style={styles.dobTextWrapper}>
+            <Text style={styles.dobtext}>
+              {date ? date.toDateString() : 'Date and Time'}
+            </Text>
+            <View>
+              <Icon name="calendar" size={20} color="#888" />
+            </View>
+          </View>
+        </Button>
+        <DatePicker
+          modal
+          mode="datetime"
+          open={dob}
+          date={new Date()}
+          onConfirm={(selectedDate: Date) => {
+            setDOB(false);
+            setDate(selectedDate);
+          }}
+          onCancel={() => {
+            setDOB(false);
+          }}
+        />
+        {/* {errors.dob && <Text style={styles.error}>{errors.dob.message}</Text>} */}
+      </View>
+      {dateError && (
+        <Text style={styles.errorText}>{'Date time is required'}</Text>
+      )}
+
+      {/* Hospital Name */}
+      <Text style={styles.label}>Hospital Name *</Text>
+      <Controller
+        control={control}
+        name="hospital"
+        render={({field: {onChange, value}}) => (
+          <TextInput
+            style={styles.input}
+            placeholder="Select Hospital"
+            onChangeText={onChange}
+            value={value}
+            placeholderTextColor={"'#A9A9A9'"}
+          />
+        )}
+      />
+      {errors.hospital && (
+        <Text style={styles.errorText}>{errors.hospital.message}</Text>
+      )}
+
+      {/* Reason */}
+      <Text style={styles.label}>Why do you need blood? *</Text>
+      <Controller
+        control={control}
+        name="reason"
+        render={({field: {onChange, value}}) => (
+          <TextInput
+            style={styles.textArea}
+            placeholder="Patient Condition"
+            multiline
+            onChangeText={onChange}
+            value={value}
+            placeholderTextColor={"'#A9A9A9'"}
+          />
+        )}
+      />
+      {errors.reason && (
+        <Text style={styles.errorText}>{errors.reason.message}</Text>
+      )}
+
+      {/* Submit Button */}
+      <Button
+        onPress={handleSubmit(onSubmit)}
+        style={styles.btnStyle}
+        buttonColor="#9C2A25"
+        labelStyle={{
+          padding: 7,
+          fontWeight: '800',
+          fontFamily: Fonts.poppins,
+          width: '100%',
+          color: 'white',
+        }}>
+        <Text>Create Request</Text>
+      </Button>
+    </ScrollView>
+  );
+};
+
+export default CreateRequestScreen;
