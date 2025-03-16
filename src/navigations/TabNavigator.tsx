@@ -1,17 +1,23 @@
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {useAppSelector} from '../redux/store';
-import {darkTheme, lightTheme} from '../theme/theme';
 import Home from '../screens/Home';
 import {View, TouchableOpacity, StyleSheet} from 'react-native';
-import { TouchableOpacityProps } from 'react-native';
-import ProfileScreen from '../screens/ProfileScreen'; 
+import {TouchableOpacityProps} from 'react-native';
+import ProfileScreen from '../screens/ProfileScreen';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+
+import {useAppSelector} from '../redux/store';
+import {Text} from 'react-native-gesture-handler';
+import {StackNavigationProp} from '@react-navigation/stack';
+import {useNavigation} from '@react-navigation/native';
+import CreateRequestScreen from '../screens/BloodRequest/CreateRequest';
 
 const Tab = createBottomTabNavigator();
 
 const TabNavigator = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
+  const navigation = useNavigation<StackNavigationProp<any>>();
 
   return (
     <Tab.Navigator
@@ -27,7 +33,6 @@ const TabNavigator = () => {
           borderTopRightRadius: 20,
           backgroundColor: 'white',
           elevation: 5,
-
         },
         tabBarShowLabel: false,
       }}>
@@ -56,9 +61,37 @@ const TabNavigator = () => {
       />
 
       <Tab.Screen
-        name="Create-request"
-        component={() => <></>}
+        name="Create Request"
+        component={CreateRequestScreen}
         options={{
+          header: () => (
+            <View
+              style={{
+                ...styles.leftArrow,
+                backgroundColor: isDarkMode ? '#333' : '#fff',
+              }}>
+              {/* Left Arrow Button */}
+              <Icon
+                name="arrow-left"
+                size={25}
+                color={isDarkMode ? '#fff' : '#000'}
+                onPress={() => navigation.goBack()}
+              />
+
+              {/* Center Title */}
+              <Text
+                style={{
+                  fontSize: 18,
+                  fontWeight: 'bold',
+                  color: isDarkMode ? '#fff' : '#000',
+                }}>
+                Create Request
+              </Text>
+
+              {/* Right Empty View (to balance the layout) */}
+              <View style={{width: 25}} />
+            </View>
+          ),
           tabBarButton: props => (
             <TouchableOpacity
               {...(props as TouchableOpacityProps)}
@@ -118,6 +151,13 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.3,
     shadowRadius: 4,
     elevation: 8,
+  },
+  leftArrow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 15,
+    height: 50,
   },
 });
 export default TabNavigator;
