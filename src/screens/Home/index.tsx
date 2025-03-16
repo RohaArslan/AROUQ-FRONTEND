@@ -16,12 +16,20 @@ const Home = () => {
     <View style={styles.homeWrapper}>
       <View style={styles.homeHeader}>
         <Text style={styles.companyName}>AROUQ</Text>
-        <Icon
-          onPress={() => navigation.push('Conversation')}
-          name="chat"
-          color={'#000'}
-          size={25}
-        />
+        <View style={styles.iconContainer}>
+          <Icon
+            onPress={() => navigation.push('Conversation')}
+            name="chat"
+            color={'#000'}
+            size={25}
+          />
+          <Icon
+            onPress={() => navigation.navigate('NotificationScreen')} // ✅ Ensure this matches MainNavigator
+            name="bell" // Bell icon for notifications
+            color={'#000'}
+            size={25}
+          />
+        </View>
       </View>
     </View>
   );
