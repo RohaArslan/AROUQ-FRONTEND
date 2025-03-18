@@ -1,73 +1,19 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, FlatList, TouchableOpacity} from 'react-native';
 import {createStyle} from './styles';
-import CommonStyles from '../../assets/CommonStyles';
 import {useAppSelector} from '../../redux/store';
 import {darkTheme, lightTheme} from '../../theme/theme';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {useNavigation} from '@react-navigation/native';
+import {notificationData} from '../../mockData/notification';
 
-const NotificationsScreen = ({navigation}) => {
+const NotificationsScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
-  const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
   const style = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const navigation = useNavigation();
 
-  const [notifications, setNotifications] = useState([
-    {
-      id: '1',
-      message: 'BLOOD TYPE B+ REQUIRED NEAR BY YOUR LOCATION',
-      type: 'urgent',
-      unread: true,
-    },
-    {
-      id: '2',
-      message: 'BLOOD TYPE A- REQUIRED NEAR BY YOUR LOCATION',
-      type: 'urgent',
-      unread: true,
-    },
-    {
-      id: '3',
-      message: 'BLOOD TYPE O+ REQUIRED NEAR BY YOUR LOCATION',
-      type: 'urgent',
-      unread: true,
-    },
-    {
-      id: '4',
-      message: 'BLOOD TYPE AB+ REQUIRED NEAR BY YOUR LOCATION',
-      type: 'urgent',
-      unread: true,
-    },
-    {
-      id: '5',
-      message: 'BLOOD TYPE B+ REQUIRED NEAR BY YOUR LOCATION',
-      type: 'info',
-      unread: false,
-    },
-    {
-      id: '6',
-      message: 'BLOOD TYPE A- REQUIRED NEAR BY YOUR LOCATION',
-      type: 'info',
-      unread: false,
-    },
-    {
-      id: '7',
-      message: 'BLOOD TYPE O+ REQUIRED NEAR BY YOUR LOCATION',
-      type: 'info',
-      unread: false,
-    },
-    {
-      id: '8',
-      message: 'BLOOD TYPE AB+ REQUIRED NEAR BY YOUR LOCATION',
-      type: 'info',
-      unread: false,
-    },
-    {
-      id: '9',
-      message: 'BLOOD TYPE AB+ REQUIRED NEAR BY YOUR LOCATION',
-      type: 'info',
-      unread: false,
-    },
-  ]);
+  const [notifications, setNotifications] = useState(notificationData);
 
   // Mark notifications as read when the screen is opened
   useEffect(() => {
@@ -77,7 +23,7 @@ const NotificationsScreen = ({navigation}) => {
   }, []);
 
   // Render message with blood type in bold
-  const renderMessage = (message, isUnread) => {
+  const renderMessage = (message: string, isUnread: boolean) => {
     return message.split(' ').map((word, index) =>
       word.match(/(A\+|A-|B\+|B-|O\+|O-|AB\+|AB-)/) ? (
         <Text
