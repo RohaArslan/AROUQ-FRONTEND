@@ -75,7 +75,7 @@ const TabNavigator = () => {
                 name="arrow-left"
                 size={25}
                 color={isDarkMode ? '#fff' : '#000'}
-                onPress={() => navigation.goBack()}
+                onPress={() => navigation.push('Home')}
               />
 
               {/* Center Title */}
