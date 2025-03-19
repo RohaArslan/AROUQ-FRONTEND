@@ -20,9 +20,14 @@ import SignUpScreen from '../screens/Authentication/SignUpScreen';
 import TabNavigator from './TabNavigator';
 import Conversation from '../screens/Chat/Conversation';
 import ChatArea from '../screens/Chat/ChatArea/chatArea';
-import ProfileDetailsScreen from '../screens/ProfileDetailsScreen';
-import ProfileEditScreen from '../screens/ProfileEditScreen/ProfileEditScreen.tsx'; // ✅ Import Profile Edit Screen
-import NotificationScreen from '../screens/Notifications/NotificationScreen';
+import ProfileDetailsScreen from '../screens/ProfileDetailsScreen';  
+import ProfileEditScreen from '../screens/ProfileEditScreen/ProfileEditScreen.tsx'; 
+import ReportAProblemScreen from '../screens/ReportAProblem';
+import DonationHistoryScreen from '../screens/DonationHistory';
+import NotificationsScreen from '../screens/Notifications/NotificationScreen.tsx';
+
+
+
 
 
 const Stack = createStackNavigator();
@@ -85,7 +90,7 @@ const MainNavigator = () => {
         />
         <Stack.Screen
           name="NotificationScreen"
-          component={NotificationScreen}
+          component={NotificationsScreen}
         />
 
         {/* <Stack.Screen name="Home" component={Home} /> */}
@@ -97,6 +102,18 @@ const MainNavigator = () => {
         <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
 
         <Stack.Screen name="ProfileEditScreen" component={ProfileEditScreen} />
+        <Stack.Screen
+          name="ReportAProblemScreen"
+          component={ReportAProblemScreen}
+        />
+        <Stack.Screen
+          name="DonationHistoryScreen"
+          component={DonationHistoryScreen}
+        />
+        <Stack.Screen
+          name="ProfileDetailsScreen"
+          component={ProfileDetailsScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
