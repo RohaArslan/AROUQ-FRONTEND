@@ -1,11 +1,11 @@
 import React from 'react';
-import { View, Text, Image, Pressable, ScrollView } from 'react-native';
+import {View, Text, Image, Pressable, ScrollView} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
 
 const ProfileDetailsScreen = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
 
   const user = {
     name: 'Sara Khan',
@@ -36,7 +36,7 @@ const ProfileDetailsScreen = () => {
         {/* 🔹 Profile Image */}
         <View style={styles.profileImageContainer}>
           <Image
-            source={{ uri: 'https://via.placeholder.com/130' }}
+            source={{uri: 'https://via.placeholder.com/130'}}
             style={styles.profileImage}
           />
           <MaterialCommunityIcons

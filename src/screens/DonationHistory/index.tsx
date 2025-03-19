@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Text, Pressable, ScrollView } from 'react-native';
+import {View, Text, Pressable, ScrollView} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
 
 const DonationHistoryScreen = () => {
@@ -21,16 +21,22 @@ const DonationHistoryScreen = () => {
       <View style={styles.livesSavedContainer}>
         <Text style={styles.livesSavedLabel}>LIVES SAVED</Text>
         <View style={styles.livesSavedCircle}>
-          <Text style={styles.livesSavedNumber}>2</Text> {/* 🔹 Replace with dynamic data later */}
+          <Text style={styles.livesSavedNumber}>2</Text>{' '}
+          {/* 🔹 Replace with dynamic data later */}
         </View>
       </View>
 
       {/* 🔹 Donation Details (Horizontal Scroll) */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.donationScroll}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.donationScroll}>
         <View style={styles.donationCard}>
           <Text style={styles.donationText}>Date: 22 Dec, 2024</Text>
           <Text style={styles.donationText}>Pints Donated: 1</Text>
-          <Text style={styles.donationText}>Location: Jinnah Hospital, LHR</Text>
+          <Text style={styles.donationText}>
+            Location: Jinnah Hospital, LHR
+          </Text>
           <Text style={styles.donationText}>Blood Group: A+</Text>
         </View>
 

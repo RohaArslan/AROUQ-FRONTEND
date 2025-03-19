@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
-import { View, Text, Image, Pressable, ScrollView } from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, Image, Pressable, ScrollView} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
 import {navigate} from '../../navigations/MainNavigator';
 import styles from '../ProfileScreen/styles';
 import {StackNavigationProp} from '@react-navigation/stack';
-
-  const navigation = useNavigation<StackNavigationProp<any>>();
 
 // 🔹 Function to Render Each Option Button
 // const renderOption = (iconName: string, label: string) => {
@@ -26,6 +24,8 @@ import {StackNavigationProp} from '@react-navigation/stack';
 
 const ProfileScreen = () => {
   // 'const navigation = useNavigation();
+  const navigation = useNavigation<StackNavigationProp<any>>();
+
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const userName = 'Ali Aslam';
   const userAge = 24;
@@ -36,16 +36,19 @@ const ProfileScreen = () => {
       style={styles.scrollContainer}
       contentContainerStyle={styles.container}
       keyboardShouldPersistTaps="handled">
-      
       {/* 🔹 Profile Title */}
       <Text style={styles.title}>Your Profile</Text>
 
       {/* 🔹 Profile Image */}
       {profileImage ? (
-        <Image source={{ uri: profileImage }} style={styles.profileImage} />
+        <Image source={{uri: profileImage}} style={styles.profileImage} />
       ) : (
         <View style={styles.iconContainer}>
-          <MaterialCommunityIcons name="account-circle" size={130} color="gray" />
+          <MaterialCommunityIcons
+            name="account-circle"
+            size={130}
+            color="gray"
+          />
         </View>
       )}
 
@@ -57,7 +60,7 @@ const ProfileScreen = () => {
 
       {/* 🔹 View Profile Details Button */}
       <Pressable
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+        style={({pressed}) => [styles.button, pressed && styles.buttonPressed]}
         onPress={() => navigation.navigate('ProfileDetailsScreen')}>
         <Text style={styles.buttonText}>View Profile Details</Text>
       </Pressable>
@@ -68,7 +71,11 @@ const ProfileScreen = () => {
         {renderOption('history', 'Requests History')}
         {renderOption('charity', 'Donations History', 'DonationHistoryScreen')}
         {renderOption('file-document-outline', 'Terms & Conditions')}
-        {renderOption('alert-circle-outline', 'Report a Problem', 'ReportAProblemScreen')}
+        {renderOption(
+          'alert-circle-outline',
+          'Report a Problem',
+          'ReportAProblemScreen',
+        )}
       </View>
 
       {/* 🔹 Sign Out Button */}
@@ -91,10 +98,13 @@ const renderOption = (iconName: string, label: string, routeName?: string) => {
 
   return (
     <Pressable
-      style={({ pressed }) => [styles.optionButton, pressed && styles.optionButtonPressed]}
+      style={({pressed}) => [
+        styles.optionButton,
+        pressed && styles.optionButtonPressed,
+      ]}
       onPress={() => {
         if (routeName) {
-          navigation.navigate;
+          navigation.navigate(routeName);
         } else {
           console.log(`${label} Pressed`);
         }

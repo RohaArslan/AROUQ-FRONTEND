@@ -1,20 +1,26 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, Pressable } from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, TextInput, Pressable} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
 
 const ReportAProblem = () => {
   const navigation = useNavigation();
-  const [selectedCategory, setSelectedCategory] = useState<'Technical' | 'Personal' | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<
+    'Technical' | 'Personal' | null
+  >(null);
   const [issueDescription, setIssueDescription] = useState('');
 
   return (
     <View style={styles.container}>
       {/* 🔹 Back Button & Title */}
       <View style={styles.header}>
-        <Pressable 
-          onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')} 
+        <Pressable
+          onPress={() =>
+            navigation.canGoBack()
+              ? navigation.goBack()
+              : navigation.navigate('Home')
+          }
           style={styles.backButton}>
           <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
         </Pressable>
@@ -25,14 +31,32 @@ const ReportAProblem = () => {
       <Text style={styles.label}>Category *</Text>
       <View style={styles.categoryContainer}>
         <Pressable
-          style={[styles.categoryButton, selectedCategory === 'Technical' && styles.categorySelected]}
+          style={[
+            styles.categoryButton,
+            selectedCategory === 'Technical' && styles.categorySelected,
+          ]}
           onPress={() => setSelectedCategory('Technical')}>
-          <Text style={[styles.categoryText, selectedCategory === 'Technical' && styles.categoryTextSelected]}>Technical</Text>
+          <Text
+            style={[
+              styles.categoryText,
+              selectedCategory === 'Technical' && styles.categoryTextSelected,
+            ]}>
+            Technical
+          </Text>
         </Pressable>
         <Pressable
-          style={[styles.categoryButton, selectedCategory === 'Personal' && styles.categorySelected]}
+          style={[
+            styles.categoryButton,
+            selectedCategory === 'Personal' && styles.categorySelected,
+          ]}
           onPress={() => setSelectedCategory('Personal')}>
-          <Text style={[styles.categoryText, selectedCategory === 'Personal' && styles.categoryTextSelected]}>Personal</Text>
+          <Text
+            style={[
+              styles.categoryText,
+              selectedCategory === 'Personal' && styles.categoryTextSelected,
+            ]}>
+            Personal
+          </Text>
         </Pressable>
       </View>
 
@@ -49,7 +73,9 @@ const ReportAProblem = () => {
       />
 
       {/* 🔹 Submit Button */}
-      <Pressable style={styles.submitButton} onPress={() => console.log('Issue Submitted')}>
+      <Pressable
+        style={styles.submitButton}
+        onPress={() => console.log('Issue Submitted')}>
         <Text style={styles.submitButtonText}>Submit Issue</Text>
       </Pressable>
     </View>
