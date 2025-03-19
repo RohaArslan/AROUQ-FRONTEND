@@ -18,4 +18,11 @@ export const createStyle = (theme: CustomTheme) =>
       alignItems: 'center',
       justifyContent: 'space-between',
     },
+    iconContainer: {
+      flexDirection: 'row',
+      gap: 15, // Space between icons
+    },
+    notificationIcon: {
+      marginLeft: 10, // Adjust spacing if needed
+    },
   });

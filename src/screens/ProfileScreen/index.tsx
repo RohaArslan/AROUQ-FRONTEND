@@ -1,11 +1,31 @@
 import React, { useState } from 'react';
 import { View, Text, Image, Pressable, ScrollView } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
-import styles from './styles';
+import {useNavigation} from '@react-navigation/native';
+import {navigate} from '../../navigations/MainNavigator';
+import styles from '../ProfileScreen/styles';
+import {StackNavigationProp} from '@react-navigation/stack';
+
+  const navigation = useNavigation<StackNavigationProp<any>>();
+
+// 🔹 Function to Render Each Option Button
+// const renderOption = (iconName: string, label: string) => {
+//   return (
+//     <Pressable
+//       style={({pressed}) => [
+//         styles.optionButton,
+//         pressed && styles.optionButtonPressed,
+//       ]}
+//       onPress={() => console.log(`${label} Pressed`)}>
+//       <MaterialCommunityIcons name={iconName} size={24} color="black" />
+//       <Text style={styles.optionText}>{label}</Text>
+//       <MaterialCommunityIcons name="chevron-right" size={24} color="black" />
+//     </Pressable>
+//   );
+// };
 
 const ProfileScreen = () => {
-  const navigation = useNavigation();
+  // 'const navigation = useNavigation();
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const userName = 'Ali Aslam';
   const userAge = 24;
@@ -53,8 +73,11 @@ const ProfileScreen = () => {
 
       {/* 🔹 Sign Out Button */}
       <Pressable
-        style={({ pressed }) => [styles.signOutButton, pressed && styles.signOutButtonPressed]}
-        onPress={() => console.log('Sign Out Pressed')}>
+        style={({pressed}) => [
+          styles.signOutButton,
+          pressed && styles.signOutButtonPressed,
+        ]}
+        onPress={() => navigation.navigate('SignInScreen')}>
         <MaterialCommunityIcons name="logout" size={24} color="#9C2A25" />
         <Text style={styles.signOutText}>Sign Out</Text>
       </Pressable>
@@ -71,7 +94,7 @@ const renderOption = (iconName: string, label: string, routeName?: string) => {
       style={({ pressed }) => [styles.optionButton, pressed && styles.optionButtonPressed]}
       onPress={() => {
         if (routeName) {
-          navigation.navigate(routeName);
+          navigation.navigate;
         } else {
           console.log(`${label} Pressed`);
         }

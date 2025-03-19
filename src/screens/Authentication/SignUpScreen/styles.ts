@@ -53,15 +53,6 @@ export const createStyle = (theme: CustomTheme) =>
       marginTop: 18,
     },
 
-    // dobTextWrapper: {
-    //   display: 'flex',
-    //   justifyContent: 'space-between',
-    //   alignItems: 'center',
-    //   flexDirection: 'row',
-    //   width: '100%',
-    //   paddingLeft: 10,
-    //   paddingRight: 10,
-    // },
     dobTextWrapper: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -100,8 +91,7 @@ export const createStyle = (theme: CustomTheme) =>
     icon: {
       marginRight: 10,
     },
-    iconcal: {
-    },
+    iconcal: {},
     container: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -111,7 +101,6 @@ export const createStyle = (theme: CustomTheme) =>
       fontSize: 16,
       textAlign: 'left', // Ensures left alignment
       flex: 1,
-
     },
     btnStyle: {
       marginTop: 50,

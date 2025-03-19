@@ -24,6 +24,7 @@ import ProfileDetailsScreen from '../screens/ProfileDetailsScreen';
 import ProfileEditScreen from '../screens/ProfileEditScreen/ProfileEditScreen.tsx'; 
 import ReportAProblemScreen from '../screens/ReportAProblem';
 import DonationHistoryScreen from '../screens/DonationHistory';
+import NotificationsScreen from '../screens/Notifications/NotificationScreen.tsx';
 
 
 
@@ -69,9 +70,9 @@ const MainNavigator = () => {
           name="RequestWelcomeScreen"
           component={RequestWelcomeScreen}
         />
-        <Stack.Screen 
-         name="ProfileDetailsScreen" 
-         component={ProfileDetailsScreen} 
+        <Stack.Screen
+          name="ProfileDetailsScreen"
+          component={ProfileDetailsScreen}
         />
         <Stack.Screen
           name="TrackWelcomeScreen"
@@ -82,12 +83,16 @@ const MainNavigator = () => {
           name="ForgotPasswordScreen"
           component={ForgotPasswordScreen}
         />
-        
+
         <Stack.Screen
           name="ResetPasswordScreen"
           component={ResetPasswordScreen}
         />
-        
+        <Stack.Screen
+          name="NotificationScreen"
+          component={NotificationsScreen}
+        />
+
         {/* <Stack.Screen name="Home" component={Home} /> */}
         <Stack.Screen name="NewPasswordScreen" component={NewPasswordScreen} />
         <Stack.Screen name="SignUpScreen" component={SignUpScreen} />
@@ -95,14 +100,20 @@ const MainNavigator = () => {
         <Stack.Screen name="Conversation" component={Conversation} />
         <Stack.Screen name="ChatArea" component={ChatArea} />
         <Stack.Screen name="ProfileScreen" component={ProfileScreen} />
+
         <Stack.Screen name="ProfileEditScreen" component={ProfileEditScreen} />
-        <Stack.Screen name="ReportAProblemScreen" component={ReportAProblemScreen} />
-        <Stack.Screen name="DonationHistoryScreen" component={DonationHistoryScreen} />
-
-
-
-
-
+        <Stack.Screen
+          name="ReportAProblemScreen"
+          component={ReportAProblemScreen}
+        />
+        <Stack.Screen
+          name="DonationHistoryScreen"
+          component={DonationHistoryScreen}
+        />
+        <Stack.Screen
+          name="ProfileDetailsScreen"
+          component={ProfileDetailsScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
