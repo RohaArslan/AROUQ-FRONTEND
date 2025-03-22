@@ -26,7 +26,9 @@ import ReportAProblemScreen from '../screens/ReportAProblem';
 import DonationHistoryScreen from '../screens/DonationHistory';
 import NotificationsScreen from '../screens/Notifications/NotificationScreen.tsx';
 import Home from '../screens/Home/index.tsx';
-
+import BloodBankScreen from '../screens/BloodBanks/BloodBankList/BloodBankListScreen.tsx';
+import BloodBankDetails from '../screens/BloodBanks/BloodBankDetailScreen/BloodBankDetails.tsx';
+import {RouteProp} from '@react-navigation/native';
 const Stack = createStackNavigator();
 
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
@@ -107,6 +109,8 @@ const MainNavigator = () => {
           name="DonationHistoryScreen"
           component={DonationHistoryScreen}
         />
+        <Stack.Screen name="BloodBankList" component={BloodBankScreen} />
+        <Stack.Screen name="BloodBankDetails" component={BloodBankDetails} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -12,6 +12,7 @@ import {Text} from 'react-native-gesture-handler';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {useNavigation} from '@react-navigation/native';
 import CreateRequestScreen from '../screens/BloodRequest/CreateRequest';
+import BloodBankScreen from '../screens/BloodBanks/BloodBankList/BloodBankListScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -105,8 +106,8 @@ const TabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="Bloodbanks"
-        component={() => <></>}
+        name="Blood Banks Nearby"
+        component={BloodBankScreen}
         options={{
           tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons
