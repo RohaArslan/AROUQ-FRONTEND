@@ -38,8 +38,6 @@ const formSchema = z.object({
     .min(8, 'Password must be at least 8 characters long'),
   name: z.string(),
   email: z.string().email('Please enter a valid email address'),
-  bloodGroup: z.string().min(1, 'Blood group is required'),
-  dob: z.string().min(1, 'Date of birth is required'),
 });
 
 const SignUpScreen = () => {
@@ -228,7 +226,6 @@ const SignUpScreen = () => {
                     mode="outlined"
                     keyboardType="default"
                     autoCapitalize="none"
-                    maxLength={11}
                     error={!!errors.password}
                   />
                 </>
@@ -266,7 +263,6 @@ const SignUpScreen = () => {
                     keyboardType="default"
                     secureTextEntry
                     autoCapitalize="none"
-                    maxLength={11}
                     error={!!errors.confirmPassword}
                   />
                 </>
@@ -344,10 +340,6 @@ const SignUpScreen = () => {
               </View>
             )}
           />
-
-          {errors.bloodGroup && (
-            <Text style={styles.error}>{errors.bloodGroup.message}</Text>
-          )}
         </View>
         <View>
           <DiseasePicker disease={disease} setDisease={setDisease} />
@@ -368,8 +360,9 @@ const SignUpScreen = () => {
             }}
             onPress={() => setDOB(true)}>
             <View style={styles.dobTextWrapper}>
-              <Text style= {styles.dobtext}> 
-                {date ? date.toDateString() : 'Date of Birth'}</Text>
+              <Text style={styles.dobtext}>
+                {date ? date.toDateString() : 'Date of Birth'}
+              </Text>
               <View style={styles.iconcal}>
                 <Icon name="calendar" size={20} color="#888" />
               </View>
@@ -388,7 +381,6 @@ const SignUpScreen = () => {
               setDOB(false);
             }}
           />
-          {errors.dob && <Text style={styles.error}>{errors.dob.message}</Text>}
         </View>
 
         <Button

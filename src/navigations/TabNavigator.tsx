@@ -13,6 +13,8 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {useNavigation} from '@react-navigation/native';
 import CreateRequestScreen from '../screens/BloodRequest/CreateRequest';
 import BloodBankScreen from '../screens/BloodBanks/BloodBankList/BloodBankListScreen';
+import Fonts from '../styles/font';
+import Discover from '../screens/Discover';
 
 const Tab = createBottomTabNavigator();
 
@@ -52,9 +54,10 @@ const TabNavigator = () => {
         }}
       />
       <Tab.Screen
-        component={() => <></>}
-        name="Search"
+        component={Discover}
+        name="Discover"
         options={{
+          header: () => <></>,
           tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons name="magnify" color={color} size={30} />
           ),

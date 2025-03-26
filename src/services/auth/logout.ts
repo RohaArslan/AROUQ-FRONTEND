@@ -25,6 +25,7 @@ async function logout(): Promise<LogoutResponse> {
     return response.data;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
+    console.log('404 error');
     // if 404, token doesn't exist
     if (error.response.data.code === 404) {
       clearCookies();

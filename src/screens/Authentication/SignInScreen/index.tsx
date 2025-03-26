@@ -17,14 +17,14 @@ import {setUserData} from '../../../redux/slice/userSlice';
 import {Toast} from 'react-native-toast-notifications';
 import ErrorToast from '../../../components/ErrorToast';
 import webSocketSingleton from '../../../../socket';
+import {setTokens} from '../../../redux/slice/authSlice';
 
 const formSchema = z.object({
-  phoneNumber: z
-    .string(),
-    // .min(1, 'Phone number is required')
-    // .max(11, 'Please enter a valid phone number')
-    // .min(11, 'Please enter a valid phone number'),
-  password: z.string()
+  phoneNumber: z.string(),
+  // .min(1, 'Phone number is required')
+  // .max(11, 'Please enter a valid phone number')
+  // .min(11, 'Please enter a valid phone number'),
+  password: z.string(),
   // .min(8, 'Password must be at least 8 characters long'),
 });
 
@@ -48,12 +48,12 @@ const SignInScreen = () => {
     password: string;
   }) => {
     try {
-      // const resp = await login(values);
-      // console.log(resp);
-      // dispatch(setUserData(resp.user));
-      // webSocketSingleton.init();
+      const resp = await login(values);
+      console.log(resp);
+      dispatch(setUserData(resp.user));
+      webSocketSingleton.init();
 
-      // Toast.show(resp.message);
+      Toast.show(resp.message);
       navigation.replace('Home');
     } catch (error: any) {
       console.log(error.message);

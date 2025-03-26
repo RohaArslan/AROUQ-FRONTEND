@@ -1,8 +1,11 @@
 import React, {useEffect} from 'react';
 import MainNavigator, {replace} from './MainNavigator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useAppSelector} from '../redux/store';
 
 const AppNavigator = () => {
+  const token = useAppSelector(state => state.auth.accessToken);
+
   useEffect(() => {
     const checkFirstTime = async () => {
       try {
@@ -11,7 +14,7 @@ const AppNavigator = () => {
           await AsyncStorage.setItem('IsFirstTime', 'false');
           replace('DonateWelcomeScreen', {});
         } else {
-          replace('SignInScreen', {});
+          replace('Home', {});
         }
       } catch (error) {
         console.log('Error accessing AsyncStorage:', error);
@@ -20,6 +23,14 @@ const AppNavigator = () => {
 
     checkFirstTime();
   }, []);
+
+  useEffect(() => {
+    if (token) {
+      replace('Home');
+    } else {
+      replace('SignInScreen');
+    }
+  }, [token]);
 
   return <MainNavigator />;
 };
