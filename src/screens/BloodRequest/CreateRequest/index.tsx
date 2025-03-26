@@ -11,6 +11,11 @@ import DatePicker from 'react-native-date-picker';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {ScrollView} from 'react-native-gesture-handler';
 import DropDownPicker from 'react-native-dropdown-picker';
+import {useNavigation} from '@react-navigation/native';
+import createRequest from '../../../services/request/createRequest';
+import {Toast} from 'react-native-toast-notifications';
+import {StackNavigationProp} from '@react-navigation/stack';
+import {useAppSelector} from '../../../redux/store';
 
 // **Validation Schema**
 const schema = z.object({
@@ -26,7 +31,9 @@ const CreateRequestScreen = () => {
   const [open, setOpen] = useState<boolean>(false);
   const [bloodGroup, setBloodGroup] = useState<string | null>(null);
   const [bloodGroupError, setBloodGroupError] = useState<string | null>(null);
+  const navigation = useNavigation<StackNavigationProp<any>>();
   const [dateError, setDateError] = useState<string | null>(null);
+  const {user} = useAppSelector(state => state.user);
   const [items, setItems] = useState([
     {label: 'A+', value: 'A+'},
     {label: 'A-', value: 'A-'},
@@ -66,15 +73,27 @@ const CreateRequestScreen = () => {
   const onSubmit = async (data: z.infer<typeof schema>) => {
     if (!bloodGroup) setBloodGroupError('Blood group is required');
     if (!date) setDateError('Date is required');
-    console.log('hello');
-    console.log(bloodGroup);
-    console.log(date);
-    console.log('Form Data:', data);
+
+    const apiData = {
+      forSomeoneElse: data.requester !== 'myself',
+      name: data.recipientName,
+      amount: data.amount,
+      reason: data.reason,
+      hospitalName: data.hospital,
+      bloodGroup,
+      dateTime: date,
+    };
+
+    console.log(apiData);
+
+    await createRequest(apiData as any);
+    Toast.show('Request created successfully');
+    navigation.push('Home');
   };
 
   useEffect(() => {
     if (request === 'myself') {
-      setValue('recipientName', 'Me'); // Set default when "Myself" is selected
+      setValue('recipientName', user.name); // Set default when "Myself" is selected
     } else {
       setValue('recipientName', ''); // Reset when "Someone Else" is selected
     }

@@ -1,16 +1,37 @@
-import React from 'react';
+import React, {useCallback, useState} from 'react';
 import {Text, View} from 'react-native';
 import {useAppSelector} from '../../redux/store';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {darkTheme, lightTheme} from '../../theme/theme';
 import {createStyle} from './styles';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import RequestCard from '../../components/RequestCard';
+import {BloodRequest} from '../../types/request';
+import {getRequests} from '../../services/request/getRequest';
+import {ScrollView} from 'react-native-gesture-handler';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
+  const {user} = useAppSelector(state => state.user);
   const navigation = useNavigation<StackNavigationProp<any>>();
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+
+  const [requests, setRequests] = useState<BloodRequest[]>([]);
+
+  const getAllRequests = async () => {
+    try {
+      const data = await getRequests();
+      setRequests(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  useFocusEffect(
+    useCallback(() => {
+      getAllRequests();
+    }, []),
+  );
 
   return (
     <View style={styles.homeWrapper}>
@@ -31,6 +52,22 @@ const Home = () => {
           />
         </View>
       </View>
+      <ScrollView>
+        {requests?.map(
+          (req, index) =>
+            req.createdBy !== null &&
+            req.createdBy._id !== user.id &&
+            req.bloodGroup === user.bloodGroup && (
+              <RequestCard
+                key={'RequestCard' + index}
+                numberOfPints={req.amount}
+                hospitalName={req.hospitalName}
+                bloodGroup={req.bloodGroup}
+                dateTime={req.dateTime}
+              />
+            ),
+        )}
+      </ScrollView>
     </View>
   );
 };

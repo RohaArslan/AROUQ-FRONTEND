@@ -1,0 +1,107 @@
+import {StyleSheet} from 'react-native';
+import {CustomTheme} from '../../types/theme';
+
+export const createStyle = (theme: CustomTheme) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: '#fdeaea',
+      borderRadius: 12,
+      padding: 15,
+      marginVertical: 10,
+      shadowColor: '#000',
+      shadowOpacity: 0.1,
+      shadowRadius: 5,
+      elevation: 3,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    bloodType: {
+      backgroundColor: '#a8261c',
+      padding: 5,
+      borderRadius: 99,
+      minWidth: 40,
+      alignItems: 'center',
+    },
+    bloodText: {
+      color: '#fff',
+      fontWeight: 'bold',
+    },
+    pints: {
+      fontSize: 16,
+      fontWeight: 'bold',
+      marginLeft: 10,
+      flex: 1,
+    },
+    drops: {
+      flexDirection: 'row',
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginVertical: 4,
+    },
+    text: {
+      marginLeft: 5,
+      flex: 1,
+      fontSize: 14,
+    },
+    date: {
+      fontSize: 12,
+      color: 'gray',
+    },
+    distance: {
+      fontSize: 12,
+      color: 'gray',
+    },
+    severityContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginVertical: 5,
+    },
+    severityText: {
+      flex: 1,
+      fontSize: 14,
+    },
+    severityBadge: {
+      backgroundColor: '#a8261c',
+      paddingHorizontal: 10,
+      paddingVertical: 2,
+      borderRadius: 5,
+    },
+    severityBadgeText: {
+      color: '#fff',
+      fontWeight: 'bold',
+      fontSize: 12,
+    },
+    buttonContainer: {
+      flexDirection: 'row',
+      marginTop: 10,
+    },
+    chatButton: {
+      flex: 1,
+      padding: 10,
+      borderRadius: 5,
+      backgroundColor: '#fff',
+      borderWidth: 1,
+      borderColor: '#a8261c',
+      alignItems: 'center',
+      marginRight: 5,
+    },
+    chatButtonText: {
+      color: '#a8261c',
+      fontWeight: 'bold',
+    },
+    referButton: {
+      flex: 1,
+      padding: 10,
+      borderRadius: 5,
+      backgroundColor: '#a8261c',
+      alignItems: 'center',
+    },
+    referButtonText: {
+      color: '#fff',
+      fontWeight: 'bold',
+    },
+  });
