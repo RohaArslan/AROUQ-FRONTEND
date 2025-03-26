@@ -11,6 +11,7 @@ import {ScrollView} from 'react-native-gesture-handler';
 
 const Discover = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
+  const {user} = useAppSelector(state => state.user);
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
 
   const [requests, setRequests] = useState<BloodRequest[]>([]);
@@ -38,7 +39,8 @@ const Discover = () => {
       <ScrollView>
         {requests?.map(
           (req, index) =>
-            req.createdBy !== null && (
+            req.createdBy !== null &&
+            req.createdBy._id !== user.id && (
               <RequestCard
                 showChatButton={false}
                 key={'RequestCard' + index}
