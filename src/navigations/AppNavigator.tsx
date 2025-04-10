@@ -13,7 +13,7 @@ const AppNavigator = () => {
         if (value === null) {
           await AsyncStorage.setItem('IsFirstTime', 'false');
           replace('DonateWelcomeScreen', {});
-        } else {
+        } else if (token) {
           replace('Home', {});
         }
       } catch (error) {

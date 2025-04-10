@@ -7,6 +7,7 @@ import themeSlice from './slice/themeSlice';
 import authSlice from './slice/authSlice';
 import userSlice from './slice/userSlice';
 import chatSlice from './slice/chatSlice';
+import bloodRequestSlice from './slice/requestSlice';
 
 // Combine reducers
 const reducers = combineReducers({
@@ -14,13 +15,14 @@ const reducers = combineReducers({
   auth: authSlice,
   user: userSlice,
   chat: chatSlice,
+  bloodRequests: bloodRequestSlice,
 });
 
 // Configuration for redux-persist
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['theme', 'auth', 'user', 'chat'],
+  whitelist: ['theme', 'auth', 'user', 'chat', 'bloodRequests'],
 };
 
 // Create a persisted reducer

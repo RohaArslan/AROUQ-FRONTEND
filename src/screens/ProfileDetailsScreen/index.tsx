@@ -3,19 +3,14 @@ import {View, Text, Image, Pressable, ScrollView} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
+import {useAppSelector} from '../../redux/store';
 
 const ProfileDetailsScreen = () => {
   const navigation = useNavigation<any>();
+  const {user} = useAppSelector(state => state.user);
+  const {bloodRequest} = useAppSelector(state => state.bloodRequests);
 
-  const user = {
-    name: 'Sara Khan',
-    age: '24',
-    bloodGroup: 'AB+',
-    email: 'sarakhan2@gmail.com',
-    dob: '24 July, 2003',
-    password: '****',
-    diseases: 'None',
-  };
+  console.log(bloodRequest);
 
   return (
     <ScrollView
@@ -53,9 +48,9 @@ const ProfileDetailsScreen = () => {
           {renderField('Age', user.age)}
           {renderField('Blood Group', user.bloodGroup)}
           {renderField('Email Address', user.email)}
-          {renderField('Date of Birth', user.dob)}
+          {renderField('Date of Birth', user.dateOfBirth)}
           {renderField('Password', user.password)}
-          {renderField('Any Diseases', user.diseases)}
+          {renderField('Any Diseases', user.bloodDisease)}
         </View>
       </View>
     </ScrollView>

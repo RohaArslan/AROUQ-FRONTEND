@@ -10,6 +10,8 @@ import RequestCard from '../../components/RequestCard';
 import {BloodRequest} from '../../types/request';
 import {getRequests} from '../../services/request/getRequest';
 import {ScrollView} from 'react-native-gesture-handler';
+import {useDispatch} from 'react-redux';
+import {setBloodRequests} from '../../redux/slice/requestSlice';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -17,12 +19,12 @@ const Home = () => {
   const navigation = useNavigation<StackNavigationProp<any>>();
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
 
-  const [requests, setRequests] = useState<BloodRequest[]>([]);
+  const dispatch = useDispatch();
 
   const getAllRequests = async () => {
     try {
       const data = await getRequests();
-      setRequests(data);
+      dispatch(setBloodRequests(data));
     } catch (error) {
       console.log(error);
     }
