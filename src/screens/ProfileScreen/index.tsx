@@ -5,6 +5,8 @@ import {useNavigation} from '@react-navigation/native';
 import {navigate} from '../../navigations/MainNavigator';
 import styles from '../ProfileScreen/styles';
 import {StackNavigationProp} from '@react-navigation/stack';
+import {useDispatch} from 'react-redux';
+import {setTokens} from '../../redux/slice/authSlice';
 
 // 🔹 Function to Render Each Option Button
 // const renderOption = (iconName: string, label: string) => {
@@ -25,6 +27,7 @@ import {StackNavigationProp} from '@react-navigation/stack';
 const ProfileScreen = () => {
   // 'const navigation = useNavigation();
   const navigation = useNavigation<StackNavigationProp<any>>();
+  const dispatch = useDispatch();
 
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const userName = 'Ali Aslam';
@@ -84,7 +87,10 @@ const ProfileScreen = () => {
           styles.signOutButton,
           pressed && styles.signOutButtonPressed,
         ]}
-        onPress={() => navigation.navigate('SignInScreen')}>
+        onPress={() => {
+          dispatch(setTokens({accessToken: ''}));
+          navigation.navigate('SignInScreen');
+        }}>
         <MaterialCommunityIcons name="logout" size={24} color="#9C2A25" />
         <Text style={styles.signOutText}>Sign Out</Text>
       </Pressable>
