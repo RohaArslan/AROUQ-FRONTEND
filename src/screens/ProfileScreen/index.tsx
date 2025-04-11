@@ -7,32 +7,29 @@ import styles from '../ProfileScreen/styles';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {useDispatch} from 'react-redux';
 import {setTokens} from '../../redux/slice/authSlice';
+import {useAppSelector} from '../../redux/store';
 
-// 🔹 Function to Render Each Option Button
-// const renderOption = (iconName: string, label: string) => {
-//   return (
-//     <Pressable
-//       style={({pressed}) => [
-//         styles.optionButton,
-//         pressed && styles.optionButtonPressed,
-//       ]}
-//       onPress={() => console.log(`${label} Pressed`)}>
-//       <MaterialCommunityIcons name={iconName} size={24} color="black" />
-//       <Text style={styles.optionText}>{label}</Text>
-//       <MaterialCommunityIcons name="chevron-right" size={24} color="black" />
-//     </Pressable>
-//   );
-// };
+// Helper function to calculate age from the birth date
+const calculateAge = (dateOfBirth: string) => {
+  const birthDate = new Date(dateOfBirth);
+  const currentDate = new Date();
+  let age = currentDate.getFullYear() - birthDate.getFullYear();
+  const month = currentDate.getMonth() - birthDate.getMonth();
+  if (month < 0 || (month === 0 && currentDate.getDate() < birthDate.getDate())) {
+    age--;
+  }
+  return age;
+};
 
 const ProfileScreen = () => {
-  // 'const navigation = useNavigation();
   const navigation = useNavigation<StackNavigationProp<any>>();
   const dispatch = useDispatch();
+  const {user} = useAppSelector(state => state.user);
 
-  const [profileImage, setProfileImage] = useState<string | null>(null);
-  const userName = 'Ali Aslam';
-  const userAge = 24;
-  const userBloodGroup = 'AB+';
+  const [profileImage, setProfileImage] = useState<string | null>(null); // Initialize profileImage state
+
+  // Calculate age from dateOfBirth
+  const age = calculateAge(user.dateOfBirth);
 
   return (
     <ScrollView
@@ -56,9 +53,9 @@ const ProfileScreen = () => {
       )}
 
       {/* 🔹 User Info */}
-      <Text style={styles.userName}>{userName}</Text>
+      <Text style={styles.userName}>{user.name}</Text>
       <Text style={styles.userInfo}>
-        {userAge} | {userBloodGroup}
+        {age} | {user.bloodGroup}
       </Text>
 
       {/* 🔹 View Profile Details Button */}

@@ -6,6 +6,8 @@ import {darkTheme, lightTheme} from '../../theme/theme';
 import {Image} from 'react-native';
 import Images from '../../assets/images';
 import moment from 'moment';
+import { Share } from 'react-native';
+
 
 type RequestCardType = {
   bloodGroup: string;
@@ -25,8 +27,22 @@ const RequestCard = ({
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
 
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const handleRefer = async () => {
+    try {
+      const message = `Urgent Blood Request!\n\nBlood Group: ${bloodGroup}\nHospital: ${hospitalName}\nNeeded: ${numberOfPints} pints\n\nHelp save a life!`;
+      await Share.share({
+        message,
+        title: 'Blood Donation Request',
+      });
+    } catch (error) {
+      console.error('Error sharing referral:', error);
+    }
+  };
+  
 
   return (
+
+    
     <View style={styles.card}>
       {/* Blood Type & Amount */}
       <View style={styles.header}>
@@ -78,12 +94,15 @@ const RequestCard = ({
             <Text style={styles.chatButtonText}>Chat</Text>
           </TouchableOpacity>
         )}
-        <TouchableOpacity style={styles.referButton}>
-          <Text style={styles.referButtonText}>Refer</Text>
+        <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
+           <Text style={styles.referButtonText}>Refer</Text>
         </TouchableOpacity>
+
       </View>
     </View>
   );
+
+  
 };
 
 export default RequestCard;
