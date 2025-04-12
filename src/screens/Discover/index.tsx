@@ -22,6 +22,7 @@ const Discover = () => {
           (req, index) =>
             req.createdBy !== null && (
               <RequestCard
+                status={req.status ?? ''}
                 showChatButton={false}
                 key={'RequestCard' + index}
                 numberOfPints={req.amount}

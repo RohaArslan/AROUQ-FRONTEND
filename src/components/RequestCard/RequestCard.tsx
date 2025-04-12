@@ -13,6 +13,7 @@ type RequestCardType = {
   hospitalName: string;
   dateTime: string;
   showChatButton?: boolean;
+  status: string;
 };
 
 const RequestCard = ({
@@ -21,6 +22,7 @@ const RequestCard = ({
   hospitalName,
   dateTime,
   showChatButton = true,
+  status,
 }: RequestCardType) => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
 
@@ -67,7 +69,7 @@ const RequestCard = ({
       <View style={styles.severityContainer}>
         <Text style={styles.severityText}>Severity Level</Text>
         <View style={styles.severityBadge}>
-          <Text style={styles.severityBadgeText}>High</Text>
+          <Text style={styles.severityBadgeText}>{status}</Text>
         </View>
       </View>
 
@@ -75,7 +77,7 @@ const RequestCard = ({
       <View style={styles.buttonContainer}>
         {showChatButton && (
           <TouchableOpacity style={styles.chatButton}>
-            <Text style={styles.chatButtonText}>Chat</Text>
+            <Text style={styles.chatButtonText}>Accept Request</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity style={styles.referButton}>

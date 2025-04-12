@@ -17,15 +17,14 @@ import {setUserData} from '../../../redux/slice/userSlice';
 import {Toast} from 'react-native-toast-notifications';
 import ErrorToast from '../../../components/ErrorToast';
 import webSocketSingleton from '../../../../socket';
-import {setTokens} from '../../../redux/slice/authSlice';
 
 const formSchema = z.object({
-  phoneNumber: z.string(),
-  // .min(1, 'Phone number is required')
-  // .max(11, 'Please enter a valid phone number')
-  // .min(11, 'Please enter a valid phone number'),
-  password: z.string(),
-  // .min(8, 'Password must be at least 8 characters long'),
+  phoneNumber: z
+    .string()
+    .min(1, 'Phone number is required')
+    .max(11, 'Please enter a valid phone number')
+    .min(11, 'Please enter a valid phone number'),
+  password: z.string().min(8, 'Password must be at least 8 characters long'),
 });
 
 const SignInScreen = () => {

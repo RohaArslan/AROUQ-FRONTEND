@@ -8,4 +8,5 @@ export type BloodRequest = {
   hospitalName: string;
   reason: string;
   createdBy: {_id: string; name: string; phoneNumber: string}; // ObjectId as a string
+  status: string;
 };

@@ -91,6 +91,8 @@ const CreateRequestScreen = () => {
     navigation.push('Home');
   };
 
+  console.log(user);
+
   useEffect(() => {
     if (request === 'myself') {
       setValue('recipientName', user.name); // Set default when "Myself" is selected

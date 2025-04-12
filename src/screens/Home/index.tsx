@@ -18,6 +18,7 @@ const Home = () => {
   const {user} = useAppSelector(state => state.user);
   const navigation = useNavigation<StackNavigationProp<any>>();
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const [requests, setRequests] = useState<BloodRequest[]>([]);
 
   const dispatch = useDispatch();
 
@@ -25,6 +26,7 @@ const Home = () => {
     try {
       const data = await getRequests();
       dispatch(setBloodRequests(data));
+      setRequests(data);
     } catch (error) {
       console.log(error);
     }
@@ -34,7 +36,6 @@ const Home = () => {
       getAllRequests();
     }, []),
   );
-
   return (
     <View style={styles.homeWrapper}>
       <View style={styles.homeHeader}>
@@ -61,6 +62,7 @@ const Home = () => {
             req.createdBy._id !== user.id &&
             req.bloodGroup === user.bloodGroup && (
               <RequestCard
+                status={req.status ?? ''}
                 key={'RequestCard' + index}
                 numberOfPints={req.amount}
                 hospitalName={req.hospitalName}
