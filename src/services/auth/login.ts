@@ -4,6 +4,7 @@ import {handleApiError} from '../../utils/handle-api-error';
 import axiosInstance from '../instance';
 import {store} from '../../redux/store';
 import {setTokens} from '../../redux/slice/authSlice';
+import {getFcmToken} from '../../utils/getFcmToken';
 
 interface LoginResponse {
   accessToken: string;
@@ -16,8 +17,14 @@ const login = async (data: {
   password: string;
 }): Promise<LoginResponse> => {
   try {
+    const token = await getFcmToken();
+    const requestData = {
+      ...data,
+      fcmToken: token, // ✅ add FCM token to the payload
+    };
     const response = await request<LoginResponse>(
-      async () => await axiosInstance.post<LoginResponse>('/auth/signin', data),
+      async () =>
+        await axiosInstance.post<LoginResponse>('/auth/signin', requestData),
     );
 
     console.log(response.data.accessToken);

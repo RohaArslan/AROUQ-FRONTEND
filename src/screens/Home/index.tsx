@@ -36,7 +36,6 @@ const Home = () => {
       getAllRequests();
     }, []),
   );
-
   return (
     <View style={styles.homeWrapper}>
       <View style={styles.homeHeader}>
@@ -63,6 +62,7 @@ const Home = () => {
             req.createdBy._id !== user.id &&
             req.bloodGroup === user.bloodGroup && (
               <RequestCard
+                status={req.status ?? ''}
                 key={'RequestCard' + index}
                 numberOfPints={req.amount}
                 hospitalName={req.hospitalName}

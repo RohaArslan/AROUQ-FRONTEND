@@ -21,7 +21,7 @@ const createStyles = (theme: CustomTheme) =>
     },
     label: {
       marginBottom: 5,
-      color: theme.colors.text,
+      color: '#000',
     },
     dobTextWrapper: {
       flexDirection: 'row',
@@ -32,9 +32,9 @@ const createStyles = (theme: CustomTheme) =>
     dobPicker: {
       borderRadius: 10,
       marginBottom: 5,
-      backgroundColor: '#fff',
       borderWidth: 1,
       borderColor: '#A9A9A9',
+      backgroundColor: '#FFF1F1',
     },
     dobtext: {
       color: '#888',
@@ -48,8 +48,8 @@ const createStyles = (theme: CustomTheme) =>
       borderRadius: 10,
       padding: 17,
       marginBottom: 20,
-      color: theme.colors.text,
-      backgroundColor: theme.colors.background,
+      color: '#000',
+      backgroundColor: '#FFF1F1',
     },
     dropdown: {
       backgroundColor: '#fff',
@@ -82,8 +82,8 @@ const createStyles = (theme: CustomTheme) =>
       height: 110,
       textAlignVertical: 'top',
       marginBottom: 10,
-      color: theme.colors.text,
-      backgroundColor: theme.colors.background,
+      color: '#000',
+      backgroundColor: '#FFF1F1',
     },
     errorText: {
       color: 'red',

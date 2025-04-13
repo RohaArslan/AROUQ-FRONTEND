@@ -91,6 +91,8 @@ const CreateRequestScreen = () => {
     navigation.push('Home');
   };
 
+  console.log(user);
+
   useEffect(() => {
     if (request === 'myself') {
       setValue('recipientName', user.name); // Set default when "Myself" is selected
@@ -108,7 +110,7 @@ const CreateRequestScreen = () => {
           onValueChange={value => setRequester(value)}
           value={requester}>
           <View style={styles.radioItem}>
-            <RadioButton value="myself" color={isDarkMode ? '#fff' : '#000'} />
+            <RadioButton value="myself" color={'#000'} />
             <Text style={styles.label}>Myself</Text>
           </View>
         </RadioButton.Group>
@@ -116,10 +118,7 @@ const CreateRequestScreen = () => {
           onValueChange={value => setRequester(value)}
           value={requester}>
           <View style={styles.radioItem}>
-            <RadioButton
-              value="someoneElse"
-              color={isDarkMode ? '#fff' : '#000'}
-            />
+            <RadioButton value="someoneElse" color={'#000'} />
             <Text style={styles.label}>Someone Else</Text>
           </View>
         </RadioButton.Group>
@@ -138,7 +137,7 @@ const CreateRequestScreen = () => {
                 placeholder="Enter recipient name"
                 onChangeText={onChange}
                 value={value}
-                placeholderTextColor={"'#A9A9A9'"}
+                placeholderTextColor={'#A9A9A9'}
               />
             )}
           />
@@ -161,7 +160,10 @@ const CreateRequestScreen = () => {
         setItems={setItems}
         dropDownDirection="BOTTOM"
         closeOnBackPressed
-        style={styles.dropdown}
+        style={{
+          backgroundColor: '#FFF1F1',
+          marginBottom: 10,
+        }}
         textStyle={styles.text}
         placeholderStyle={styles.placeholder}
         dropDownContainerStyle={styles.dropDownContainer}
@@ -193,7 +195,7 @@ const CreateRequestScreen = () => {
             keyboardType="numeric"
             onChangeText={onChange}
             value={value}
-            placeholderTextColor={"'#A9A9A9'"}
+            placeholderTextColor={'#A9A9A9'}
           />
         )}
       />
@@ -214,6 +216,7 @@ const CreateRequestScreen = () => {
             fontFamily: Fonts.poppins,
             width: '100%',
             color: '#9C2A25',
+            backgroundColor: '#FFF1F1',
           }}
           onPress={() => setDOB(true)}>
           <View style={styles.dobTextWrapper}>
@@ -255,7 +258,7 @@ const CreateRequestScreen = () => {
             placeholder="Select Hospital"
             onChangeText={onChange}
             value={value}
-            placeholderTextColor={"'#A9A9A9'"}
+            placeholderTextColor={'#A9A9A9'}
           />
         )}
       />
@@ -275,7 +278,7 @@ const CreateRequestScreen = () => {
             multiline
             onChangeText={onChange}
             value={value}
-            placeholderTextColor={"'#A9A9A9'"}
+            placeholderTextColor={'#A9A9A9'}
           />
         )}
       />

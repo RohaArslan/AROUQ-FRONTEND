@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "766633468716",
+    "project_id": "arouq-87b20",
+    "storage_bucket": "arouq-87b20.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:766633468716:android:c5fde99894afadf45d8289",
+        "android_client_info": {
+          "package_name": "com.tempproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQf3B1QwgJ-OyIpv3Q9N0c199g8TOHUSk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
