@@ -3,25 +3,62 @@ import {
   View,
   Text,
   TextInput,
-  StyleSheet,
-  Image,
   Pressable,
   ScrollView,
+  Alert,
 } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
+import {useAppSelector} from '../../redux/store';
+import DiseasePicker from '../../components/DiseasePicker';
+import styles from './styles'; // Import styles from styles.ts
+import {ValueType} from 'react-native-dropdown-picker';
+
+// Type definitions for user data
+interface User {
+  id: string;
+  name: string;
+  email: string;
+  phoneNumber: string;
+  bloodGroup: string;
+  bloodDisease: string[];
+  dateOfBirth: string;
+  profileImage: string;
+}
+
+// Type for the API response
+interface UpdateResponse {
+  id: string;
+  name: string;
+  phoneNumber: string;
+  email: string;
+  bloodGroup: string;
+  bloodDisease: string[];
+  dateOfBirth: string;
+}
 
 const ProfileEditScreen = () => {
   const navigation = useNavigation();
+  const {user} = useAppSelector(state => state.user);
 
-  // User Information (Editable Fields)
-  const [name, setName] = useState('Sara Khan');
-  const [age, setAge] = useState('24');
-  const [bloodGroup, setBloodGroup] = useState('AB+');
-  const [email, setEmail] = useState('sarakhan2@gmail.com');
-  const [dob, setDob] = useState('24 July, 2003');
-  const [password, setPassword] = useState('********');
-  const [diseases, setDiseases] = useState('None');
+  const [password, setPassword] = useState<string>(''); // Password state
+  const [showPassword, setShowPassword] = useState<boolean>(false); // Toggle password visibility
+  const [diseases, setDiseases] = useState<ValueType[]>(
+    user.bloodDisease || [],
+  ); // Diseases state
+
+  // API base URL
+  const handleSave = async () => {
+    try {
+      const updatedData = {
+        password,
+        bloodDisease: diseases,
+      };
+    } catch (error) {
+      console.error('Error updating profile:', error);
+      Alert.alert('Error', 'An error occurred while updating the profile');
+    }
+  };
 
   return (
     <ScrollView
@@ -29,145 +66,62 @@ const ProfileEditScreen = () => {
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled">
       <View style={styles.container}>
-        {/* 🔹 Header with Back Button */}
+        {/* 🔹 Header */}
         <View style={styles.header}>
           <Pressable onPress={() => navigation.goBack()}>
             <MaterialCommunityIcons name="arrow-left" size={26} color="black" />
           </Pressable>
-          <Text style={styles.headerTitle}>Edit Profile</Text>
+          <Text style={styles.headerTitle}>Update Profile</Text>
         </View>
 
-        {/* 🔹 Profile Image or Default Icon */}
-        <View style={styles.profileImageContainer}>
-          <Image
-            source={{uri: 'https://via.placeholder.com/130'}}
-            style={styles.profileImage}
-          />
+        {/* 🔹 Profile Image */}
+        <Pressable style={styles.profileImageContainer}>
           <MaterialCommunityIcons
-            name="account-circle"
-            size={130}
-            color="gray"
-            style={styles.profileIcon}
+            name="camera"
+            size={30}
+            color="white"
+            style={styles.cameraIcon}
           />
-        </View>
+        </Pressable>
 
-        {/* 🔹 Editable Profile Fields */}
+        {/* 🔹 Editable Fields */}
         <View style={styles.infoContainer}>
-          {renderEditableField('Name', name, setName)}
-          {renderEditableField('Age', age, setAge)}
-          {renderEditableField('Blood Group', bloodGroup, setBloodGroup)}
-          {renderEditableField('Email Address', email, setEmail)}
-          {renderEditableField('Date of Birth', dob, setDob)}
-          {renderEditableField('Password', password, setPassword, true)}
-          {renderEditableField('Any Diseases', diseases, setDiseases)}
+          {/* Password Field */}
+          <View style={styles.field}>
+            <Text style={styles.label}>Password</Text>
+            <View style={styles.passwordContainer}>
+              <TextInput
+                style={styles.passwordInput}
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry={!showPassword}
+                placeholder="Enter new password"
+                placeholderTextColor="#888"
+              />
+              <Pressable onPress={() => setShowPassword(!showPassword)}>
+                <MaterialCommunityIcons
+                  name={showPassword ? 'eye' : 'eye-off'}
+                  size={22}
+                  color="#555"
+                />
+              </Pressable>
+            </View>
+          </View>
+
+          {/* Disease Picker */}
+          <View style={styles.field}>
+            <Text style={styles.label}>Diseases (if any)</Text>
+            <DiseasePicker disease={diseases} setDisease={setDiseases} />
+          </View>
         </View>
 
-        {/* 🔹 Save Button */}
-        <Pressable
-          style={styles.saveButton}
-          onPress={() => console.log('Profile Saved')}>
+        {/* Save Button */}
+        <Pressable style={styles.saveButton} onPress={handleSave}>
           <Text style={styles.saveButtonText}>Save Changes</Text>
         </Pressable>
       </View>
     </ScrollView>
   );
-
-  // 🔹 Function to Render Editable Input Fields
-  function renderEditableField(
-    label: string,
-    value: string,
-    setValue: (text: string) => void,
-    isPassword: boolean = false,
-  ) {
-    return (
-      <View style={styles.field}>
-        <Text style={styles.label}>{label}</Text>
-        <TextInput
-          style={styles.input}
-          value={value}
-          onChangeText={setValue}
-          secureTextEntry={isPassword} // Hide text if it's a password field
-          placeholder={label} // Show label as a placeholder
-          placeholderTextColor="#888"
-        />
-      </View>
-    );
-  }
 };
-
-const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 20,
-    paddingHorizontal: 10,
-  },
-  headerTitle: {
-    flex: 1, // Ensures the title takes available space and is centered
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: 'black',
-    textAlign: 'center',
-  },
-
-  scrollContainer: {
-    flexGrow: 1, // Allows the scroll view to grow beyond screen height
-    paddingBottom: 50, // Adds space at the bottom
-  },
-  container: {
-    backgroundColor: 'white',
-    padding: 20,
-  },
-
-  profileImageContainer: {
-    alignSelf: 'center',
-    position: 'relative',
-    marginBottom: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  profileImage: {
-    width: 130,
-    height: 130,
-    borderRadius: 65,
-    borderWidth: 2,
-    borderColor: '#9C2A25',
-  },
-  profileIcon: {
-    position: 'absolute',
-  },
-  infoContainer: {
-    marginTop: 5,
-  },
-  field: {
-    marginBottom: 15,
-  },
-  label: {
-    fontSize: 14,
-    color: 'gray',
-    marginBottom: 5,
-  },
-  input: {
-    backgroundColor: '#E0E0E0', // Light gray background
-    borderRadius: 8,
-    paddingVertical: 12, // More padding for better text alignment
-    paddingHorizontal: 15,
-    fontSize: 16,
-    color: 'black',
-    height: 54,
-  },
-  saveButton: {
-    marginTop: 20,
-    backgroundColor: '#9C2A25',
-    paddingVertical: 12,
-    borderRadius: 12,
-    alignItems: 'center',
-  },
-  saveButtonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-});
 
 export default ProfileEditScreen;

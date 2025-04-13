@@ -1,16 +1,32 @@
 import React from 'react';
-import {View, Text, Image, Pressable, ScrollView} from 'react-native';
+import { View, Text, Image, Pressable, ScrollView } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import styles from './styles';
-import {useAppSelector} from '../../redux/store';
+import { useAppSelector } from '../../redux/store';
 
 const ProfileDetailsScreen = () => {
   const navigation = useNavigation<any>();
-  const {user} = useAppSelector(state => state.user);
-  const {bloodRequest} = useAppSelector(state => state.bloodRequests);
+  const { user } = useAppSelector((state) => state.user);
+  const { bloodRequest } = useAppSelector((state) => state.bloodRequests);
 
-  console.log(bloodRequest);
+  // Format the Date of Birth to display only the date
+  const formatDateOfBirth = (dateOfBirth: string) => {
+    const date = new Date(dateOfBirth);
+    return date.toLocaleDateString();
+  };
+
+  // Calculate age from date of birth
+  const calculateAge = (dateOfBirth: string): string => {
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    return `${age} years`;
+  };
 
   return (
     <ScrollView
@@ -31,7 +47,7 @@ const ProfileDetailsScreen = () => {
         {/* 🔹 Profile Image */}
         <View style={styles.profileImageContainer}>
           <Image
-            source={{uri: 'https://via.placeholder.com/130'}}
+            source={{ uri: user.profileImage || 'https://via.placeholder.com/130' }}
             style={styles.profileImage}
           />
           <MaterialCommunityIcons
@@ -45,23 +61,34 @@ const ProfileDetailsScreen = () => {
         {/* 🔹 Profile Fields */}
         <View style={styles.infoContainer}>
           {renderField('Name', user.name)}
-          {renderField('Age', user.age)}
+          {renderField('Age', calculateAge(user.dateOfBirth))}
           {renderField('Blood Group', user.bloodGroup)}
           {renderField('Email Address', user.email)}
-          {renderField('Date of Birth', user.dateOfBirth)}
-          {renderField('Password', user.password)}
+          {renderField('Date of Birth', formatDateOfBirth(user.dateOfBirth))}
           {renderField('Any Diseases', user.bloodDisease)}
         </View>
       </View>
     </ScrollView>
   );
 
-  function renderField(label: string, value: string) {
+  function renderField(label: string, value: string | string[]) {
     return (
       <View style={styles.field}>
         <Text style={styles.label}>{label}</Text>
         <View style={styles.valueContainer}>
-          <Text style={styles.value}>{value}</Text>
+          {Array.isArray(value) ? (
+            value.length > 0 ? (
+              value.map((item, index) => (
+                <Text key={index} style={styles.value}>
+                  {item}
+                </Text>
+              ))
+            ) : (
+              <Text style={styles.value}>None</Text>
+            )
+          ) : (
+            <Text style={styles.value}>{value}</Text>
+          )}
         </View>
       </View>
     );
