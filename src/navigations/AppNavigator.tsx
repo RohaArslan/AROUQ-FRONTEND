@@ -1,10 +1,12 @@
-import React, {useEffect} from 'react';
-import MainNavigator, {replace} from './MainNavigator';
+import React, {useEffect, useState} from 'react';
+import MainNavigator, {navigate, replace} from './MainNavigator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useAppSelector} from '../redux/store';
+import {store, useAppSelector} from '../redux/store';
+import messaging from '@react-native-firebase/messaging';
 
 const AppNavigator = () => {
   const token = useAppSelector(state => state.auth.accessToken);
+  const [rehydrated, setRehydrated] = useState(false);
 
   useEffect(() => {
     const checkFirstTime = async () => {
@@ -23,6 +25,59 @@ const AppNavigator = () => {
 
     checkFirstTime();
   }, []);
+
+  const handleNotificationSound = async remoteMessage => {
+    console.log('Received background message:', remoteMessage);
+  };
+  // Background message handler
+  messaging().setBackgroundMessageHandler(handleNotificationSound);
+
+  // Inside your component
+  useEffect(() => {
+    const unsubscribes: any[] = [];
+
+    // Rehydration check to set app state
+    const unsubscribeRehydration = store.subscribe(() => {
+      if (store.getState()._persist.rehydrated) {
+        setRehydrated(true);
+      }
+    });
+    unsubscribes.push(unsubscribeRehydration);
+
+    // Listen for foreground messages
+    const unsubscribeMessage = messaging().onMessage(() => {});
+    unsubscribes.push(unsubscribeMessage);
+
+    // Handle notification when the app opens from the background
+    const handleNotificationOpen = (remoteMessage: any) => {
+      console.log(
+        'Notification caused app to open from background state:',
+        remoteMessage.notification,
+      );
+    };
+    const unsubscribeNotificationOpenedApp =
+      messaging().onNotificationOpenedApp(handleNotificationOpen);
+    unsubscribes.push(unsubscribeNotificationOpenedApp);
+
+    // Handle initial notification when the app opens from a terminated state
+    messaging()
+      .getInitialNotification()
+      .then(async remoteMessage => {
+        console.log(
+          'Notification caused app to open from quit state:',
+          remoteMessage,
+        );
+        if (token && rehydrated) {
+          replace('Home');
+        } else if (rehydrated) {
+          replace('SignInScreen');
+        }
+      });
+
+    return () => {
+      unsubscribes.forEach(unsub => unsub());
+    };
+  }, [rehydrated, navigate, token]);
 
   useEffect(() => {
     if (token) {
