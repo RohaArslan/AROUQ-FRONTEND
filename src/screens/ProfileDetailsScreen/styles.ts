@@ -4,10 +4,12 @@ const styles = StyleSheet.create({
   scrollContainer: {
     flexGrow: 1,
     paddingBottom: 50,
+    backgroundColor: 'white', // Ensure the scroll view background is white
   },
   container: {
-    backgroundColor: 'white',
-    padding: 30,
+    flex: 1,  // Ensures the container takes up the full screen
+    backgroundColor: 'white', // Makes the entire background white
+    padding: 20, // Adds padding if needed
   },
   header: {
     flexDirection: 'row',
@@ -48,12 +50,14 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   valueContainer: {
-    backgroundColor: '#97979733',
+    backgroundColor: '#97979733',  // Change to white to remove grey background
     borderRadius: 8,
     paddingVertical: 10,
     paddingHorizontal: 15,
     height: 54,
     justifyContent: 'center',
+    borderColor: '#E0E0E0',  // Optional: Add a light border to distinguish the field
+    borderWidth: 1,  // Optional: Adds border
   },
   value: {
     fontSize: 16,
