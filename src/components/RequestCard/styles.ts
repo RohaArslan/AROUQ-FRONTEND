@@ -7,7 +7,7 @@ export const createStyle = (theme: CustomTheme) =>
       backgroundColor: '#fdeaea',
       borderRadius: 12,
       padding: 15,
-      marginVertical: 10,
+      margin: 10,
       shadowColor: '#000',
       shadowOpacity: 0.1,
       shadowRadius: 5,
@@ -28,6 +28,11 @@ export const createStyle = (theme: CustomTheme) =>
       color: '#fff',
       fontWeight: 'bold',
     },
+    hospitalText: {
+      marginLeft: 5,
+      fontSize: 14,
+      width: 150,
+    },
     pints: {
       fontSize: 16,
       fontWeight: 'bold',
@@ -36,11 +41,14 @@ export const createStyle = (theme: CustomTheme) =>
     },
     drops: {
       flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: 'auto',
     },
     row: {
       flexDirection: 'row',
       alignItems: 'center',
       marginVertical: 4,
+      justifyContent: 'space-between',
     },
     text: {
       marginLeft: 5,

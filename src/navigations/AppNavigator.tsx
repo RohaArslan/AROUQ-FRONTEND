@@ -3,6 +3,7 @@ import MainNavigator, {navigate, replace} from './MainNavigator';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {store, useAppSelector} from '../redux/store';
 import messaging from '@react-native-firebase/messaging';
+import 'react-native-get-random-values';
 
 const AppNavigator = () => {
   const token = useAppSelector(state => state.auth.accessToken);

@@ -52,13 +52,11 @@ const ResetPasswordScreen = () => {
     setLoading(true);
     try {
       const data = {email, otp: values.otp};
-      const resp = await VerifyOtp(data);
-      console.log(resp);
+      await VerifyOtp(data);
       navigation.navigate('NewPasswordScreen', {
         email,
       });
       Toast.show('Otp verified successfully!');
-      console.log(values);
     } catch (err: any) {
       ErrorToast('Invalid otp');
     } finally {

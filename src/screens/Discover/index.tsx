@@ -17,7 +17,7 @@ const Discover = () => {
       <View style={styles.homeHeader}>
         <Text style={styles.companyName}>Discover</Text>
       </View>
-      <ScrollView>
+      <ScrollView style={{marginBottom: 20, height: '100%'}}>
         {bloodRequest?.map(
           (req, index) =>
             req.createdBy !== null && (
@@ -29,6 +29,7 @@ const Discover = () => {
                 hospitalName={req.hospitalName}
                 bloodGroup={req.bloodGroup}
                 dateTime={req.dateTime}
+                coordinates={req.coordinates}
               />
             ),
         )}
