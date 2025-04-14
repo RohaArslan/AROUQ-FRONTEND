@@ -48,7 +48,6 @@ const SignInScreen = () => {
   }) => {
     try {
       const resp = await login(values);
-      console.log(resp);
       dispatch(setUserData(resp.user));
       webSocketSingleton.init();
 

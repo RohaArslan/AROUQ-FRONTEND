@@ -9,4 +9,8 @@ export type BloodRequest = {
   reason: string;
   createdBy: {_id: string; name: string; phoneNumber: string}; // ObjectId as a string
   status: string;
+  coordinates: {
+    lat?: number;
+    lng?: number;
+  };
 };

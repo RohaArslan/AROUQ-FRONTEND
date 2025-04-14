@@ -1,16 +1,13 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
   TextInput,
   FlatList,
   TouchableOpacity,
-  PermissionsAndroid,
   Image,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import Geolocation from 'react-native-geolocation-service';
-
 import styles from '../BloodBankList/BloodBankStyles';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {StackNavigationProp} from '@react-navigation/stack';
@@ -82,31 +79,7 @@ const bloodBanks = [
 const BloodBankScreen = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredBanks, setFilteredBanks] = useState(bloodBanks);
-  const [, setUserLocation] = useState<Geolocation.GeoCoordinates | null>(null);
   const navigation = useNavigation<StackNavigationProp<any>>();
-
-  useEffect(() => {
-    requestLocationPermission();
-  }, []);
-
-  const requestLocationPermission = async () => {
-    try {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-      );
-      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-        Geolocation.getCurrentPosition(
-          position => {
-            setUserLocation(position.coords);
-          },
-          error => console.log(error),
-          {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
-        );
-      }
-    } catch (err) {
-      console.warn(err);
-    }
-  };
 
   const searchBloodBanks = (text: string) => {
     setSearchQuery(text);

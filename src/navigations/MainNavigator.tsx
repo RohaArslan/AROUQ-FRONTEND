@@ -25,10 +25,8 @@ import ProfileEditScreen from '../screens/ProfileEditScreen/ProfileEditScreen.ts
 import ReportAProblemScreen from '../screens/ReportAProblem';
 import DonationHistoryScreen from '../screens/DonationHistory';
 import NotificationsScreen from '../screens/Notifications/NotificationScreen.tsx';
-import Home from '../screens/Home/index.tsx';
 import BloodBankScreen from '../screens/BloodBanks/BloodBankList/BloodBankListScreen.tsx';
 import BloodBankDetails from '../screens/BloodBanks/BloodBankDetailScreen/BloodBankDetails.tsx';
-import {RouteProp} from '@react-navigation/native';
 const Stack = createStackNavigator();
 
 export const navigationRef = createNavigationContainerRef<ParamListBase>();

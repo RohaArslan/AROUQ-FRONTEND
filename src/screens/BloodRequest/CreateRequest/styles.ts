@@ -47,7 +47,7 @@ const createStyles = (theme: CustomTheme) =>
       borderColor: '#A9A9A9',
       borderRadius: 10,
       padding: 17,
-      marginBottom: 20,
+      marginBottom: 10,
       color: '#000',
       backgroundColor: '#FFF1F1',
     },

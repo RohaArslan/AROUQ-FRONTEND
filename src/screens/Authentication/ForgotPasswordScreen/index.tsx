@@ -42,8 +42,7 @@ const ForgotPasswordScreen = () => {
   const handlePasswordReset = async (values: z.infer<typeof formSchema>) => {
     setLoading(true);
     try {
-      const resp = await forgotPassword(values.email);
-      console.log({resp});
+      await forgotPassword(values.email);
       navigation.navigate('ResetPasswordScreen', {
         email: values.email,
       });

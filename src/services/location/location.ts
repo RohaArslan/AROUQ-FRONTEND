@@ -9,9 +9,7 @@ export const geocodeLocation = async (lat: number, lng: number) => {
         lng,
       {
         params: {
-          key:
-            process.env.GOOGLE_API_KEY ||
-            'AIzaSyBLcicsNJ0e59nWnyU1Tk3ChjZ7iQ07WLk',
+          key: 'AIzaSyBkIX0rBK9ckrMmxKVxcRRoVspaPrEL8K4',
         },
       },
     );
@@ -27,11 +25,9 @@ export const fetchRoadDistance = async (origin, destination) => {
     const response = await axios.get(
       `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${
         origin.latitude
-      },${origin.longitude}&destinations=${destination.latitude},${
-        destination.longitude
-      }&key=${
-        process.env.GOOGLE_API_KEY || 'AIzaSyBLcicsNJ0e59nWnyU1Tk3ChjZ7iQ07WLk'
-      }`,
+      },${origin.longitude}&destinations=${destination.lat},${
+        destination.lng
+      }&key=${'AIzaSyBkIX0rBK9ckrMmxKVxcRRoVspaPrEL8K4'}`,
     );
 
     const data = response.data;

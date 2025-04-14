@@ -58,12 +58,11 @@ const NewPasswordScreen = () => {
         ErrorToast('Both passwords must be same.');
         return;
       }
-      const resp = await ResetPassword({
+      await ResetPassword({
         email,
         newPassword: values.password,
         confirmPassword: values.resetPassword,
       });
-      console.log(resp);
       Toast.show('Password Reset Successfully', {
         normalColor: '#6DC276',
       });

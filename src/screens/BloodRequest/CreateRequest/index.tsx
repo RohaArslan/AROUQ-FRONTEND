@@ -1,5 +1,13 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, TextInput, useColorScheme} from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  useColorScheme,
+  TouchableWithoutFeedback,
+  KeyboardAvoidingView,
+  Keyboard,
+} from 'react-native';
 import {useForm, Controller} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
@@ -8,6 +16,7 @@ import createStyles from './styles';
 import {darkTheme, lightTheme} from '../../../theme/theme';
 import Fonts from '../../../styles/font';
 import DatePicker from 'react-native-date-picker';
+import {GooglePlacesAutocomplete} from 'react-native-google-places-autocomplete';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {ScrollView} from 'react-native-gesture-handler';
@@ -51,6 +60,10 @@ const CreateRequestScreen = () => {
   const styles = createStyles(isDarkMode ? darkTheme : lightTheme);
   const [dob, setDOB] = useState<boolean>(false);
   const [date, setDate] = useState<Date>();
+  const [hospitalCoordinates, setHospitalCoordinates] = useState<{
+    lat?: number;
+    lng?: number;
+  }>({lat: 0, lng: 0});
 
   const {
     control,
@@ -83,16 +96,13 @@ const CreateRequestScreen = () => {
       hospitalName: data.hospital,
       bloodGroup,
       dateTime: date,
+      coordinates: hospitalCoordinates,
     };
-
-    console.log(apiData);
 
     await createRequest(apiData as any);
     Toast.show('Request created successfully');
     navigation.push('Home');
   };
-
-  console.log(user);
 
   useEffect(() => {
     if (request === 'myself') {
@@ -250,19 +260,77 @@ const CreateRequestScreen = () => {
 
       {/* Hospital Name */}
       <Text style={styles.label}>Hospital Name *</Text>
-      <Controller
-        control={control}
-        name="hospital"
-        render={({field: {onChange, value}}) => (
-          <TextInput
-            style={styles.input}
-            placeholder="Select Hospital"
-            onChangeText={onChange}
-            value={value}
-            placeholderTextColor={'#A9A9A9'}
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <KeyboardAvoidingView style={{flex: 1}}>
+          {/* No ScrollView around GooglePlacesAutocomplete */}
+          <GooglePlacesAutocomplete
+            textInputProps={{
+              placeholderTextColor: '#000',
+              returnKeyType: 'search',
+            }}
+            placeholder="Search Hospital"
+            fetchDetails={true}
+            onPress={(data, details = null) => {
+              const hospitalName = data.description;
+              const coordinates = {
+                lat: details?.geometry.location.lat,
+                lng: details?.geometry.location.lng,
+              };
+
+              setValue('hospital', hospitalName);
+              setHospitalCoordinates(coordinates);
+            }}
+            query={{
+              key: 'AIzaSyBkIX0rBK9ckrMmxKVxcRRoVspaPrEL8K4',
+              language: 'en',
+              types: 'establishment',
+              components: 'country:pk',
+            }}
+            styles={{
+              textInput: {
+                height: 50,
+                borderColor: '#ccc',
+                borderWidth: 1,
+                borderRadius: 8,
+                paddingHorizontal: 10,
+                color: '#000',
+                backgroundColor: '#FFF1F1',
+              },
+              textInputContainer: {
+                borderTopWidth: 0,
+                borderBottomWidth: 0,
+              },
+              listView: {
+                zIndex: 100,
+                backgroundColor: 'white',
+                elevation: 5,
+                borderRadius: 8,
+                shadowColor: '#000',
+                shadowOffset: {width: 0, height: 2},
+                shadowOpacity: 0.2,
+                shadowRadius: 5,
+                maxHeight: 200, // scrolls inside now
+              },
+              description: {
+                color: '#000',
+              },
+              row: {
+                padding: 13,
+                height: 50,
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderBottomColor: '#eee',
+                borderBottomWidth: 1,
+              },
+              separator: {
+                height: 0.5,
+                backgroundColor: '#c8c7cc',
+              },
+            }}
           />
-        )}
-      />
+        </KeyboardAvoidingView>
+      </TouchableWithoutFeedback>
+
       {errors.hospital && (
         <Text style={styles.errorText}>{errors.hospital.message}</Text>
       )}
