@@ -13,30 +13,8 @@ import Geolocation from 'react-native-geolocation-service';
 
 import styles from '../BloodBankList/BloodBankStyles';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { StackNavigationProp } from '@react-navigation/stack';
+import {StackNavigationProp} from '@react-navigation/stack';
 
-// Define the type for the navigation stack
-type RootStackParamList = {
-  BloodBankDetails: { bank: BloodBank };
-};
-
-// Define the type for navigation
-type BloodBankListScreenNavigationProp = StackNavigationProp<
-  RootStackParamList,
-  'BloodBankDetails'
->;
-
-// Define the type for Blood Bank objects
-interface BloodBank {
-  id: string;
-  name: string;
-  location: string;
-  website: string;
-  latitude: number;
-  longitude: number;
-  rating: number;
-  logo: any;
-}
 const bloodBanks = [
   {
     id: '1',
@@ -99,15 +77,13 @@ const bloodBanks = [
     rating: 4.6,
     logo: require('../../../assets/logos/indus_hospital.png'),
   },
-
 ];
 
 const BloodBankScreen = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredBanks, setFilteredBanks] = useState(bloodBanks);
-  const [userLocation, setUserLocation] =
-    useState<Geolocation.GeoCoordinates | null>(null);
-  const navigation = useNavigation();
+  const [, setUserLocation] = useState<Geolocation.GeoCoordinates | null>(null);
+  const navigation = useNavigation<StackNavigationProp<any>>();
 
   useEffect(() => {
     requestLocationPermission();
@@ -130,25 +106,6 @@ const BloodBankScreen = () => {
     } catch (err) {
       console.warn(err);
     }
-  };
-  const calculateDistance = (
-    lat1: number,
-    lon1: number,
-    lat2: number,
-    lon2: number,
-  ): number => {
-    const toRad = (x: number) => (x * Math.PI) / 180;
-    const R = 6371;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-    const a =
-      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(toRad(lat1)) *
-        Math.cos(toRad(lat2)) *
-        Math.sin(dLon / 2) *
-        Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return R * c;
   };
 
   const searchBloodBanks = (text: string) => {
@@ -196,8 +153,7 @@ const BloodBankScreen = () => {
               style={styles.bloodBankItem}
               onPress={() =>
                 navigation.navigate('BloodBankDetails', {bank: item})
-              } 
-            >
+              }>
               <View style={styles.bloodBankInfo}>
                 <Image source={item.logo} style={styles.bloodBankLogo} />
                 <View>
