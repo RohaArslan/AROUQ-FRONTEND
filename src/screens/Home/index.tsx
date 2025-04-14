@@ -19,6 +19,9 @@ const Home = () => {
   const navigation = useNavigation<StackNavigationProp<any>>();
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
   const [requests, setRequests] = useState<BloodRequest[]>([]);
+  const {selectedBloodRequest} = useAppSelector(
+    state => state.selectedBloodRequest,
+  );
 
   const dispatch = useDispatch();
 
@@ -55,23 +58,25 @@ const Home = () => {
           />
         </View>
       </View>
-      <ScrollView>
-        {requests?.map(
-          (req, index) =>
-            req.createdBy !== null &&
-            req.createdBy._id !== user.id &&
-            req.bloodGroup === user.bloodGroup && (
-              <RequestCard
-                status={req.status ?? ''}
-                key={'RequestCard' + index}
-                numberOfPints={req.amount}
-                hospitalName={req.hospitalName}
-                bloodGroup={req.bloodGroup}
-                dateTime={req.dateTime}
-              />
-            ),
-        )}
-      </ScrollView>
+      {!selectedBloodRequest && (
+        <ScrollView>
+          {requests?.map(
+            (req, index) =>
+              req.createdBy !== null &&
+              req.createdBy._id !== user.id &&
+              req.bloodGroup === user.bloodGroup && (
+                <RequestCard
+                  status={req.status ?? ''}
+                  key={'RequestCard' + index}
+                  numberOfPints={req.amount}
+                  hospitalName={req.hospitalName}
+                  bloodGroup={req.bloodGroup}
+                  dateTime={req.dateTime}
+                />
+              ),
+          )}
+        </ScrollView>
+      )}
     </View>
   );
 };

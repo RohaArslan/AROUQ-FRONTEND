@@ -6,8 +6,11 @@ import {darkTheme, lightTheme} from '../../theme/theme';
 import {Image} from 'react-native';
 import Images from '../../assets/images';
 import moment from 'moment';
-import { Share } from 'react-native';
-
+import {Share} from 'react-native';
+import {BloodRequest} from '../../types/request';
+import {useDispatch} from 'react-redux';
+import {setSelectedBloodRequest} from '../../redux/slice/selectedRequestSlice';
+import {Toast} from 'react-native-toast-notifications';
 
 type RequestCardType = {
   bloodGroup: string;
@@ -27,7 +30,7 @@ const RequestCard = ({
   status,
 }: RequestCardType) => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
-
+  const dispatch = useDispatch();
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
   const handleRefer = async () => {
     try {
@@ -40,11 +43,13 @@ const RequestCard = ({
       console.error('Error sharing referral:', error);
     }
   };
-  
+
+  const acceptReq = (data: BloodRequest) => {
+    dispatch(setSelectedBloodRequest(data));
+    Toast.show('Blood request accepted');
+  };
 
   return (
-
-    
     <View style={styles.card}>
       {/* Blood Type & Amount */}
       <View style={styles.header}>
@@ -92,19 +97,18 @@ const RequestCard = ({
       {/* Action Buttons */}
       <View style={styles.buttonContainer}>
         {showChatButton && (
-          <TouchableOpacity style={styles.chatButton}>
+          <TouchableOpacity
+            // onPress={() => acceptReq()}
+            style={styles.chatButton}>
             <Text style={styles.chatButtonText}>Accept Request</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
-           <Text style={styles.referButtonText}>Refer</Text>
+          <Text style={styles.referButtonText}>Refer</Text>
         </TouchableOpacity>
-
       </View>
     </View>
   );
-
-  
 };
 
 export default RequestCard;

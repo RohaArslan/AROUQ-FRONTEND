@@ -31,6 +31,7 @@ class WebSocketSingleton {
 
     this.socket.on('error', this.handleError);
     this.socket.on('disconnect', () => {});
+    this.socket.on('receive-message', this.handleReceivedMessage);
   }
 
   close() {
