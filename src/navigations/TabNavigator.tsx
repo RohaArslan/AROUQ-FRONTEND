@@ -43,7 +43,25 @@ const TabNavigator = () => {
         name="Home"
         component={Home}
         options={{
-          header: () => <></>,
+          header: () => (
+            <View style={styles.homeHeader}>
+              <Text style={styles.companyName}>AROUQ</Text>
+              <View style={styles.iconContainer}>
+                <Icon
+                  onPress={() => navigation.push('Conversation')}
+                  name="chat"
+                  color={'#000'}
+                  size={25}
+                />
+                <Icon
+                  onPress={() => navigation.navigate('NotificationScreen')} // ✅ Ensure this matches MainNavigator
+                  name="bell" // Bell icon for notifications
+                  color={'#000'}
+                  size={25}
+                />
+              </View>
+            </View>
+          ),
           tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons
               name="home-variant"
@@ -162,6 +180,26 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 15,
     height: 50,
+  },
+  companyName: {
+    color: '#9C2A25',
+    fontSize: 30,
+    fontFamily: Fonts.poppinsBold,
+  },
+  homeHeader: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 15,
+    paddingTop: 20,
+  },
+  iconContainer: {
+    flexDirection: 'row',
+    gap: 15, // Space between icons
+  },
+  notificationIcon: {
+    marginLeft: 10, // Adjust spacing if needed
   },
 });
 export default TabNavigator;

@@ -3,16 +3,17 @@ import {View, Text, Image, TouchableOpacity, Linking} from 'react-native';
 import styles from './styles';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import {RouteProp, useNavigation} from '@react-navigation/native';
+import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 
-// Define type for route params
-type BloodBankDetailsRouteProp = RouteProp<
-  {BloodBankDetails: {bank: any}},
-  'BloodBankDetails'
->;
+type BloodBankType = {
+  params: {
+    bank: any;
+  };
+};
 
-const BloodBankDetails = ({route}: {route: BloodBankDetailsRouteProp}) => {
+const BloodBankDetails = () => {
   const navigation = useNavigation();
+  const route = useRoute<RouteProp<BloodBankType>>();
   const bank = route.params?.bank;
 
   if (!bank) {

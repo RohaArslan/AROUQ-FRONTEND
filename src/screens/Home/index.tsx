@@ -1,27 +1,34 @@
 import React, {useCallback, useState} from 'react';
-import {Text, View} from 'react-native';
+import {View} from 'react-native';
 import {useAppSelector} from '../../redux/store';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import {StackNavigationProp} from '@react-navigation/stack';
+import {useFocusEffect} from '@react-navigation/native';
 import {darkTheme, lightTheme} from '../../theme/theme';
 import {createStyle} from './styles';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import RequestCard from '../../components/RequestCard';
 import {BloodRequest} from '../../types/request';
 import {getRequests} from '../../services/request/getRequest';
 import {ScrollView} from 'react-native-gesture-handler';
 import {useDispatch} from 'react-redux';
 import {setBloodRequests} from '../../redux/slice/requestSlice';
+import Maps from '../../components/Maps';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const {user} = useAppSelector(state => state.user);
-  const navigation = useNavigation<StackNavigationProp<any>>();
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const [destination, setDestination] = useState({
+    latitude: 0,
+    longitude: 0,
+  });
   const [requests, setRequests] = useState<BloodRequest[]>([]);
   const {selectedBloodRequest} = useAppSelector(
     state => state.selectedBloodRequest,
   );
+
+  const [origin, setOrigin] = useState({
+    latitude: 37.78825,
+    longitude: -122.4324,
+  });
 
   const dispatch = useDispatch();
 
@@ -41,24 +48,7 @@ const Home = () => {
   );
   return (
     <View style={styles.homeWrapper}>
-      <View style={styles.homeHeader}>
-        <Text style={styles.companyName}>AROUQ</Text>
-        <View style={styles.iconContainer}>
-          <Icon
-            onPress={() => navigation.push('Conversation')}
-            name="chat"
-            color={'#000'}
-            size={25}
-          />
-          <Icon
-            onPress={() => navigation.navigate('NotificationScreen')} // ✅ Ensure this matches MainNavigator
-            name="bell" // Bell icon for notifications
-            color={'#000'}
-            size={25}
-          />
-        </View>
-      </View>
-      {!selectedBloodRequest && (
+      {!selectedBloodRequest.name ? (
         <ScrollView>
           {requests?.map(
             (req, index) =>
@@ -76,6 +66,8 @@ const Home = () => {
               ),
           )}
         </ScrollView>
+      ) : (
+        <Maps origin={origin} setOrigin={setOrigin} destination={destination} />
       )}
     </View>
   );

@@ -8,6 +8,7 @@ import createStyles from './styles';
 import {darkTheme, lightTheme} from '../../../theme/theme';
 import Fonts from '../../../styles/font';
 import DatePicker from 'react-native-date-picker';
+
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {ScrollView} from 'react-native-gesture-handler';
 import DropDownPicker from 'react-native-dropdown-picker';
@@ -99,7 +100,7 @@ const CreateRequestScreen = () => {
     } else {
       setValue('recipientName', ''); // Reset when "Someone Else" is selected
     }
-  }, [request, setValue]);
+  }, [request, setValue, user.name]);
 
   return (
     <ScrollView style={styles.container}>
