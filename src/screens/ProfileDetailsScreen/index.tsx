@@ -44,18 +44,20 @@ const ProfileDetailsScreen = () => {
           </Pressable>
         </View>
 
-        {/* 🔹 Profile Image */}
+        {/* 🔹 Profile Image or Initial */}
         <View style={styles.profileImageContainer}>
-          <Image
-            source={{ uri: user.profileImage || 'https://via.placeholder.com/130' }}
-            style={styles.profileImage}
-          />
-          <MaterialCommunityIcons
-            name="account-circle"
-            size={130}
-            color="gray"
-            style={styles.profileIcon}
-          />
+          {user.profileImage ? (
+            <Image
+              source={{ uri: user.profileImage }}
+              style={styles.profileImage}
+            />
+          ) : (
+            <View style={styles.placeholderCircle}>
+              <Text style={styles.initialText}>
+                {user.name ? user.name.charAt(0).toUpperCase() : ''}
+              </Text>
+            </View>
+          )}
         </View>
 
         {/* 🔹 Profile Fields */}

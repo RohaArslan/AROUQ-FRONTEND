@@ -24,26 +24,6 @@ const styles = StyleSheet.create({
     color: 'black',
     textAlign: 'center',
   },
-  profileImageContainer: {
-    alignSelf: 'center',
-    position: 'relative',
-    marginBottom: 25,
-  },
-  profileImage: {
-    width: 130,
-    height: 130,
-    borderRadius: 65,
-    borderWidth: 2,
-    borderColor: '#9C2A25',
-  },
-  cameraIcon: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    backgroundColor: '#9C2A25',
-    borderRadius: 15,
-    padding: 5,
-  },
   infoContainer: {
     marginTop: 5,
   },
@@ -51,10 +31,25 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   label: {
-    fontSize: 14,
-    color: 'gray',
+    fontSize: 16,
+    color: 'black',
     marginBottom: 5,
   },
+  // Add background and styles for name, current password, new password fields
+  valueContainer: {
+    backgroundColor: '#F0F0F0', // Light background color for text fields
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    height: 54,
+    borderColor: '#E0E0E0', // Light border
+    borderWidth: 1, // Border for the fields
+  },
+  value: {
+    flex: 1,
+    fontSize: 16,
+    color: 'black',
+  },
+  // Styles for password fields
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -70,6 +65,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: 'black',
   },
+  // Styles for save button
   saveButton: {
     marginTop: 20,
     backgroundColor: '#9C2A25',

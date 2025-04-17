@@ -40,6 +40,7 @@ const ProfileScreen = () => {
       <Text style={styles.title}>Your Profile</Text>
 
       {/* 🔹 Profile Image */}
+      {/* 
       {profileImage ? (
         <Image source={{uri: profileImage}} style={styles.profileImage} />
       ) : (
@@ -51,6 +52,14 @@ const ProfileScreen = () => {
           />
         </View>
       )}
+      */}
+
+      {/* 🔹 Initials Circle Instead of Image */}
+      <View style={styles.iconContainer}>
+        <Text style={{ fontSize: 48, fontWeight: 'bold', color: '#9C2A25' }}>
+          {user?.name?.charAt(0).toUpperCase()}
+        </Text>
+      </View>
 
       {/* 🔹 User Info */}
       <Text style={styles.userName}>{user.name}</Text>

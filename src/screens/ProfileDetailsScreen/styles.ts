@@ -4,12 +4,12 @@ const styles = StyleSheet.create({
   scrollContainer: {
     flexGrow: 1,
     paddingBottom: 50,
-    backgroundColor: 'white', // Ensure the scroll view background is white
+    backgroundColor: 'white',
   },
   container: {
-    flex: 1,  // Ensures the container takes up the full screen
-    backgroundColor: 'white', // Makes the entire background white
-    padding: 20, // Adds padding if needed
+    flex: 1,
+    backgroundColor: 'white',
+    padding: 20,
   },
   header: {
     flexDirection: 'row',
@@ -38,6 +38,21 @@ const styles = StyleSheet.create({
   profileIcon: {
     position: 'absolute',
   },
+  placeholderCircle: {
+    width: 130,
+    height: 130,
+    borderRadius: 65,
+    backgroundColor: '#F2F2F2',
+   
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  initialText: {
+    fontSize: 50,
+    color: '#9C2A25',
+    fontWeight: 'bold',
+  },
   infoContainer: {
     marginTop: 5,
   },
@@ -50,14 +65,14 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   valueContainer: {
-    backgroundColor: '#97979733',  // Change to white to remove grey background
+    backgroundColor: '#97979733',
     borderRadius: 8,
     paddingVertical: 10,
     paddingHorizontal: 15,
     height: 54,
     justifyContent: 'center',
-    borderColor: '#E0E0E0',  // Optional: Add a light border to distinguish the field
-    borderWidth: 1,  // Optional: Adds border
+    borderColor: '#E0E0E0',
+    borderWidth: 1,
   },
   value: {
     fontSize: 16,
