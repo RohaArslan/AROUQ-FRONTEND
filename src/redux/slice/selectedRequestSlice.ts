@@ -14,6 +14,10 @@ export const bloodRequestInitialState: BloodRequestType = {
     reason: '',
     forSomeoneElse: false,
     _id: '',
+    coordinates: {
+      lat: 0,
+      lng: 0,
+    },
     name: '',
     status: '',
     createdBy: {

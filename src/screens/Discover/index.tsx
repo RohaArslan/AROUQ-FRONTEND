@@ -45,18 +45,18 @@ const Discover = () => {
   });
 
   const filterTypes = ['nearest', 'farthest', 'urgent', 'recent'];
-useEffect(() => {
-  Geolocation.getCurrentPosition(
-    position => {
-      setCurrentLocation({
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude,
-      });
-    },
-    error => console.log('Location error:', error),
-    {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
-  );
-}, []);
+  useEffect(() => {
+    Geolocation.getCurrentPosition(
+      position => {
+        setCurrentLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        });
+      },
+      error => console.log('Location error:', error),
+      {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
+    );
+  }, []);
 
   return (
     <View style={styles.homeWrapper}>
@@ -82,7 +82,6 @@ useEffect(() => {
               styles.filterButton,
               filterBy === type && styles.selectedFilterButton,
             ]}>
-      
             <Text
               style={[
                 styles.filterText,
@@ -92,7 +91,6 @@ useEffect(() => {
             </Text>
           </TouchableOpacity>
         ))}
-        
       </View>
 
       {/* Blood Group Dropdown */}
@@ -140,6 +138,7 @@ useEffect(() => {
                 bloodGroup={req.bloodGroup}
                 dateTime={req.dateTime}
                 coordinates={req.coordinates}
+                distance={req.distance}
               />
             ),
         )}

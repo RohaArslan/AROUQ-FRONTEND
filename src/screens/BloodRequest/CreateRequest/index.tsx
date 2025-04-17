@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, TextInput, useColorScheme} from 'react-native';
+import {View, Text, TextInput, useColorScheme, Linking} from 'react-native';
 import {useForm, Controller} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
@@ -18,6 +18,11 @@ import createRequest from '../../../services/request/createRequest';
 import {Toast} from 'react-native-toast-notifications';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {useAppSelector} from '../../../redux/store';
+import Geolocation from '@react-native-community/geolocation';
+import {
+  fetchRoadDistance,
+  geocodeLocation,
+} from '../../../services/location/location';
 
 // **Validation Schema**
 const schema = z.object({
@@ -50,7 +55,12 @@ const CreateRequestScreen = () => {
 
   // Generate styles based on theme
   const styles = createStyles(isDarkMode ? darkTheme : lightTheme);
+  const [distance, setDistance] = useState<number | null>(0);
   const [dob, setDOB] = useState<boolean>(false);
+  const [origin, setOrigin] = useState({
+    latitude: 37.78825,
+    longitude: -122.4324,
+  });
   const [date, setDate] = useState<Date>();
   const [hospitalCoordinates, setHospitalCoordinates] = useState<{
     lat?: number;
@@ -76,6 +86,40 @@ const CreateRequestScreen = () => {
 
   const request = watch('requester');
 
+  const getCurrentLocation = async () => {
+    try {
+      Geolocation.getCurrentPosition(
+        async info => {
+          await geocodeLocation(info.coords.latitude, info.coords.longitude);
+          setOrigin({
+            latitude: info.coords.latitude,
+            longitude: info.coords.longitude,
+          });
+        },
+        err => {
+          console.log(err.PERMISSION_DENIED);
+          if (err.PERMISSION_DENIED) {
+            Linking.sendIntent('android.settings.LOCATION_SOURCE_SETTINGS');
+          }
+        },
+      );
+    } catch (error) {
+      console.log('Error getting location');
+    }
+  };
+
+  const fetchDistance = async () => {
+    try {
+      if (hospitalCoordinates.lat && hospitalCoordinates.lng && origin) {
+        const dist = await fetchRoadDistance(origin, hospitalCoordinates);
+        console.log(dist);
+        setDistance(dist);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const onSubmit = async (data: z.infer<typeof schema>) => {
     if (!bloodGroup) setBloodGroupError('Blood group is required');
     if (!date) setDateError('Date is required');
@@ -89,6 +133,7 @@ const CreateRequestScreen = () => {
       bloodGroup,
       dateTime: date,
       coordinates: hospitalCoordinates,
+      distance,
     };
 
     await createRequest(apiData as any);
@@ -103,6 +148,14 @@ const CreateRequestScreen = () => {
       setValue('recipientName', ''); // Reset when "Someone Else" is selected
     }
   }, [request, setValue, user.name]);
+
+  useEffect(() => {
+    getCurrentLocation();
+  }, []);
+
+  useEffect(() => {
+    fetchDistance();
+  }, [hospitalCoordinates]);
 
   return (
     <ScrollView style={styles.container} keyboardShouldPersistTaps="handled">
