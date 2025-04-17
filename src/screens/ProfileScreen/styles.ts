@@ -1,69 +1,110 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  container: {
+  scrollContainer: {
     flex: 1,
-    padding: 20,
     backgroundColor: '#fff',
   },
-  header: {
-    flexDirection: 'row',
+  container: {
+    paddingTop: 10,
+    paddingBottom: 60,
+    paddingHorizontal: 20,
     alignItems: 'center',
-    marginBottom: 20,
+    backgroundColor: '#fff',
   },
-  headerTitle: {
-    fontSize: 20,
+  title: {
+    fontSize: 24,
     fontWeight: 'bold',
-    marginLeft: 10,
-  },
-  profileImageContainer: {
-    alignItems: 'center',
+    color: '#333',
     marginBottom: 20,
   },
   profileImage: {
     width: 130,
     height: 130,
     borderRadius: 65,
+    borderWidth: 2,
+    borderColor: '#9C2A25',
   },
-  cameraIcon: {
-    position: 'absolute',
-    bottom: 10,
-    right: 10,
-  },
-  infoContainer: {
-    marginBottom: 20,
-  },
-  field: {
-    marginBottom: 20,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  passwordContainer: {
-    flexDirection: 'row',
+  iconContainer: {
+    width: 130,
+    height: 130,
+    justifyContent: 'center',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#ccc',
-    paddingBottom: 5,
+    borderRadius: 65,
+    backgroundColor: '#F2F2F2',
+    marginBottom: 8, // 🔹 reduced spacing below profile circle
   },
-  passwordInput: {
-    flex: 1,
-    fontSize: 16,
+  userName: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: 'black',
+    marginTop: 2, // 🔹 minimal spacing between profile and name
   },
-  saveButton: {
-    backgroundColor: '#4CAF50',
-    padding: 15,
-    borderRadius: 5,
-    alignItems: 'center',
+  userInfo: {
+    fontSize: 14,
+    color: 'black',
+    marginTop: 3,
   },
-  saveButtonText: {
+  button: {
+    marginTop: 20,
+    backgroundColor: '#9C2A25',
+    paddingVertical: 10,
+    paddingHorizontal: 25,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.2,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 6,
+    elevation: 6,
+  },
+  buttonPressed: {
+    backgroundColor: '#750D1D',
+  },
+  buttonText: {
     color: 'white',
     fontSize: 16,
     fontWeight: 'bold',
   },
-  scrollContainer: {
-    paddingBottom: 20,
+  optionsContainer: {
+    marginTop: 20,
+    width: '100%',
+  },
+  optionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F2F2F2',
+    borderRadius: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 15,
+    marginBottom: 10, // 🔹 reduced space between option buttons
+  },
+  optionButtonPressed: {
+    backgroundColor: '#F5F5F5',
+  },
+  optionText: {
+    flex: 1,
+    fontSize: 16,
+    color: 'black',
+    marginLeft: 10,
+  },
+  signOutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 15,
+    marginTop: 5,
+    alignSelf: 'flex-start', // 🔹 align left like other options
+    width: '100%',
+  },
+  signOutButtonPressed: {
+    backgroundColor: '#F8E0E0',
+  },
+  signOutText: {
+    fontSize: 16,
+    color: '#9C2A25',
+    fontWeight: 'bold',
+    marginLeft: 10,
   },
 });
 
