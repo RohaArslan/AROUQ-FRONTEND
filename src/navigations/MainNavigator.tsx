@@ -28,7 +28,6 @@ import NotificationsScreen from '../screens/Notifications/NotificationScreen.tsx
 import BloodBankScreen from '../screens/BloodBanks/BloodBankList/BloodBankListScreen.tsx';
 import BloodBankDetails from '../screens/BloodBanks/BloodBankDetailScreen/BloodBankDetails.tsx';
 const Stack = createStackNavigator();
-import AcceptedRequest from '../screens/Home/AcceptedRequest.tsx';
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
 export function navigate(
   name: keyof ParamListBase,
@@ -108,11 +107,8 @@ const MainNavigator = () => {
           component={DonationHistoryScreen}
         />
         <Stack.Screen name="BloodBankList" component={BloodBankScreen} />
-        <Stack.Screen
-          name="AcceptedRequest"
-          component={AcceptedRequest}
-          options={{title: 'Accepted Request'}}
-        />
+        <Stack.Screen name="BloodBankDetails" component={BloodBankDetails} />
+
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -130,7 +130,7 @@ const TabNavigator = () => {
         name="Blood Banks Nearby"
         component={BloodBankScreen}
         options={{
-          tabBarIcon: ({color, size}) => (
+          tabBarIcon: ({color, size}) =>  (
             <MaterialCommunityIcons
               name="home-city-outline"
               color={color}
