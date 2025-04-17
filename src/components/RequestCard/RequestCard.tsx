@@ -102,7 +102,7 @@ const RequestCard = ({
       {/* Location */}
       <View style={styles.row}>
         <Text style={styles.hospitalText}>{hospitalName}</Text>
-        <Text style={styles.distance}>{distance.toFixed(2)} km</Text>
+        <Text style={styles.distance}>{distance?.toFixed(2)} km</Text>
       </View>
 
       {/* Severity Level */}

@@ -121,6 +121,7 @@ const CreateRequestScreen = () => {
   };
 
   const onSubmit = async (data: z.infer<typeof schema>) => {
+          console.log(errors);
     if (!bloodGroup) setBloodGroupError('Blood group is required');
     if (!date) setDateError('Date is required');
 
@@ -137,6 +138,7 @@ const CreateRequestScreen = () => {
     };
 
     await createRequest(apiData as any);
+          console.log(errors);
     Toast.show('Request created successfully');
     navigation.push('Home');
   };
@@ -397,6 +399,7 @@ const CreateRequestScreen = () => {
       {/* Submit Button */}
       <Button
         onPress={handleSubmit(onSubmit)}
+        
         style={styles.btnStyle}
         buttonColor="#9C2A25"
         labelStyle={{
@@ -407,6 +410,7 @@ const CreateRequestScreen = () => {
           color: 'white',
         }}>
         <Text>Create Request</Text>
+        
       </Button>
     </ScrollView>
   );
