@@ -1,5 +1,5 @@
 import { BloodRequest } from '../types/request'; // adjust path
-
+import {serverTimestamp} from 'firebase/firestore';
 type BloodRequestWithDistance = BloodRequest & { distance: number };
 
 type FilterOptions = {
@@ -76,18 +76,23 @@ let filtered: BloodRequestWithDistance[] = requests
         .sort((a, b) => b.amount - a.amount);
       break;
     case 'recent':
-      filtered.sort(
-        (a, b) =>
-          new Date(b.dateTime).getTime() - new Date(a.dateTime).getTime(),
-      );
+       filtered.sort((a, b) => new Date(b.dateTime) - new Date(a.dateTime));
+console.log(
+  'Sorted by recent:',
+  filtered.map(f => f.dateTime),
+);
+
       break;
   }
-
-console.log('Filtering by:', {
-  selectedBloodGroup,
-  userBloodGroup,
-  total: requests.length,
-});
+console.log(
+  'Final filtered list:',
+  filtered.map(r => ({
+    bloodGroup: r.bloodGroup,
+    dateTime: r.dateTime,
+    distance: r.distance,
+    amount: r.amount,
+  })),
+);
 
   return filtered;
 };

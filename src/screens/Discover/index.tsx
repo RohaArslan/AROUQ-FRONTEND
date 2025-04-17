@@ -13,6 +13,8 @@ import {darkTheme, lightTheme} from '../../theme/theme';
 import {createStyle} from './styles';
 import RequestCard from '../../components/RequestCard';
 import filterRequests from '../../utils/filterRequests';
+import {useEffect} from 'react';
+import Geolocation from '@react-native-community/geolocation';
 
 const bloodGroups = ['All', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
@@ -43,6 +45,18 @@ const Discover = () => {
   });
 
   const filterTypes = ['nearest', 'farthest', 'urgent', 'recent'];
+useEffect(() => {
+  Geolocation.getCurrentPosition(
+    position => {
+      setCurrentLocation({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      });
+    },
+    error => console.log('Location error:', error),
+    {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
+  );
+}, []);
 
   return (
     <View style={styles.homeWrapper}>
@@ -68,6 +82,7 @@ const Discover = () => {
               styles.filterButton,
               filterBy === type && styles.selectedFilterButton,
             ]}>
+      
             <Text
               style={[
                 styles.filterText,
@@ -77,6 +92,7 @@ const Discover = () => {
             </Text>
           </TouchableOpacity>
         ))}
+        
       </View>
 
       {/* Blood Group Dropdown */}
