@@ -13,4 +13,5 @@ export type BloodRequest = {
     lat?: number;
     lng?: number;
   };
+  distance: number;
 };

@@ -30,7 +30,7 @@ const persistConfig = {
     'user',
     'chat',
     'bloodRequests',
-    'selectedBloodRequest',
+    // 'selectedBloodRequest',
   ],
 };
 
