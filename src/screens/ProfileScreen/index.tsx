@@ -72,7 +72,7 @@ const ProfileScreen = () => {
           'Track Your Eligibility',
           'EligibilityScreen',
         )}
-        {renderOption('history', 'Requests History')}
+        {renderOption('forum-outline', 'My Request', 'MyRequestScreen')}
         {renderOption('charity', 'Donations History', 'DonationHistoryScreen')}
         {renderOption('file-document-outline', 'Terms & Conditions')}
         {renderOption(

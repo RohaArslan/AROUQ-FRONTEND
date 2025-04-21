@@ -48,7 +48,7 @@ const ForgotPasswordScreen = () => {
       });
       Toast.show('Otp has been sent!');
     } catch (err: any) {
-      ErrorToast('Email not found');
+      ErrorToast(err.message);
     } finally {
       setLoading(false);
       console.log(loading);

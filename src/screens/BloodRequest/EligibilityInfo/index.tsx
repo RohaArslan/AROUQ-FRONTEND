@@ -4,17 +4,13 @@ import {useNavigation} from '@react-navigation/native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import styles from './styles';
 import {Text} from 'react-native-gesture-handler';
+import EligibilityCountDown from '../../../components/EligibilityCountDown';
+import {useAppSelector} from '../../../redux/store';
 
 const EligibilityInfo = () => {
   const navigation = useNavigation();
-  const totalDays = 120;
-  const completedDays = 91;
-  const remainingDays = totalDays - completedDays;
-  const progress = completedDays / totalDays;
-  const circleRadius = 80;
-  const strokeWidth = 15;
-  const circumference = 2 * Math.PI * circleRadius;
-  const progressStroke = circumference * (1 - progress);
+  const {user} = useAppSelector(state => state.user);
+
   return (
     <View>
       <View style={styles.trackingHeader}>
@@ -24,6 +20,7 @@ const EligibilityInfo = () => {
         <Text style={styles.headerText}>Track Your Eligibility</Text>
         <View></View>
       </View>
+      <EligibilityCountDown lastDonationDate={user.lastDonationDate} />
     </View>
   );
 };

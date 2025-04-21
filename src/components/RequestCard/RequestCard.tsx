@@ -25,6 +25,7 @@ type RequestCardType = {
   showChatButton?: boolean;
   status: string;
   user?: User;
+  reqStatus?: string;
 };
 
 const RequestCard = ({
@@ -37,6 +38,7 @@ const RequestCard = ({
   acceptReq,
   item,
   user,
+  reqStatus,
 }: RequestCardType) => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const navigate = useNavigation<StackNavigationProp<any>>();
@@ -151,21 +153,40 @@ const RequestCard = ({
         </View>
       </TouchableOpacity>
 
-      {/* Action Buttons */}
-      <View style={styles.buttonContainer}>
-        {showChatButton && (
-          <TouchableOpacity
-            onPress={() => acceptReq && item && acceptReq(item)}
-            style={styles.chatButton}>
-            <Text disabled={user?.eligible} style={styles.chatButtonText}>
-              Accept Request
-            </Text>
-          </TouchableOpacity>
-        )}
-        <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
-          <Text style={styles.referButtonText}>Refer</Text>
+      {reqStatus && getTimeLeft(item?.dateTime ?? '') === 'Expired' ? (
+        <TouchableOpacity disabled={true} style={styles.expiredButton}>
+          <Text style={styles.expiredButtonText}>Request Expired</Text>
         </TouchableOpacity>
-      </View>
+      ) : reqStatus === 'accepted' || reqStatus === 'pending' ? (
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
+            <Text style={styles.referButtonText}>Cancel Request</Text>
+          </TouchableOpacity>
+        </View>
+      ) : reqStatus === 'completed' ? (
+        <TouchableOpacity disabled={true} style={styles.completeButton}>
+          <Text style={styles.referButtonText}>Request Completed</Text>
+        </TouchableOpacity>
+      ) : (
+        <></>
+      )}
+
+      {!reqStatus && (
+        <View style={styles.buttonContainer}>
+          {showChatButton && (
+            <TouchableOpacity
+              onPress={() => acceptReq && item && acceptReq(item)}
+              style={styles.chatButton}>
+              <Text disabled={user?.eligible} style={styles.chatButtonText}>
+                Accept Request
+              </Text>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
+            <Text style={styles.referButtonText}>Refer</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 };

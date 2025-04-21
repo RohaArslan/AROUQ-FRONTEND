@@ -43,6 +43,11 @@ class WebSocketSingleton {
     this.socket.on('eligibility-updated', this.handleEligibilityUpdated);
     this.socket.on('remove-accepted-request', this.handleRemoveRequest);
     this.socket.on(
+      'cancel-request-confirmation',
+      this.handleCancelRequestConfirmation,
+    );
+    this.socket.on('request-cancelled', this.handleRequestCancelled);
+    this.socket.on(
       'request-accepted-confirmation',
       this.handleRequestAcceptedConfirmation,
     );
@@ -165,9 +170,28 @@ class WebSocketSingleton {
         lastDonationDate: data.lastDonationDate,
       }),
     );
-    Toast.show(
-      'Your eligibility status has been updated! You are now eligible.',
+    if (data.eligible) {
+      Toast.show(
+        'Your eligibility status has been updated! You are now eligible.',
+      );
+    }
+  };
+
+  handleCancelRequest = (data: BloodRequest) => {
+    this.socket?.emit('cancel-request', data);
+  };
+
+  handleRequestCancelled = (data: string) => {
+    store.dispatch(setSelectedBloodRequest(null));
+    Toast.show(data);
+  };
+
+  handleCancelRequestConfirmation = (data: BloodRequest) => {
+    const allRequests = store.getState().bloodRequests.bloodRequest;
+    const updatedRequests = allRequests.map(req =>
+      req._id === data._id ? data : req,
     );
+    store.dispatch(setBloodRequests(updatedRequests));
   };
 
   handleError = (data: string) => {

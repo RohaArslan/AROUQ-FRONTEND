@@ -78,6 +78,7 @@ export const createStyle = (theme: CustomTheme) =>
       paddingVertical: 2,
       borderRadius: 5,
     },
+
     severityBadgeText: {
       color: '#fff',
       fontWeight: 'bold',
@@ -106,6 +107,24 @@ export const createStyle = (theme: CustomTheme) =>
       padding: 10,
       borderRadius: 5,
       backgroundColor: '#a8261c',
+      alignItems: 'center',
+    },
+    completeButton: {
+      flex: 1,
+      padding: 10,
+      borderRadius: 5,
+      backgroundColor: '#4CAF50',
+      alignItems: 'center',
+    },
+    expiredButtonText: {
+      color: '#000',
+      fontWeight: 'bold',
+    },
+    expiredButton: {
+      flex: 1,
+      padding: 10,
+      borderRadius: 5,
+      backgroundColor: '#FFD700',
       alignItems: 'center',
     },
     referButtonText: {

@@ -36,7 +36,7 @@ const Conversation = () => {
   );
 
   const getOtherUser = (participants: User[]) => {
-    return participants.find(item => item._id !== user.id);
+    return participants.find(item => item._id !== user._id);
   };
 
   const handleGetConversations = async () => {
@@ -125,7 +125,7 @@ const Conversation = () => {
                           item.lastMessage.messageType === 'text'
                             ? item.lastMessage.content.slice(0, 15)
                             : item.lastMessage &&
-                              item.lastMessage.sender === user.id &&
+                              item.lastMessage.sender === user._id &&
                               item.messages.length
                             ? 'You sent an image'
                             : otherUser && item.messages.length

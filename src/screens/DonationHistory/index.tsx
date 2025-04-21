@@ -3,26 +3,37 @@ import {View, Text, Pressable, ScrollView} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
+import {useAppSelector} from '../../redux/store';
+import moment from 'moment';
 
 const DonationHistoryScreen = () => {
   const navigation = useNavigation();
+  const {bloodRequest} = useAppSelector(state => state.bloodRequests);
+  const {user} = useAppSelector(state => state.user);
+  const myRequest = bloodRequest.filter(
+    req =>
+      req?.acceptedBy?._id === user._id && req.requestStatus === 'completed',
+  );
 
   return (
     <View style={styles.container}>
       {/* 🔹 Back Button */}
-      <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
-        <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
-      </Pressable>
+      <View style={styles.header}>
+        <Pressable
+          onPress={() => navigation.goBack()}
+          style={styles.backButton}>
+          <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
+        </Pressable>
 
-      {/* 🔹 Title */}
-      <Text style={styles.title}>Donation History</Text>
+        {/* 🔹 Title */}
+        <Text style={styles.title}>Donation History</Text>
+      </View>
 
       {/* 🔹 Lives Saved (Dynamic Number) */}
       <View style={styles.livesSavedContainer}>
         <Text style={styles.livesSavedLabel}>LIVES SAVED</Text>
         <View style={styles.livesSavedCircle}>
-          <Text style={styles.livesSavedNumber}>2</Text>{' '}
-          {/* 🔹 Replace with dynamic data later */}
+          <Text style={styles.livesSavedNumber}>{myRequest.length}</Text>{' '}
         </View>
       </View>
 
@@ -31,21 +42,20 @@ const DonationHistoryScreen = () => {
         horizontal
         showsHorizontalScrollIndicator={false}
         style={styles.donationScroll}>
-        <View style={styles.donationCard}>
-          <Text style={styles.donationText}>Date: 22 Dec, 2024</Text>
-          <Text style={styles.donationText}>Pints Donated: 1</Text>
-          <Text style={styles.donationText}>
-            Location: Jinnah Hospital, LHR
-          </Text>
-          <Text style={styles.donationText}>Blood Group: A+</Text>
-        </View>
-
-        <View style={styles.donationCard}>
-          <Text style={styles.donationText}>Date: 10 Jan, 2025</Text>
-          <Text style={styles.donationText}>Pints Donated: 2</Text>
-          <Text style={styles.donationText}>Location: Mayo Hospital, LHR</Text>
-          <Text style={styles.donationText}>Blood Group: B+</Text>
-        </View>
+        {myRequest.map((item, index) => (
+          <View key={'myReq' + index} style={styles.donationCard}>
+            <Text style={styles.donationText}>
+              Date: {moment(item.dateTime).format('MMM D, YYYY - h:mm A')}
+            </Text>
+            <Text style={styles.donationText}>
+              Pints Donated: {item.amount}
+            </Text>
+            <Text style={styles.donationText}>{item.hospitalName}</Text>
+            <Text style={styles.donationText}>
+              Blood Group: {item.bloodGroup}
+            </Text>
+          </View>
+        ))}
       </ScrollView>
     </View>
   );

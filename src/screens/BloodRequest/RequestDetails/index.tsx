@@ -9,6 +9,9 @@ import {BloodRequest} from '../../../types/request';
 import getTimeLeft from '../../../utils/getTimeLeft';
 import moment from 'moment';
 import Images from '../../../assets/images';
+import {useDispatch} from 'react-redux';
+import {setSelectedBloodRequest} from '../../../redux/slice/selectedRequestSlice';
+import {replace} from '../../../navigations/MainNavigator';
 
 type RequestType = {
   params: {
@@ -24,6 +27,7 @@ const RequestDetails = () => {
   const route = useRoute<RouteProp<RequestType>>();
   const data = route.params?.data;
   const distance = route.params?.distance;
+  const dispatch = useDispatch();
 
   const handleRefer = async () => {
     try {
@@ -35,6 +39,11 @@ const RequestDetails = () => {
     } catch (error) {
       console.error('Error sharing referral:', error);
     }
+  };
+
+  const handleGetDirection = async () => {
+    dispatch(setSelectedBloodRequest(data));
+    replace('Home');
   };
 
   return (
@@ -134,13 +143,13 @@ const RequestDetails = () => {
         </View>
 
         <View style={style.buttonContainer}>
-          <TouchableOpacity style={style.referButton}>
+          <TouchableOpacity onPress={handleRefer} style={style.referButton}>
             <Text style={style.referButtonText}>Refer</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={style.getDirection}>
-            <Text onPress={handleRefer} style={style.getDirectionText}>
-              Get Directions
-            </Text>
+          <TouchableOpacity
+            onPress={handleGetDirection}
+            style={style.getDirection}>
+            <Text style={style.getDirectionText}>Get Directions</Text>
           </TouchableOpacity>
         </View>
       </View>

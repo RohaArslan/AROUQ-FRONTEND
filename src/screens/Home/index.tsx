@@ -25,6 +25,7 @@ const Home = () => {
   );
 
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const [loader, setLoader] = useState<boolean>(false);
   const dispatch = useDispatch();
   const {bloodRequest} = useAppSelector(state => state.bloodRequests);
 
@@ -44,10 +45,13 @@ const Home = () => {
 
   const getAllRequests = async () => {
     try {
+      setLoader(true);
       const data = await getRequests();
       dispatch(setBloodRequests(data));
+      setLoader(false);
     } catch (error) {
       console.log(error);
+      setLoader(false);
     }
   };
 
@@ -102,65 +106,63 @@ const Home = () => {
   return (
     <View style={styles.homeWrapper}>
       {!selectedBloodRequest?.name?.length ? (
-        filtered.length ? (
-          <>
-            {/* Filter Bar */}
-            <View style={styles.filterContainer}>
-              {['nearest', 'farthest', 'urgent', 'recent'].map(type => (
-                <TouchableOpacity
-                  key={type}
-                  onPress={() => setFilterType(type as any)}
+        <>
+          {/* Filter Bar */}
+          <View style={styles.filterContainer}>
+            {['nearest', 'farthest', 'urgent', 'recent'].map(type => (
+              <TouchableOpacity
+                key={type}
+                onPress={() => setFilterType(type as any)}
+                style={[
+                  styles.filterButton,
+                  filterType === type && styles.selectedFilterButton,
+                ]}>
+                <Text
                   style={[
-                    styles.filterButton,
-                    filterType === type && styles.selectedFilterButton,
+                    styles.filterText,
+                    filterType === type && styles.selectedFilterText,
                   ]}>
-                  <Text
-                    style={[
-                      styles.filterText,
-                      filterType === type && styles.selectedFilterText,
-                    ]}>
-                    {type.charAt(0).toUpperCase() + type.slice(1)}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-
-            {/* Filtered Blood Requests */}
-            <ScrollView>
-              {filtered.length === 0 ? (
-                <Text style={{textAlign: 'center', marginTop: 20}}>
-                  No matching requests found
+                  {type.charAt(0).toUpperCase() + type.slice(1)}
                 </Text>
-              ) : (
-                filtered
-                  .filter(
-                    item =>
-                      getTimeLeft(item.dateTime) !== 'Expired' &&
-                      item.requestStatus !== 'accepted' &&
-                      item.requestStatus !== 'completed',
-                  )
-                  .map((req, index) => (
-                    <RequestCard
-                      item={req}
-                      status={req.status ?? ''}
-                      key={'RequestCard' + index}
-                      numberOfPints={req.amount}
-                      hospitalName={req.hospitalName}
-                      bloodGroup={req.bloodGroup}
-                      acceptReq={acceptReq}
-                      dateTime={req.dateTime}
-                      user={user}
-                    />
-                  ))
-              )}
-            </ScrollView>
-          </>
-        ) : (
-          <ActivityIndicator
-            animating={true}
-            color={isDarkMode ? '#FD7E14' : '007BFF'}
-          />
-        )
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          {/* Filtered Blood Requests */}
+          <ScrollView>
+            {loader ? (
+              <ActivityIndicator
+                animating={true}
+                color={isDarkMode ? '#FD7E14' : '007BFF'}
+              />
+            ) : filtered.length === 0 ? (
+              <Text style={{textAlign: 'center', marginTop: 20}}>
+                No matching requests found
+              </Text>
+            ) : (
+              filtered
+                .filter(
+                  item =>
+                    getTimeLeft(item.dateTime) !== 'Expired' &&
+                    item.requestStatus !== 'accepted' &&
+                    item.requestStatus !== 'completed',
+                )
+                .map((req, index) => (
+                  <RequestCard
+                    item={req}
+                    status={req.status ?? ''}
+                    key={'RequestCard' + index}
+                    numberOfPints={req.amount}
+                    hospitalName={req.hospitalName}
+                    bloodGroup={req.bloodGroup}
+                    acceptReq={acceptReq}
+                    dateTime={req.dateTime}
+                    user={user}
+                  />
+                ))
+            )}
+          </ScrollView>
+        </>
       ) : (
         <>
           {selectedBloodRequest.name.length && (
@@ -216,6 +218,7 @@ const Home = () => {
                     <Button
                       onPress={handleConfirmRequest}
                       style={styles.confirmBtn}
+                      disabled={!user.eligible}
                       buttonColor="#9C2A25"
                       labelStyle={{
                         padding: 7,

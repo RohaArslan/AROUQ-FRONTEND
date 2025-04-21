@@ -88,10 +88,14 @@ const CreateRequestScreen = () => {
       coordinates: hospitalCoordinates,
     };
 
-    await createRequest(apiData as any);
-    console.log(errors);
-    Toast.show('Request created successfully');
-    navigation.push('Home');
+    try {
+      await createRequest(apiData as any);
+      Toast.show('Request created successfully');
+      navigation.push('Home');
+    } catch (error: any) {
+      console.log(error);
+      Toast.show(error.message);
+    }
   };
 
   const handleDateChange = (selectedDate: Date) => {
