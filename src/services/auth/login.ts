@@ -27,8 +27,6 @@ const login = async (data: {
         await axiosInstance.post<LoginResponse>('/auth/signin', requestData),
     );
 
-    console.log(response.data.accessToken);
-
     store.dispatch(
       setTokens({
         accessToken: response.data.accessToken,

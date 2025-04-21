@@ -7,14 +7,15 @@ export type UserState = {
 
 export const userInitialState: UserState = {
   user: {
-    id: '',
+    _id: '',
     name: '',
     email: '',
-    password: '',
     dateOfBirth: '',
     phoneNumber: '',
     bloodDisease: [],
     bloodGroup: '',
+    eligible: false,
+    lastDonationDate: null,
   },
 };
 

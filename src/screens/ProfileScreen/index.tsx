@@ -1,13 +1,11 @@
-import React, {useState} from 'react';
-import {View, Text, Image, Pressable, ScrollView} from 'react-native';
+import React from 'react';
+import {View, Text, Pressable, ScrollView} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
-import {navigate} from '../../navigations/MainNavigator';
 import styles from '../ProfileScreen/styles';
 import {StackNavigationProp} from '@react-navigation/stack';
-import {useDispatch} from 'react-redux';
-import {setTokens} from '../../redux/slice/authSlice';
 import {useAppSelector} from '../../redux/store';
+import logout from '../../services/auth/logout';
 
 // Helper function to calculate age from the birth date
 const calculateAge = (dateOfBirth: string) => {
@@ -15,7 +13,10 @@ const calculateAge = (dateOfBirth: string) => {
   const currentDate = new Date();
   let age = currentDate.getFullYear() - birthDate.getFullYear();
   const month = currentDate.getMonth() - birthDate.getMonth();
-  if (month < 0 || (month === 0 && currentDate.getDate() < birthDate.getDate())) {
+  if (
+    month < 0 ||
+    (month === 0 && currentDate.getDate() < birthDate.getDate())
+  ) {
     age--;
   }
   return age;
@@ -23,13 +24,18 @@ const calculateAge = (dateOfBirth: string) => {
 
 const ProfileScreen = () => {
   const navigation = useNavigation<StackNavigationProp<any>>();
-  const dispatch = useDispatch();
   const {user} = useAppSelector(state => state.user);
-
-  const [profileImage, setProfileImage] = useState<string | null>(null); // Initialize profileImage state
 
   // Calculate age from dateOfBirth
   const age = calculateAge(user.dateOfBirth);
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <ScrollView
@@ -39,24 +45,9 @@ const ProfileScreen = () => {
       {/* 🔹 Profile Title */}
       <Text style={styles.title}>Your Profile</Text>
 
-      {/* 🔹 Profile Image */}
-      {/* 
-      {profileImage ? (
-        <Image source={{uri: profileImage}} style={styles.profileImage} />
-      ) : (
-        <View style={styles.iconContainer}>
-          <MaterialCommunityIcons
-            name="account-circle"
-            size={130}
-            color="gray"
-          />
-        </View>
-      )}
-      */}
-
       {/* 🔹 Initials Circle Instead of Image */}
       <View style={styles.iconContainer}>
-        <Text style={{ fontSize: 48, fontWeight: 'bold', color: '#9C2A25' }}>
+        <Text style={{fontSize: 48, fontWeight: 'bold', color: '#9C2A25'}}>
           {user?.name?.charAt(0).toUpperCase()}
         </Text>
       </View>
@@ -76,7 +67,11 @@ const ProfileScreen = () => {
 
       {/* 🔹 Options List */}
       <View style={styles.optionsContainer}>
-        {renderOption('clipboard-check', 'Track Your Eligibility')}
+        {renderOption(
+          'clipboard-check',
+          'Track Your Eligibility',
+          'EligibilityScreen',
+        )}
         {renderOption('history', 'Requests History')}
         {renderOption('charity', 'Donations History', 'DonationHistoryScreen')}
         {renderOption('file-document-outline', 'Terms & Conditions')}
@@ -93,10 +88,7 @@ const ProfileScreen = () => {
           styles.signOutButton,
           pressed && styles.signOutButtonPressed,
         ]}
-        onPress={() => {
-          dispatch(setTokens({accessToken: ''}));
-          navigation.navigate('SignInScreen');
-        }}>
+        onPress={handleLogout}>
         <MaterialCommunityIcons name="logout" size={24} color="#9C2A25" />
         <Text style={styles.signOutText}>Sign Out</Text>
       </Pressable>

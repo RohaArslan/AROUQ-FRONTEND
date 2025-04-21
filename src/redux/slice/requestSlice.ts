@@ -16,10 +16,13 @@ export const bloodRequestSlice = createSlice({
     setBloodRequests: (state, action) => {
       state.bloodRequest = action.payload;
     },
+    appendRequests: (state, action) => {
+      state.bloodRequest = [action.payload, ...state.bloodRequest];
+    },
   },
 });
 
 // Action creators are generated for each case reducer function
-export const {setBloodRequests} = bloodRequestSlice.actions;
+export const {setBloodRequests, appendRequests} = bloodRequestSlice.actions;
 
 export default bloodRequestSlice.reducer;

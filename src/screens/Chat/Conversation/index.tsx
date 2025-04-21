@@ -48,8 +48,6 @@ const Conversation = () => {
     }
   };
 
-  console.log(allConversation);
-
   useFocusEffect(
     useCallback(() => {
       handleGetConversations();
@@ -103,7 +101,6 @@ const Conversation = () => {
           {allConversation?.length && filteredUsers?.length ? (
             filteredUsers.map((item, index) => {
               const otherUser = getOtherUser(item.participants);
-              console.log(otherUser);
 
               return (
                 <TouchableOpacity

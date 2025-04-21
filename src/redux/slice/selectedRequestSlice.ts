@@ -25,6 +25,7 @@ export const bloodRequestInitialState: BloodRequestType = {
       phoneNumber: '',
       _id: '',
     },
+    requestStatus: '',
   },
 };
 

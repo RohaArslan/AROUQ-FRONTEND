@@ -1,12 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, {useEffect, useRef, useState} from 'react';
-import {
-  Image,
-  ImageBackground,
-  PermissionsAndroid,
-  Platform,
-  View,
-} from 'react-native';
+import {Image, ImageBackground, View} from 'react-native';
 import Images from '../../../assets/images';
 import {createStyles} from './styles';
 import {darkTheme, lightTheme} from '../../../theme/theme';
@@ -48,7 +42,7 @@ const ChatArea = () => {
   const styles = createStyles(isDarkMode ? darkTheme : lightTheme);
 
   const getOtherUser = (participants: User[]) => {
-    return participants.find(item => item._id !== user.id);
+    return participants.find(item => item._id !== user._id);
   };
 
   const scrollToBottom = () => {
@@ -83,20 +77,20 @@ const ChatArea = () => {
         style={[
           styles.messageContainer,
           typeof item.sender === 'string'
-            ? item.sender === user.id
+            ? item.sender === user._id
               ? styles.senderMessage
               : styles.receiverMessage
-            : item.sender?._id === user.id
+            : item.sender?._id === user._id
             ? styles.senderMessage
             : styles.receiverMessage,
         ]}>
         <Text
           style={[
             typeof item.sender === 'string'
-              ? item.sender === user.id
+              ? item.sender === user._id
                 ? styles.senderMessageText
                 : styles.receiverMessagaText
-              : item.sender?._id === user.id
+              : item.sender?._id === user._id
               ? styles.senderMessageText
               : styles.receiverMessagaText,
             {fontSize: 14},
@@ -116,10 +110,10 @@ const ChatArea = () => {
         style={[
           styles.messageContainer,
           typeof item.sender === 'string'
-            ? item.sender === user.id
+            ? item.sender === user._id
               ? styles.senderMessageImage
               : styles.receiverMessageImage
-            : item.sender?._id === user.id
+            : item.sender?._id === user._id
             ? styles.senderMessageImage
             : styles.receiverMessageImage,
         ]}>
@@ -140,7 +134,7 @@ const ChatArea = () => {
         messageType: 'text' as MessageType,
         messageId: 'msg_' + uuid.v4() + `_${Date.now()}`,
         timestamp: moment().toISOString(),
-        sender: user.id,
+        sender: user._id,
       };
 
       const updatedConversations = allConversation

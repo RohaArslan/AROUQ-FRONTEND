@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {store, useAppSelector} from '../redux/store';
 import messaging from '@react-native-firebase/messaging';
 import 'react-native-get-random-values';
+import webSocketSingleton from '../../socket';
 
 const AppNavigator = () => {
   const token = useAppSelector(state => state.auth.accessToken);
@@ -27,7 +28,7 @@ const AppNavigator = () => {
     checkFirstTime();
   }, []);
 
-  const handleNotificationSound = async remoteMessage => {
+  const handleNotificationSound = async (remoteMessage: any) => {
     console.log('Received background message:', remoteMessage);
   };
   // Background message handler
@@ -82,10 +83,11 @@ const AppNavigator = () => {
 
   useEffect(() => {
     if (token) {
-      replace('Home');
-    } else {
-      replace('SignInScreen');
+      webSocketSingleton.init();
     }
+    return () => {
+      webSocketSingleton.close();
+    };
   }, [token]);
 
   return <MainNavigator />;

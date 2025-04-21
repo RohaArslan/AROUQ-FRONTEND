@@ -13,5 +13,11 @@ export type BloodRequest = {
     lat?: number;
     lng?: number;
   };
-  distance: number;
+  requestStatus: string;
+  acceptedBy: {
+    _id: string;
+    name: string;
+    phoneNumber: string;
+    bloodGroup: string;
+  };
 };

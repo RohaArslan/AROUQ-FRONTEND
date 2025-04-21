@@ -58,7 +58,7 @@ const ResetPasswordScreen = () => {
       });
       Toast.show('Otp verified successfully!');
     } catch (err: any) {
-      ErrorToast('Invalid otp');
+      ErrorToast(err.message);
     } finally {
       setLoading(false);
     }

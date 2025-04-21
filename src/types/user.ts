@@ -1,10 +1,11 @@
 export type User = {
-  id: string;
+  _id: string;
   name: string;
   email: string;
   phoneNumber: string;
-  password: string;
   bloodGroup: string;
   bloodDisease: string[];
   dateOfBirth: string;
+  eligible: boolean;
+  lastDonationDate: string | null;
 };

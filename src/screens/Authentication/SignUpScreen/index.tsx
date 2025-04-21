@@ -93,9 +93,13 @@ const SignUpScreen = () => {
       dateOfBirth: date,
     };
 
-    await register(signUpData as any);
-    Toast.show('Account created successfully');
-    navigation.push('SignInScreen');
+    try {
+      await register(signUpData as any);
+      Toast.show('Account created successfully');
+      navigation.push('SignInScreen');
+    } catch (error: any) {
+      ErrorToast(error.message);
+    }
   };
 
   return (
@@ -149,8 +153,6 @@ const SignUpScreen = () => {
                     onChangeText={onChange}
                     mode="outlined"
                     keyboardType="default"
-                    autoCapitalize="none"
-                    maxLength={11}
                     error={!!errors.name}
                     textColor={isDarkMode ? '#fff' : '#000'}
                   />
