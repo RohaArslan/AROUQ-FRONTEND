@@ -98,7 +98,9 @@ const RequestCard = ({
     <View style={styles.card}>
       {/* Blood Type & Amount */}
       <TouchableOpacity
-        onPress={() => navigate.navigate('RequestDetailScreen', {data: item})}>
+        onPress={() =>
+          navigate.navigate('RequestDetailScreen', {data: item, distance})
+        }>
         <View style={styles.header}>
           <View style={styles.bloodType}>
             <Text style={styles.bloodText}>{bloodGroup}</Text>

@@ -13,6 +13,7 @@ import Images from '../../../assets/images';
 type RequestType = {
   params: {
     data: BloodRequest;
+    distance: number;
   };
 };
 
@@ -22,6 +23,7 @@ const RequestDetails = () => {
   const navigation = useNavigation();
   const route = useRoute<RouteProp<RequestType>>();
   const data = route.params?.data;
+  const distance = route.params?.distance;
 
   const handleRefer = async () => {
     try {
@@ -52,7 +54,7 @@ const RequestDetails = () => {
           <Text style={style.bloodGroup}>{data.bloodGroup}</Text>
         </View>
         <Text style={style.timeLeft}>{getTimeLeft(data.dateTime)}</Text>
-        <Text>{data.distance} Km away</Text>
+        <Text>{distance} Km away</Text>
       </View>
       <View style={style.pageFormat}>
         <View style={style.reqInfoWrapper}>
