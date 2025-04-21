@@ -14,6 +14,8 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import Geolocation from '@react-native-community/geolocation';
 import {fetchRoadDistance} from '../../services/location/location';
 import {User} from '../../types/user';
+import webSocketSingleton from '../../../socket';
+import {Toast} from 'react-native-toast-notifications';
 
 type RequestCardType = {
   item?: BloodRequest;
@@ -62,6 +64,11 @@ const RequestCard = ({
     }
   };
 
+  const handleCancelRequest = () => {
+    item && webSocketSingleton.handleCancelRequest(item);
+    Toast.show('Request Canceled');
+  };
+
   useEffect(() => {
     const getLocationAndDistance = async () => {
       try {
@@ -101,6 +108,7 @@ const RequestCard = ({
       {/* Blood Type & Amount */}
       <TouchableOpacity
         onPress={() =>
+          user?._id !== item?.createdBy._id &&
           navigate.navigate('RequestDetailScreen', {data: item, distance})
         }>
         <View style={styles.header}>
@@ -157,9 +165,13 @@ const RequestCard = ({
         <TouchableOpacity disabled={true} style={styles.expiredButton}>
           <Text style={styles.expiredButtonText}>Request Expired</Text>
         </TouchableOpacity>
-      ) : reqStatus === 'accepted' || reqStatus === 'pending' ? (
+      ) : reqStatus === 'accepted' ||
+        reqStatus === 'pending' ||
+        reqStatus === 'canceled' ? (
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
+          <TouchableOpacity
+            style={styles.referButton}
+            onPress={handleCancelRequest}>
             <Text style={styles.referButtonText}>Cancel Request</Text>
           </TouchableOpacity>
         </View>
@@ -175,6 +187,7 @@ const RequestCard = ({
         <View style={styles.buttonContainer}>
           {showChatButton && (
             <TouchableOpacity
+              // disabled={!user?.eligible}
               onPress={() => acceptReq && item && acceptReq(item)}
               style={styles.chatButton}>
               <Text disabled={user?.eligible} style={styles.chatButtonText}>

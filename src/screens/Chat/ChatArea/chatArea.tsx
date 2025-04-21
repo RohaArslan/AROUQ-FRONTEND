@@ -275,7 +275,7 @@ const ChatArea = () => {
               />
             ) : (
               <View style={styles.btnWrapper}>
-                <TouchableOpacity onPress={OpenImageLibrary}>
+                {/* <TouchableOpacity onPress={OpenImageLibrary}>
                   <MaterialCommunityIcons
                     name="paperclip"
                     color={isDarkMode ? '#fff' : '#000'}
@@ -287,7 +287,7 @@ const ChatArea = () => {
                     style={styles.icon}
                     source={!isDarkMode && Images.camera}
                   />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
               </View>
             )}
           </View>

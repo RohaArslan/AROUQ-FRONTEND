@@ -96,8 +96,8 @@ const Home = () => {
         console.log('yes alert');
 
         setDestination({
-          latitude: selectedBloodRequest.coordinates.lat ?? 0,
-          longitude: selectedBloodRequest.coordinates.lng ?? 0,
+          latitude: selectedBloodRequest?.coordinates?.lat ?? 0,
+          longitude: selectedBloodRequest?.coordinates?.lng ?? 0,
         });
       }
     }, []),
@@ -218,7 +218,6 @@ const Home = () => {
                     <Button
                       onPress={handleConfirmRequest}
                       style={styles.confirmBtn}
-                      disabled={!user.eligible}
                       buttonColor="#9C2A25"
                       labelStyle={{
                         padding: 7,

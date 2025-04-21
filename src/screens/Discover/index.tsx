@@ -111,9 +111,9 @@ const Discover = () => {
         {filteredRequests
           ?.filter(
             item =>
-              getTimeLeft(item.dateTime) !== 'Expired' ||
-              item.requestStatus === 'accepted' ||
-              item.requestStatus === 'completed',
+              getTimeLeft(item.dateTime) !== 'Expired' &&
+              item.requestStatus !== 'accepted' &&
+              item.requestStatus !== 'completed',
           )
           .map(
             (req, index) =>
