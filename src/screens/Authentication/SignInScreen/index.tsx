@@ -48,14 +48,24 @@ const SignInScreen = () => {
   }) => {
     try {
       const resp = await login(values);
-      dispatch(setUserData(resp.user));
-      webSocketSingleton.init();
+      if (!resp.user.verified) {
+        navigation.replace('ResetPasswordScreen', {
+          email: resp.user.email,
+          signup: true,
+        });
+        Toast.show(
+          'Your account is not verified. Kindly enter the otp that was sent to your email',
+        );
+      } else {
+        console.log('here');
+        dispatch(setUserData(resp.user));
+        webSocketSingleton.init();
 
-      Toast.show(resp.message);
-      navigation.replace('Home');
+        Toast.show(resp.message);
+        navigation.replace('Home');
+      }
     } catch (error: any) {
-      console.log(error.message);
-      ErrorToast('Invalid Credentials');
+      ErrorToast(error.message);
     }
   };
 

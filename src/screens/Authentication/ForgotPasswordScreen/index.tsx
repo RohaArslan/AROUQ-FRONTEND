@@ -45,13 +45,13 @@ const ForgotPasswordScreen = () => {
       await forgotPassword(values.email);
       navigation.navigate('ResetPasswordScreen', {
         email: values.email,
+        signup: false,
       });
       Toast.show('Otp has been sent!');
     } catch (err: any) {
-      ErrorToast('Email not found');
+      ErrorToast(err.message);
     } finally {
       setLoading(false);
-      console.log(loading);
     }
   };
 

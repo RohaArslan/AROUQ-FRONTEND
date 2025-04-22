@@ -1,14 +1,13 @@
 import React from 'react';
-import { View, Text, Image, Pressable, ScrollView } from 'react-native';
+import {View, Text, Pressable, ScrollView} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
-import { useAppSelector } from '../../redux/store';
+import {useAppSelector} from '../../redux/store';
 
 const ProfileDetailsScreen = () => {
   const navigation = useNavigation<any>();
-  const { user } = useAppSelector((state) => state.user);
-  const { bloodRequest } = useAppSelector((state) => state.bloodRequests);
+  const {user} = useAppSelector(state => state.user);
 
   // Format the Date of Birth to display only the date
   const formatDateOfBirth = (dateOfBirth: string) => {
@@ -35,7 +34,8 @@ const ProfileDetailsScreen = () => {
       <View style={styles.container}>
         {/* 🔹 Header */}
         <View style={styles.header}>
-          <Pressable onPress={() => navigation.goBack()}>
+          <Pressable
+            onPress={() => navigation.navigate('Home', {screen: 'Profile'})}>
             <MaterialCommunityIcons name="arrow-left" size={26} color="black" />
           </Pressable>
           <Text style={styles.headerTitle}>Your Profile</Text>
@@ -46,18 +46,11 @@ const ProfileDetailsScreen = () => {
 
         {/* 🔹 Profile Image or Initial */}
         <View style={styles.profileImageContainer}>
-          {user.profileImage ? (
-            <Image
-              source={{ uri: user.profileImage }}
-              style={styles.profileImage}
-            />
-          ) : (
-            <View style={styles.placeholderCircle}>
-              <Text style={styles.initialText}>
-                {user.name ? user.name.charAt(0).toUpperCase() : ''}
-              </Text>
-            </View>
-          )}
+          <View style={styles.placeholderCircle}>
+            <Text style={styles.initialText}>
+              {user.name ? user.name.charAt(0).toUpperCase() : ''}
+            </Text>
+          </View>
         </View>
 
         {/* 🔹 Profile Fields */}

@@ -26,14 +26,13 @@ const login = async (data: {
       async () =>
         await axiosInstance.post<LoginResponse>('/auth/signin', requestData),
     );
-
-    console.log(response.data.accessToken);
-
-    store.dispatch(
-      setTokens({
-        accessToken: response.data.accessToken,
-      }),
-    );
+    if (response.data.user.verified) {
+      store.dispatch(
+        setTokens({
+          accessToken: response.data.accessToken,
+        }),
+      );
+    }
     return response.data;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {

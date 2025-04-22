@@ -1,12 +1,9 @@
 // import {deleteCookie, getCookie} from 'cookies-next';
 
-import {deleteTokens} from '../../redux/slice/authSlice';
+import {deleteTokens, setTokens} from '../../redux/slice/authSlice';
 import {store} from '../../redux/store';
 import {handleApiError} from '../../utils/handle-api-error';
-import axiosInstance from '../instance';
-import request from '../../utils/request';
-
-interface LogoutResponse {}
+import {replace} from '../../navigations/MainNavigator';
 
 function clearCookies() {
   //   deleteCookie('access-token', {cookies});
@@ -15,15 +12,10 @@ function clearCookies() {
   store.dispatch(deleteTokens());
 }
 
-async function logout(): Promise<LogoutResponse> {
+async function logout(): Promise<any> {
   try {
-    const accessToken = store.getState().auth.accessToken;
-    const response = await request<LogoutResponse>(
-      async () => await axiosInstance.post('/logout', {accessToken}),
-    );
-    clearCookies();
-    return response.data;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    store.dispatch(setTokens({accessToken: ''}));
+    replace('SignInScreen');
   } catch (error: any) {
     console.log('404 error');
     // if 404, token doesn't exist

@@ -1,5 +1,5 @@
-import React from 'react';
-import {Text, TouchableOpacity, View} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {Linking, Text, TouchableOpacity, View} from 'react-native';
 import {createStyle} from './styles';
 import {useAppSelector} from '../../redux/store';
 import {darkTheme, lightTheme} from '../../theme/theme';
@@ -8,6 +8,14 @@ import Images from '../../assets/images';
 import moment from 'moment';
 import {Share} from 'react-native';
 import {BloodRequest} from '../../types/request';
+import {useNavigation} from '@react-navigation/native';
+import getTimeLeft from '../../utils/getTimeLeft';
+import {StackNavigationProp} from '@react-navigation/stack';
+import Geolocation from '@react-native-community/geolocation';
+import {fetchRoadDistance} from '../../services/location/location';
+import {User} from '../../types/user';
+import webSocketSingleton from '../../../socket';
+import {Toast} from 'react-native-toast-notifications';
 
 type RequestCardType = {
   item?: BloodRequest;
@@ -18,11 +26,8 @@ type RequestCardType = {
   dateTime: string;
   showChatButton?: boolean;
   status: string;
-  distance: number;
-  coordinates: {
-    lat?: number;
-    lng?: number;
-  };
+  user?: User;
+  reqStatus?: string;
 };
 
 const RequestCard = ({
@@ -32,12 +37,19 @@ const RequestCard = ({
   dateTime,
   showChatButton = true,
   status,
-  coordinates,
   acceptReq,
-  distance,
   item,
+  user,
+  reqStatus,
 }: RequestCardType) => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
+  const navigate = useNavigation<StackNavigationProp<any>>();
+  const [, setOrigin] = useState({
+    latitude: 37.78825,
+    longitude: -122.4324,
+  });
+
+  const [distance, setDistance] = useState<number | null>(null);
 
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
   const handleRefer = async () => {
@@ -52,80 +64,142 @@ const RequestCard = ({
     }
   };
 
-  const getTimeLeft = (dateTime: string) => {
-    const now = moment();
-    const targetTime = moment(dateTime);
-    const duration = moment.duration(targetTime.diff(now));
-
-    if (duration.asMilliseconds() <= 0) {
-      return 'Expired';
-    } else if (duration.asDays() >= 1) {
-      return `${Math.floor(duration.asDays())} days left`;
-    } else if (duration.asHours() >= 1) {
-      return `${Math.floor(duration.asHours())} hours left`;
-    } else {
-      return `${Math.ceil(duration.asMinutes())} minutes left`;
-    }
+  const handleCancelRequest = () => {
+    item && webSocketSingleton.handleCancelRequest(item);
+    Toast.show('Request Canceled');
   };
+
+  useEffect(() => {
+    const getLocationAndDistance = async () => {
+      try {
+        Geolocation.getCurrentPosition(
+          async info => {
+            const currentCoords = {
+              latitude: info.coords.latitude,
+              longitude: info.coords.longitude,
+            };
+            setOrigin(currentCoords);
+
+            if (item?.coordinates.lat && item?.coordinates.lng) {
+              const dist = await fetchRoadDistance(
+                currentCoords,
+                item.coordinates,
+              );
+              setDistance(dist);
+            }
+          },
+          err => {
+            console.log(err.PERMISSION_DENIED);
+            if (err.PERMISSION_DENIED) {
+              Linking.sendIntent('android.settings.LOCATION_SOURCE_SETTINGS');
+            }
+          },
+        );
+      } catch (error) {
+        console.log('Error getting location');
+      }
+    };
+
+    getLocationAndDistance();
+  }, [item?.coordinates]);
 
   return (
     <View style={styles.card}>
       {/* Blood Type & Amount */}
-      <View style={styles.header}>
-        <View style={styles.bloodType}>
-          <Text style={styles.bloodText}>{bloodGroup}</Text>
+      <TouchableOpacity
+        onPress={() =>
+          user?._id !== item?.createdBy._id &&
+          navigate.navigate('RequestDetailScreen', {data: item, distance})
+        }>
+        <View style={styles.header}>
+          <View style={styles.bloodType}>
+            <Text style={styles.bloodText}>{bloodGroup}</Text>
+          </View>
+          <Text style={styles.pints}>{numberOfPints} Pints</Text>
+          <View style={styles.drops}>
+            {[...Array(numberOfPints)].map((_, index) => (
+              <Image
+                key={index + 'bloodIcon'}
+                width={5}
+                height={5}
+                source={Images.bloodDrop}
+                style={{objectFit: 'cover'}}
+              />
+            ))}
+          </View>
         </View>
-        <Text style={styles.pints}>{numberOfPints} Pints</Text>
-        <View style={styles.drops}>
-          {[...Array(numberOfPints)].map((_, index) => (
-            <Image
-              key={index + 'bloodIcon'}
-              width={5}
-              height={5}
-              source={Images.bloodDrop}
-              style={{objectFit: 'cover'}}
-            />
-          ))}
+
+        {/* Time & Date */}
+        <View style={styles.row}>
+          {/* <Ionicons name="time-outline" size={18} color="black" /> */}
+          <Text style={styles.text}>{getTimeLeft(dateTime)}</Text>
+          <Text style={styles.date}>
+            {' '}
+            {moment(dateTime).format('MMM D, YYYY - h:mm A')}
+          </Text>
         </View>
-      </View>
 
-      {/* Time & Date */}
-      <View style={styles.row}>
-        {/* <Ionicons name="time-outline" size={18} color="black" /> */}
-        <Text style={styles.text}>{getTimeLeft(dateTime)}</Text>
-        <Text style={styles.date}>
-          {' '}
-          {moment(dateTime).format('MMM D, YYYY - h:mm A')}
-        </Text>
-      </View>
-
-      {/* Location */}
-      <View style={styles.row}>
-        <Text style={styles.hospitalText}>{hospitalName}</Text>
-        <Text style={styles.distance}>{distance?.toFixed(2)} km</Text>
-      </View>
-
-      {/* Severity Level */}
-      <View style={styles.severityContainer}>
-        <Text style={styles.severityText}>Severity Level</Text>
-        <View style={styles.severityBadge}>
-          <Text style={styles.severityBadgeText}>{status}</Text>
+        {/* Location */}
+        <View style={styles.row}>
+          <Text style={styles.hospitalText}>{hospitalName}</Text>
+          <Text style={styles.distance}>{distance?.toFixed(2)} km</Text>
         </View>
-      </View>
 
-      {/* Action Buttons */}
-      <View style={styles.buttonContainer}>
-        {showChatButton && (
-          <TouchableOpacity
-            onPress={() => acceptReq && item && acceptReq(item)}
-            style={styles.chatButton}>
-            <Text style={styles.chatButtonText}>Accept Request</Text>
-          </TouchableOpacity>
-        )}
-        <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
-          <Text style={styles.referButtonText}>Refer</Text>
+        {/* Severity Level */}
+        <View style={styles.severityContainer}>
+          <Text style={styles.severityText}>Severity Level</Text>
+          <View
+            style={[
+              styles.severityBadge,
+              {
+                backgroundColor:
+                  item?.status === 'Normal' ? '#f8c32e' : '#a8261c',
+              },
+            ]}>
+            <Text style={styles.severityBadgeText}>{status}</Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+
+      {reqStatus && getTimeLeft(item?.dateTime ?? '') === 'Expired' ? (
+        <TouchableOpacity disabled={true} style={styles.expiredButton}>
+          <Text style={styles.expiredButtonText}>Request Expired</Text>
         </TouchableOpacity>
-      </View>
+      ) : reqStatus === 'accepted' ||
+        reqStatus === 'pending' ||
+        reqStatus === 'canceled' ? (
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity
+            style={styles.referButton}
+            onPress={handleCancelRequest}>
+            <Text style={styles.referButtonText}>Cancel Request</Text>
+          </TouchableOpacity>
+        </View>
+      ) : reqStatus === 'completed' ? (
+        <TouchableOpacity disabled={true} style={styles.completeButton}>
+          <Text style={styles.referButtonText}>Request Completed</Text>
+        </TouchableOpacity>
+      ) : (
+        <></>
+      )}
+
+      {!reqStatus && (
+        <View style={styles.buttonContainer}>
+          {showChatButton && (
+            <TouchableOpacity
+              // disabled={!user?.eligible}
+              onPress={() => acceptReq && item && acceptReq(item)}
+              style={styles.chatButton}>
+              <Text disabled={user?.eligible} style={styles.chatButtonText}>
+                Accept Request
+              </Text>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity style={styles.referButton} onPress={handleRefer}>
+            <Text style={styles.referButtonText}>Refer</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 };

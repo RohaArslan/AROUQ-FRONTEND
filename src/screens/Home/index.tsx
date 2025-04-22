@@ -1,6 +1,5 @@
-import React, {useCallback, useState} from 'react';
-import {View, Text, TouchableOpacity, ScrollView, Linking} from 'react-native';
-import {useFocusEffect} from '@react-navigation/native';
+import React, {useCallback, useEffect, useState} from 'react';
+import {View, Text, TouchableOpacity, ScrollView} from 'react-native';
 import {useAppSelector} from '../../redux/store';
 import {darkTheme, lightTheme} from '../../theme/theme';
 import {createStyle} from './styles';
@@ -13,8 +12,10 @@ import Maps from '../../components/Maps';
 import filterRequests from '../../utils/filterRequests';
 import {Toast} from 'react-native-toast-notifications';
 import {setSelectedBloodRequest} from '../../redux/slice/selectedRequestSlice';
-import Geolocation from '@react-native-community/geolocation';
-import {geocodeLocation} from '../../services/location/location';
+import webSocketSingleton from '../../../socket';
+import {ActivityIndicator, Button, Card} from 'react-native-paper';
+import {useFocusEffect} from '@react-navigation/core';
+import getTimeLeft from '../../utils/getTimeLeft';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -24,9 +25,10 @@ const Home = () => {
   );
 
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const [loader, setLoader] = useState<boolean>(false);
   const dispatch = useDispatch();
+  const {bloodRequest} = useAppSelector(state => state.bloodRequests);
 
-  const [requests, setRequests] = useState<BloodRequest[]>([]);
   const [filterType, setFilterType] = useState<
     'nearest' | 'farthest' | 'urgent' | 'recent'
   >('nearest');
@@ -43,20 +45,19 @@ const Home = () => {
 
   const getAllRequests = async () => {
     try {
+      setLoader(true);
       const data = await getRequests();
       dispatch(setBloodRequests(data));
-      console.log({data});
-      setRequests(data);
+      setLoader(false);
     } catch (error) {
       console.log(error);
+      setLoader(false);
     }
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      getAllRequests();
-    }, []),
-  );
+  useEffect(() => {
+    getAllRequests();
+  }, []);
 
   const acceptReq = (data: BloodRequest) => {
     dispatch(setSelectedBloodRequest(data));
@@ -65,15 +66,42 @@ const Home = () => {
         latitude: data.coordinates.lat,
         longitude: data.coordinates.lng,
       });
-    Toast.show('Blood request accepted');
+  };
+
+  const handleCancelRequest = () => {
+    dispatch(setSelectedBloodRequest(null));
+    Toast.show('Request Canceled');
+  };
+
+  const handleConfirmRequest = () => {
+    webSocketSingleton.acceptRequest(selectedBloodRequest);
   };
 
   const filtered = filterRequests({
-    requests,
+    requests: bloodRequest,
     userBloodGroup: user.bloodGroup,
-    currentLocation: origin,
     filterBy: filterType,
   });
+
+  const handleCompleteRequest = () => {
+    webSocketSingleton.handleCompleteRequest(selectedBloodRequest);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!selectedBloodRequest) {
+        console.log('no alert');
+        setDestination({latitude: 0, longitude: 0});
+      } else {
+        console.log('yes alert');
+
+        setDestination({
+          latitude: selectedBloodRequest?.coordinates?.lat ?? 0,
+          longitude: selectedBloodRequest?.coordinates?.lng ?? 0,
+        });
+      }
+    }, []),
+  );
 
   return (
     <View style={styles.homeWrapper}>
@@ -102,30 +130,115 @@ const Home = () => {
 
           {/* Filtered Blood Requests */}
           <ScrollView>
-            {filtered.length === 0 ? (
+            {loader ? (
+              <ActivityIndicator
+                animating={true}
+                color={isDarkMode ? '#FD7E14' : '007BFF'}
+              />
+            ) : filtered.length === 0 ? (
               <Text style={{textAlign: 'center', marginTop: 20}}>
                 No matching requests found
               </Text>
             ) : (
-              filtered.map((req, index) => (
-                <RequestCard
-                  item={req}
-                  status={req.status ?? ''}
-                  key={'RequestCard' + index}
-                  numberOfPints={req.amount}
-                  hospitalName={req.hospitalName}
-                  bloodGroup={req.bloodGroup}
-                  acceptReq={acceptReq}
-                  dateTime={req.dateTime}
-                  coordinates={req.coordinates}
-                  distance={req.distance}
-                />
-              ))
+              filtered
+                .filter(
+                  item =>
+                    getTimeLeft(item.dateTime) !== 'Expired' &&
+                    item.requestStatus !== 'accepted' &&
+                    item.requestStatus !== 'completed' &&
+                    item.createdBy._id !== user._id,
+                )
+                .map((req, index) => (
+                  <RequestCard
+                    item={req}
+                    status={req.status ?? ''}
+                    key={'RequestCard' + index}
+                    numberOfPints={req.amount}
+                    hospitalName={req.hospitalName}
+                    bloodGroup={req.bloodGroup}
+                    acceptReq={acceptReq}
+                    dateTime={req.dateTime}
+                    user={user}
+                  />
+                ))
             )}
           </ScrollView>
         </>
       ) : (
-        <Maps destination={destination} setOrigin={setOrigin} origin={origin} />
+        <>
+          {selectedBloodRequest.name.length && (
+            <Card style={styles.acceptCard}>
+              <View style={styles.cardInfo}>
+                <View style={styles.cardContent}>
+                  <Text style={styles.reqName}>
+                    {selectedBloodRequest.name}
+                  </Text>
+                  <Text style={styles.hospitalName}>
+                    {selectedBloodRequest.hospitalName}
+                  </Text>
+                </View>
+                <View style={styles.cardRightContent}>
+                  <Text>
+                    <Text style={styles.bloodGroup}>Blood Group: </Text>
+                    {selectedBloodRequest.bloodGroup}
+                  </Text>
+                  <Text>
+                    <Text style={styles.bloodGroup}>Pints: </Text>
+                    {selectedBloodRequest.amount}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.btnWrapper}>
+                {selectedBloodRequest?.acceptedBy?._id ? (
+                  <Button
+                    onPress={handleCompleteRequest}
+                    style={styles.completeBtn}
+                    buttonColor="#007BFF"
+                    labelStyle={{
+                      padding: 7,
+                      fontWeight: '800',
+                      width: '100%',
+                      color: 'white',
+                    }}>
+                    <Text>Complete Request</Text>
+                  </Button>
+                ) : (
+                  <>
+                    <Button
+                      onPress={handleCancelRequest}
+                      style={styles.btnStyle}
+                      buttonColor="#9C2A25"
+                      labelStyle={{
+                        padding: 7,
+                        fontWeight: '800',
+                        width: '100%',
+                        color: 'white',
+                      }}>
+                      <Text>Cancel Request</Text>
+                    </Button>
+                    <Button
+                      onPress={handleConfirmRequest}
+                      style={styles.confirmBtn}
+                      buttonColor="#9C2A25"
+                      labelStyle={{
+                        padding: 7,
+                        fontWeight: '800',
+                        width: '100%',
+                        color: 'white',
+                      }}>
+                      <Text>Confirm Request</Text>
+                    </Button>
+                  </>
+                )}
+              </View>
+            </Card>
+          )}
+          <Maps
+            destination={destination}
+            setOrigin={setOrigin}
+            origin={origin}
+          />
+        </>
       )}
     </View>
   );

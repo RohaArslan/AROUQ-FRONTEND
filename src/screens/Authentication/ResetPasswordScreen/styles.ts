@@ -28,6 +28,11 @@ export const createStyle = (theme: CustomTheme) =>
       textAlign: 'center',
       marginTop: 60,
     },
+    resetOtpContainer: {
+      display: 'flex',
+      alignItems: 'center',
+      flexDirection: 'column',
+    },
     resetTextWrapper: {
       display: 'flex',
       alignItems: 'center',

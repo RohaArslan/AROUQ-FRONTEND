@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {
   View,
   Text,
@@ -8,31 +8,34 @@ import {
   Alert,
 } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useNavigation } from '@react-navigation/native';
-import { useAppSelector } from '../../redux/store';
+import {useNavigation} from '@react-navigation/native';
+import {useAppSelector} from '../../redux/store';
 import DiseasePicker from '../../components/DiseasePicker';
 import styles from './styles'; // Import the styles
+import {ValueType} from 'react-native-dropdown-picker';
+import editProfile from '../../services/user/editProfile';
+import {StackNavigationProp} from '@react-navigation/stack';
 
 const ProfileEditScreen = () => {
-  const navigation = useNavigation();
-  const { user } = useAppSelector(state => state.user);
+  const navigation = useNavigation<StackNavigationProp<any>>();
+  const {user} = useAppSelector(state => state.user);
 
   const [name, setName] = useState<string>(user.name || '');
-  const [currentPassword, setCurrentPassword] = useState<string>(''); // Existing password
-  const [newPassword, setNewPassword] = useState<string>(''); // New password
-  const [diseases, setDiseases] = useState<ValueType[]>(user.bloodDisease || []);
+  const [diseases, setDiseases] = useState<ValueType[]>(
+    user.bloodDisease || [],
+  );
 
   const handleSave = async () => {
     try {
       const updatedData = {
         name,
-        currentPassword,
-        newPassword,
         bloodDisease: diseases,
       };
 
+      const resp = await editProfile(updatedData);
+
       // TODO: Replace with your API call
-      console.log('Updating user with:', updatedData);
+      console.log('Updating user with:', resp);
       // await api.updateUser(updatedData); // Example API call
       Alert.alert('Success', 'Profile updated successfully!');
     } catch (error) {
@@ -45,12 +48,11 @@ const ProfileEditScreen = () => {
     <ScrollView
       contentContainerStyle={styles.scrollContainer}
       showsVerticalScrollIndicator={false}
-      keyboardShouldPersistTaps="handled"
-    >
+      keyboardShouldPersistTaps="handled">
       <View style={styles.container}>
         {/* 🔹 Header */}
         <View style={styles.header}>
-          <Pressable onPress={() => navigation.goBack()}>
+          <Pressable onPress={() => navigation.replace('ProfileDetailsScreen')}>
             <MaterialCommunityIcons name="arrow-left" size={26} color="black" />
           </Pressable>
           <Text style={styles.headerTitle}>Update Profile</Text>
@@ -68,36 +70,6 @@ const ProfileEditScreen = () => {
                 onChangeText={setName}
                 placeholder="Enter your name"
                 placeholderTextColor="#888"
-              />
-            </View>
-          </View>
-
-          {/* Current Password Field */}
-          <View style={styles.field}>
-            <Text style={styles.label}>Current Password</Text>
-            <View style={styles.valueContainer}>
-              <TextInput
-                style={styles.value}
-                value={currentPassword}
-                onChangeText={setCurrentPassword}
-                placeholder="Enter current password"
-                placeholderTextColor="#888"
-                secureTextEntry
-              />
-            </View>
-          </View>
-
-          {/* New Password Field */}
-          <View style={styles.field}>
-            <Text style={styles.label}>New Password</Text>
-            <View style={styles.valueContainer}>
-              <TextInput
-                style={styles.value}
-                value={newPassword}
-                onChangeText={setNewPassword}
-                placeholder="Enter new password"
-                placeholderTextColor="#888"
-                secureTextEntry
               />
             </View>
           </View>

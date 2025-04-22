@@ -1,27 +1,22 @@
-import { StyleSheet } from 'react-native';
+import {StyleSheet} from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    paddingHorizontal: 20,
-    paddingTop: 20,
   },
 
   /** 🔹 Header (Back Button + Title) */
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center', // Center title while allowing back button on left
-    width: '100%',
-    marginBottom: 20,
+    justifyContent: 'space-between', // Center title while allowing back button on left
+    marginBottom: 40,
     paddingTop: 10,
-    position: 'relative', // Allows absolute positioning of back button
+    display: 'flex',
   },
 
   backButton: {
-    position: 'absolute',
-    left: 0, // Keeps it aligned to the left
     padding: 10, // Ensures a larger touch area
   },
 
@@ -29,7 +24,7 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: 'bold',
     textAlign: 'center',
-    flex: 1, // Allows title to take available space and stay centered
+    flex: 1, // Allows title to stake available space and stay centered
     color: '#000',
   },
 
@@ -64,12 +59,12 @@ const styles = StyleSheet.create({
 
   /** 🔹 Donation History Cards */
   donationScroll: {
-    paddingVertical: 10,
+    padding: 10,
   },
 
   donationCard: {
-    width: 150,
-    height: 150,
+    width: 250,
+    height: 250,
     padding: 15,
     marginRight: 10,
     backgroundColor: '#F5F5F5',

@@ -1,0 +1,44 @@
+import React from 'react';
+import {Pressable, View} from 'react-native';
+import {ScrollView, Text} from 'react-native-gesture-handler';
+import {useNavigation} from '@react-navigation/native';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import styles from './styles';
+import {useAppSelector} from '../../../redux/store';
+import RequestCard from '../../../components/RequestCard';
+
+const MyRequest = () => {
+  const navigation = useNavigation();
+  const {bloodRequest} = useAppSelector(state => state.bloodRequests);
+  const {user} = useAppSelector(state => state.user);
+  const myRequest = bloodRequest.filter(
+    req => req?.createdBy?._id === user._id,
+  );
+
+  return (
+    <View>
+      <View style={styles.requestHeader}>
+        <Pressable onPress={() => navigation.goBack()}>
+          <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
+        </Pressable>
+        <Text style={styles.headerText}>My Requests</Text>
+        <View></View>
+      </View>
+      <ScrollView style={{marginBottom: 110}}>
+        {myRequest.map(item => (
+          <RequestCard
+            reqStatus={item.requestStatus}
+            item={item}
+            bloodGroup={item.bloodGroup}
+            numberOfPints={item.amount}
+            dateTime={item.dateTime}
+            hospitalName={item.hospitalName}
+            status={item.status}
+          />
+        ))}
+      </ScrollView>
+    </View>
+  );
+};
+
+export default MyRequest;

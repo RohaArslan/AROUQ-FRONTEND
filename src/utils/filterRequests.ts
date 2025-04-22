@@ -1,11 +1,32 @@
 import {BloodRequest} from '../types/request'; // adjust path
-type BloodRequestWithDistance = BloodRequest & {distance: number};
+
+// Hardcoded user location (you can replace this with dynamic data if needed)
+const userLocation = {lat: 51.5074, lon: -0.1278}; // Example: London coordinates
 
 type FilterOptions = {
-  requests: BloodRequestWithDistance[];
+  requests: BloodRequest[];
   userBloodGroup?: string;
   filterBy: 'nearest' | 'farthest' | 'urgent' | 'recent';
   selectedBloodGroup?: string;
+};
+
+const calculateDistance = (
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number,
+): number => {
+  const R = 6371; // Radius of the Earth in kilometers
+  const dLat = (lat2 - lat1) * (Math.PI / 180); // Degrees to radians
+  const dLon = (lon2 - lon1) * (Math.PI / 180); // Degrees to radians
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1 * (Math.PI / 180)) *
+      Math.cos(lat2 * (Math.PI / 180)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c; // Distance in kilometers
 };
 
 const filterRequests = ({
@@ -13,7 +34,7 @@ const filterRequests = ({
   userBloodGroup,
   filterBy,
   selectedBloodGroup,
-}: FilterOptions): BloodRequestWithDistance[] => {
+}: FilterOptions): BloodRequest[] => {
   let filtered = requests.filter(r => {
     if (!r.createdBy) return false;
 
@@ -31,16 +52,28 @@ const filterRequests = ({
     return true;
   });
 
+  // Add distance calculation for each request
+  filtered = filtered.map(r => {
+    const distance = calculateDistance(
+      userLocation.lat,
+      userLocation.lon,
+      r?.coordinates?.lat ?? 0, // assuming r.location has lat and lon properties
+      r?.coordinates?.lng ?? 0,
+    );
+    return {...r, distance}; // Attach the distance to each request
+  });
+
+  // Sorting based on the filter criteria
   switch (filterBy) {
     case 'nearest':
-      filtered.sort((a, b) => a.distance - b.distance);
+      filtered.sort((a: any, b: any) => b.distance - a.distance);
       break;
     case 'farthest':
-      filtered.sort((a, b) => b.distance - a.distance);
+      filtered.sort((a: any, b: any) => a.distance - b.distance);
       break;
     case 'urgent':
       filtered = filtered
-        .filter(r => r.amount > 3)
+        .filter(r => r.amount > 3) // Urgency based on amount
         .sort((a, b) => b.amount - a.amount);
       break;
     case 'recent':

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, TextInput, useColorScheme, Linking} from 'react-native';
+import {View, Text, TextInput} from 'react-native';
 import {useForm, Controller} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {z} from 'zod';
@@ -18,17 +18,15 @@ import createRequest from '../../../services/request/createRequest';
 import {Toast} from 'react-native-toast-notifications';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {useAppSelector} from '../../../redux/store';
-import Geolocation from '@react-native-community/geolocation';
-import {
-  fetchRoadDistance,
-  geocodeLocation,
-} from '../../../services/location/location';
 
 // **Validation Schema**
 const schema = z.object({
   requester: z.enum(['myself', 'someoneElse']),
   recipientName: z.string().min(2, 'Recipient Name is required').optional(),
-  amount: z.string().min(1, 'Amount is required'),
+  amount: z
+    .string()
+    .min(1, 'Number of pints are required')
+    .max(5, 'Number of pints can not exceed 5'),
   hospital: z.string().min(1, 'Hospital is required'),
   reason: z.string().min(1, 'Reason is required'),
 });
@@ -51,16 +49,12 @@ const CreateRequestScreen = () => {
     {label: 'AB+', value: 'AB+'},
     {label: 'AB-', value: 'AB-'},
   ]);
-  const isDarkMode = useColorScheme() === 'dark';
+  const {isDarkMode} = useAppSelector(state => state.theme);
 
   // Generate styles based on theme
   const styles = createStyles(isDarkMode ? darkTheme : lightTheme);
-  const [distance, setDistance] = useState<number | null>(0);
   const [dob, setDOB] = useState<boolean>(false);
-  const [origin, setOrigin] = useState({
-    latitude: 37.78825,
-    longitude: -122.4324,
-  });
+
   const [date, setDate] = useState<Date>();
   const [hospitalCoordinates, setHospitalCoordinates] = useState<{
     lat?: number;
@@ -72,7 +66,6 @@ const CreateRequestScreen = () => {
     handleSubmit,
     setValue,
     formState: {errors},
-    watch,
   } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -84,46 +77,8 @@ const CreateRequestScreen = () => {
     },
   });
 
-  const request = watch('requester');
-
-  const getCurrentLocation = async () => {
-    try {
-      Geolocation.getCurrentPosition(
-        async info => {
-          await geocodeLocation(info.coords.latitude, info.coords.longitude);
-          setOrigin({
-            latitude: info.coords.latitude,
-            longitude: info.coords.longitude,
-          });
-        },
-        err => {
-          console.log(err.PERMISSION_DENIED);
-          if (err.PERMISSION_DENIED) {
-            Linking.sendIntent('android.settings.LOCATION_SOURCE_SETTINGS');
-          }
-        },
-      );
-    } catch (error) {
-      console.log('Error getting location');
-    }
-  };
-
-  const fetchDistance = async () => {
-    try {
-      if (hospitalCoordinates.lat && hospitalCoordinates.lng && origin) {
-        const dist = await fetchRoadDistance(origin, hospitalCoordinates);
-        console.log(dist);
-        setDistance(dist);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   const onSubmit = async (data: z.infer<typeof schema>) => {
-          console.log(errors);
     if (!bloodGroup) setBloodGroupError('Blood group is required');
-    if (!date) setDateError('Date is required');
 
     const apiData = {
       forSomeoneElse: data.requester !== 'myself',
@@ -134,30 +89,44 @@ const CreateRequestScreen = () => {
       bloodGroup,
       dateTime: date,
       coordinates: hospitalCoordinates,
-      distance,
     };
 
-    await createRequest(apiData as any);
-          console.log(errors);
-    Toast.show('Request created successfully');
-    navigation.push('Home');
+    try {
+      await createRequest(apiData as any);
+      Toast.show('Request created successfully');
+      navigation.push('Home');
+    } catch (error: any) {
+      console.log(error);
+      Toast.show(error.message);
+    }
+  };
+
+  const handleDateChange = (selectedDate: Date) => {
+    if (!selectedDate || isNaN(selectedDate.getTime())) {
+      setDateError('Date is required');
+      return;
+    }
+
+    const currentDate = new Date();
+    currentDate.setHours(0, 0, 0, 0);
+    const selected = new Date(selectedDate);
+    selected.setHours(0, 0, 0, 0);
+
+    if (selected < currentDate) {
+      setDateError('Date cannot be in the past');
+    } else {
+      setDateError('');
+      setDate(selectedDate);
+    }
   };
 
   useEffect(() => {
-    if (request === 'myself') {
+    if (requester === 'myself') {
       setValue('recipientName', user.name); // Set default when "Myself" is selected
     } else {
       setValue('recipientName', ''); // Reset when "Someone Else" is selected
     }
-  }, [request, setValue, user.name]);
-
-  useEffect(() => {
-    getCurrentLocation();
-  }, []);
-
-  useEffect(() => {
-    fetchDistance();
-  }, [hospitalCoordinates]);
+  }, [requester, setValue, user.name]);
 
   return (
     <ScrollView style={styles.container} keyboardShouldPersistTaps="handled">
@@ -291,6 +260,7 @@ const CreateRequestScreen = () => {
           mode="datetime"
           open={dob}
           date={new Date()}
+          onDateChange={handleDateChange}
           onConfirm={(selectedDate: Date) => {
             setDOB(false);
             setDate(selectedDate);
@@ -299,11 +269,8 @@ const CreateRequestScreen = () => {
             setDOB(false);
           }}
         />
-        {/* {errors.dob && <Text style={styles.error}>{errors.dob.message}</Text>} */}
       </View>
-      {dateError && (
-        <Text style={styles.errorText}>{'Date time is required'}</Text>
-      )}
+      {dateError && <Text style={styles.errorText}>{dateError}</Text>}
 
       {/* Hospital Name */}
       <Text style={styles.label}>Hospital Name *</Text>
@@ -399,7 +366,6 @@ const CreateRequestScreen = () => {
       {/* Submit Button */}
       <Button
         onPress={handleSubmit(onSubmit)}
-        
         style={styles.btnStyle}
         buttonColor="#9C2A25"
         labelStyle={{
@@ -410,7 +376,6 @@ const CreateRequestScreen = () => {
           color: 'white',
         }}>
         <Text>Create Request</Text>
-        
       </Button>
     </ScrollView>
   );
