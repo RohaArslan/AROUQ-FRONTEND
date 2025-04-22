@@ -145,7 +145,8 @@ const Home = () => {
                   item =>
                     getTimeLeft(item.dateTime) !== 'Expired' &&
                     item.requestStatus !== 'accepted' &&
-                    item.requestStatus !== 'completed',
+                    item.requestStatus !== 'completed' &&
+                    item.createdBy._id !== user._id,
                 )
                 .map((req, index) => (
                   <RequestCard

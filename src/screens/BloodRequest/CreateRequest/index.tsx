@@ -23,7 +23,10 @@ import {useAppSelector} from '../../../redux/store';
 const schema = z.object({
   requester: z.enum(['myself', 'someoneElse']),
   recipientName: z.string().min(2, 'Recipient Name is required').optional(),
-  amount: z.string().min(1, 'Amount is required'),
+  amount: z
+    .string()
+    .min(1, 'Number of pints are required')
+    .max(5, 'Number of pints can not exceed 5'),
   hospital: z.string().min(1, 'Hospital is required'),
   reason: z.string().min(1, 'Reason is required'),
 });

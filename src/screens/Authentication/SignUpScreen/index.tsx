@@ -95,8 +95,11 @@ const SignUpScreen = () => {
 
     try {
       await register(signUpData as any);
-      Toast.show('Account created successfully');
-      navigation.push('SignInScreen');
+      navigation.push('ResetPasswordScreen', {
+        email: values.email,
+        signup: true,
+      });
+      Toast.show('Otp Sent to email for verification');
     } catch (error: any) {
       ErrorToast(error.message);
     }

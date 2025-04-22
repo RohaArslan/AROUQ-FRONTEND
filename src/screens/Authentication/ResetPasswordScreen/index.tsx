@@ -15,10 +15,12 @@ import Fonts from '../../../styles/font';
 import {Toast} from 'react-native-toast-notifications';
 import CustomOTPInput from '../../../components/CustomOtp/CustomOtp';
 import VerifyOtp from '../../../services/auth/verifyOtp';
+import ResendOtp from '../../../services/auth/resendOtp';
 
 type VerificationType = {
   params: {
     email: string;
+    signup: boolean;
   };
 };
 
@@ -31,8 +33,12 @@ const ResetPasswordScreen = () => {
 
   const [loading, setLoading] = useState<boolean>();
 
+  const [resendOtp, setResendOtp] = useState<boolean>(false);
+  const [timer, setTimer] = useState(0);
+
   const route = useRoute<RouteProp<VerificationType>>();
   const email = route.params?.email;
+  const signup = route.params?.signup;
 
   const navigation = useNavigation<StackNavigationProp<any>>();
 
@@ -53,14 +59,43 @@ const ResetPasswordScreen = () => {
     try {
       const data = {email, otp: values.otp};
       await VerifyOtp(data);
-      navigation.navigate('NewPasswordScreen', {
-        email,
-      });
-      Toast.show('Otp verified successfully!');
+      if (signup) {
+        navigation.navigate('SignInScreen');
+        Toast.show('Account Created Successfully');
+        setTimer(0);
+      } else {
+        navigation.navigate('NewPasswordScreen', {
+          email,
+        });
+        Toast.show('Otp verified successfully!');
+      }
     } catch (err: any) {
       ErrorToast(err.message);
     } finally {
       setLoading(false);
+    }
+  };
+  const handleResetOtp = async () => {
+    try {
+      setResendOtp(true);
+
+      await ResendOtp({email});
+      Toast.show('New otp sent to email');
+      setTimer(60); // 60 second countdown
+      const interval = setInterval(() => {
+        setTimer(prev => {
+          if (prev <= 1) {
+            clearInterval(interval);
+            setResendOtp(false);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    } catch (err: any) {
+      ErrorToast(err.message);
+
+      setTimeout(() => setResendOtp(false), 5000);
     }
   };
 
@@ -85,6 +120,19 @@ const ResetPasswordScreen = () => {
           {errors.otp && (
             <Text style={[styles.error]}>{errors.otp.message as string}</Text>
           )}
+        </View>
+        <View style={styles.resetOtpContainer}>
+          <Button
+            onPress={handleResetOtp}
+            disabled={resendOtp}
+            labelStyle={{
+              padding: 7,
+              width: '100%',
+              color: !resendOtp ? '#9C2A25' : '#B0B0B0',
+            }}>
+            <Text style={{fontFamily: Fonts.poppinsBold}}>Resend Otp?</Text>
+          </Button>
+          {timer ? <Text>Resend code in {timer}</Text> : <></>}
         </View>
         {/* <View style={styles.resetTextWrapper}>
           <Text style={styles.resetTimeText}>Resend code in 04:24</Text>
