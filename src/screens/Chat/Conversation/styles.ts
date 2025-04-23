@@ -6,11 +6,17 @@ export const createStyles = (theme: CustomTheme) =>
     container: {
       flex: 1,
       paddingTop: 0,
-      paddingHorizontal: 20,
+      paddingHorizontal: 18,
 
       paddingBottom: 20,
       backgroundColor: theme.colors.background,
     },
+    companyName: {
+      fontSize: 24,
+      fontWeight: 'bold',
+      //color: theme.text,
+    },
+
     userIcon: {
       height: 40,
       width: 40,
@@ -31,10 +37,11 @@ export const createStyles = (theme: CustomTheme) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       backgroundColor: '#fff',
-      padding: 16,
+      padding: 11,
     },
     title: {
       color: theme.colors?.primary,
+      alignSelf : 'center'
     },
     input: {
       width: 'auto',

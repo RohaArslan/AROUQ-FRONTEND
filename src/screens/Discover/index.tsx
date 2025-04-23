@@ -7,7 +7,7 @@ import {
   Modal,
   Pressable,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons'; // 👈 Use icon here
+import Icon from 'react-native-vector-icons/Feather'; 
 import {useAppSelector} from '../../redux/store';
 import {darkTheme, lightTheme} from '../../theme/theme';
 import {createStyle} from './styles';
@@ -25,7 +25,7 @@ const Discover = () => {
   const [selectedBloodGroup, setSelectedBloodGroup] = useState<string>('All');
   const [filterBy, setFilterBy] = useState<
     'nearest' | 'farthest' | 'urgent' | 'recent'
-  >('nearest');
+  >('recent');
 
   const [isDropdownVisible, setDropdownVisible] = useState(false);
 
@@ -38,7 +38,7 @@ const Discover = () => {
     userBloodGroup: '',
   });
 
-  const filterTypes = ['nearest', 'farthest', 'urgent', 'recent'];
+  const filterTypes = ['recent','nearest', 'farthest', 'urgent'];
 
   return (
     <View style={styles.homeWrapper}>
@@ -51,8 +51,8 @@ const Discover = () => {
         {/* Filter Icon Button for Blood Group */}
         <TouchableOpacity
           onPress={() => setDropdownVisible(true)}
-          style={styles.filterIconButton}>
-          <Icon name="filter-outline" size={22} color="#9b1c1c" />
+          style={styles.filterContainer}>
+          <Icon name="filter" size={22} color="#9b1c1c" />
         </TouchableOpacity>
 
         {/* Pill Filters */}

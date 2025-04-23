@@ -66,7 +66,9 @@ const filterRequests = ({
   // Sorting based on the filter criteria
   switch (filterBy) {
     case 'nearest':
-      filtered.sort((a: any, b: any) => b.distance - a.distance);
+      filtered = filtered
+        .filter((req: any) => req.distance <= 20)
+        .sort((a: any, b: any) => a.distance - b.distance);
       break;
     case 'farthest':
       filtered.sort((a: any, b: any) => a.distance - b.distance);
@@ -79,7 +81,7 @@ const filterRequests = ({
     case 'recent':
       filtered.sort(
         (a, b) =>
-          new Date(b.dateTime).getTime() - new Date(a.dateTime).getTime(),
+          new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime(),
       );
       break;
     default:

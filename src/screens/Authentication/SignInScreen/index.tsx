@@ -150,15 +150,14 @@ const SignInScreen = () => {
           )}
           <Text
             onPress={() => navigation.navigate('ForgotPasswordScreen')}
-
             style={style.forgotPassText}>
             Forgot Password?
           </Text>
         </View>
       </View>
       <Button
-        onPress={handleSubmit(handleSignIn)}
- 
+        // onPress={handleSubmit(handleSignIn)}
+        onPress={() => navigation.navigate('Home')}
         style={style.btnStyle}
         buttonColor="#9C2A25"
         labelStyle={{

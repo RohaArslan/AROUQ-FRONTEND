@@ -13,14 +13,14 @@ export const createStyle = (theme: CustomTheme) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      paddingHorizontal: 10,
+      paddingHorizontal: 8,
       marginTop: 15,
       marginBottom: 10,
     },
 
     filterButton: {
       paddingVertical: 6,
-      paddingHorizontal: 15,
+      paddingHorizontal: 13,
       borderRadius: 20,
       borderWidth: 1,
       borderColor: '#D1D1D1',

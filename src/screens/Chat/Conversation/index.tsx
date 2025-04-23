@@ -69,11 +69,11 @@ const Conversation = () => {
       <View style={styles.conversationHeader}>
         <Icon
           onPress={() => navigation.navigate('Home')}
-          name="arrow-left"
-          size={30}
+          name="chevron-left"
+          size={25}
           color={'#000'}
         />
-        <Text style={{fontSize: 25}}>INBOX</Text>
+        <Text style={styles.companyName}>Inbox</Text>
         <View></View>
       </View>
       <View style={{height: 1, backgroundColor: '#000'}}></View>
