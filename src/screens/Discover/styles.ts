@@ -4,7 +4,7 @@ import {CustomTheme} from '../../types/theme';
 export const createStyle = (theme: CustomTheme) =>
   StyleSheet.create({
     homeWrapper: {
-      margin: 30,
+      margin: 15,
       display: 'flex',
       flex: 1,
     },
@@ -29,17 +29,23 @@ export const createStyle = (theme: CustomTheme) =>
 
     filterButton: {
       paddingVertical: 6,
-      paddingHorizontal: 15,
+      paddingHorizontal: 11,
       borderRadius: 20,
       borderWidth: 1,
-      borderColor: '#D1D1D1',
+      borderColor: '#FFFFFF',
       backgroundColor: '#fff',
-      margin: 5,
+      margin: 3,
     },
 
     selectedFilterButton: {
       borderColor: '#9b1c1c',
-      backgroundColor: '#fff5f5',
+      // backgroundColor: '#fff5f5',
+      paddingVertical: 6,
+      paddingHorizontal: 11,
+      borderRadius: 20,
+      borderWidth: 1,
+      backgroundColor: '#fff',
+      margin: 3,
     },
 
     filterText: {
@@ -60,14 +66,14 @@ export const createStyle = (theme: CustomTheme) =>
       overflow: 'hidden',
       marginBottom: 15,
     },
-    filterIconButton: {
-      padding: 6,
-      marginRight: 5,
-      borderRadius: 20,
-      backgroundColor: '#fff5f5',
-      borderWidth: 1,
-      borderColor: '#9b1c1c',
-    },
+    // filterIconButton: {
+    //   padding: 6,
+    //   marginRight: 5,
+    //   borderRadius: 0,
+    //   backgroundColor: '#fff5f5',
+    //   borderWidth: 1,
+    //   borderColor: '#9b1c1c',
+    // },
 
     modalOverlay: {
       flex: 1,
@@ -77,10 +83,10 @@ export const createStyle = (theme: CustomTheme) =>
     },
 
     dropdown: {
-      width: 200,
+      width: 150,
       backgroundColor: '#fff',
       borderRadius: 10,
-      paddingVertical: 10,
+      paddingVertical: 3,
       shadowColor: '#000',
       shadowOffset: {width: 0, height: 2},
       shadowOpacity: 0.25,

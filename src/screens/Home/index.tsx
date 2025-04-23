@@ -31,7 +31,7 @@ const Home = () => {
 
   const [filterType, setFilterType] = useState<
     'nearest' | 'farthest' | 'urgent' | 'recent'
-  >('nearest');
+  >('recent');
 
   const [origin, setOrigin] = useState({
     latitude: 37.78825,
@@ -109,7 +109,7 @@ const Home = () => {
         <>
           {/* Filter Bar */}
           <View style={styles.filterContainer}>
-            {['nearest', 'farthest', 'urgent', 'recent'].map(type => (
+            {[ 'recent','nearest', 'farthest', 'urgent'].map(type => (
               <TouchableOpacity
                 key={type}
                 onPress={() => setFilterType(type as any)}

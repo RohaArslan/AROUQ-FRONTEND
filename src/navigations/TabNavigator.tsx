@@ -5,7 +5,8 @@ import Home from '../screens/Home';
 import {View, TouchableOpacity, StyleSheet} from 'react-native';
 import {TouchableOpacityProps} from 'react-native';
 import ProfileScreen from '../screens/ProfileScreen';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Icon from 'react-native-vector-icons/Feather';
 
 import {useAppSelector} from '../redux/store';
 import {Text} from 'react-native-gesture-handler';
@@ -29,11 +30,11 @@ const TabNavigator = () => {
         tabBarActiveTintColor: '#9C2A25',
         tabBarInactiveTintColor: 'gray',
         tabBarStyle: {
-          height: 85, // Increase height a bit
-          //paddingBottom: 25, // More bottom padding
-          paddingTop: 10,
-          borderTopLeftRadius: 20,
-          borderTopRightRadius: 20,
+          height: 75, // Increase height a bit
+          paddingBottom: 2, // More bottom padding
+          paddingTop: 4,
+          // borderTopLeftRadius: 20,
+          // borderTopRightRadius: 20,
           backgroundColor: 'white',
           elevation: 5,
         },
@@ -49,7 +50,7 @@ const TabNavigator = () => {
               <View style={styles.iconContainer}>
                 <Icon
                   onPress={() => navigation.push('Conversation')}
-                  name="chat"
+                  name="message-square"
                   color={'#000'}
                   size={25}
                 />
@@ -63,11 +64,7 @@ const TabNavigator = () => {
             </View>
           ),
           tabBarIcon: ({color, size}) => (
-            <MaterialCommunityIcons
-              name="home-variant"
-              color={color}
-              size={30}
-            />
+            <Icon name="home" color={color} size={29} />
           ),
         }}
       />
@@ -77,7 +74,7 @@ const TabNavigator = () => {
         options={{
           header: () => <></>,
           tabBarIcon: ({color, size}) => (
-            <MaterialCommunityIcons name="magnify" color={color} size={30} />
+            <Icon name="compass" color={color} size={29} />
           ),
         }}
       />
@@ -94,7 +91,7 @@ const TabNavigator = () => {
               }}>
               {/* Left Arrow Button */}
               <Icon
-                name="arrow-left"
+                name="chevron-left"
                 size={25}
                 color={isDarkMode ? '#fff' : '#000'}
                 onPress={() => navigation.push('Home')}
@@ -130,7 +127,7 @@ const TabNavigator = () => {
         name="Blood Banks Nearby"
         component={BloodBankScreen}
         options={{
-          tabBarIcon: ({color, size}) =>  (
+          tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons
               name="home-city-outline"
               color={color}
@@ -144,11 +141,7 @@ const TabNavigator = () => {
         component={ProfileScreen}
         options={{
           tabBarIcon: ({color, size}) => (
-            <MaterialCommunityIcons
-              name="account-outline"
-              color={color}
-              size={30}
-            />
+            <Icon name="user" color={color} size={30} />
           ),
         }}
       />
@@ -192,7 +185,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 15,
-    paddingTop: 20,
+    paddingTop: 10,
   },
   iconContainer: {
     flexDirection: 'row',
