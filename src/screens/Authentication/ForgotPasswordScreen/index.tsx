@@ -68,7 +68,7 @@ const ForgotPasswordScreen = () => {
         <View>
           <Text style={styles.forgotPassText}>Forgot Password</Text>
           <Text style={styles.forgotPassDesc}>
-            Enter your phone number and we will send you OTP code to reset your
+            Enter your registered Email and we will send you OTP code to reset your
             password
           </Text>
         </View>

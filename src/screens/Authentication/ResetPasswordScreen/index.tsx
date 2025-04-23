@@ -103,9 +103,9 @@ const ResetPasswordScreen = () => {
     <View style={[commonStyle.authContainer, {height: '100%'}]}>
       <View style={styles.resetPassContainer}>
         <View>
-          <Text style={styles.resetPassText}>Enter Reset Code</Text>
+          <Text style={styles.resetPassText}>Enter Otp</Text>
           <Text style={styles.resetPassDesc}>
-            Please enter reset code we sent to{'\n'}
+            Please enter Otp we sent to{'\n'}
             <Text style={styles.phoneNumber}>{email}</Text>
           </Text>
         </View>
@@ -135,7 +135,10 @@ const ResetPasswordScreen = () => {
           {timer ? <Text>Resend code in {timer}</Text> : <></>}
         </View>
         {/* <View style={styles.resetTextWrapper}>
-          <Text style={styles.resetTimeText}>Resend code in 04:24</Text>
+          <Text style={styles.resetTimeText}>
+            Resend code in <Text style={styles.resendtimer}>04.24</Text>
+          </Text>
+
           <Text style={styles.resendText}>
             Didn’t receive the code? <Text style={styles.resend}>Resend</Text>
           </Text>
