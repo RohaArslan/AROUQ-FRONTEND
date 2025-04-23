@@ -4,7 +4,7 @@ import Fonts from '../../../styles/font';
 export const createStyle = (theme: CustomTheme) =>
   StyleSheet.create({
     backArrow: {
-      marginTop: 58,
+      marginTop: 10,
       marginBottom: 20,
     },
     forgotPassText: {

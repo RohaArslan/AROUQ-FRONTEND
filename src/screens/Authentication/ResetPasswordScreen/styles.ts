@@ -11,7 +11,7 @@ export const createStyle = (theme: CustomTheme) =>
       color: theme.colors.text,
       fontFamily: Fonts.poppinsBold,
       fontSize: 30,
-      marginBottom: 12,
+      marginBottom: 1,
     },
     resetPassDesc: {
       color: theme.colors.text,
@@ -26,7 +26,7 @@ export const createStyle = (theme: CustomTheme) =>
       display: 'flex',
       justifyContent: 'space-around',
       textAlign: 'center',
-      marginTop: 60,
+      marginTop: 30,
     },
     resetOtpContainer: {
       display: 'flex',
@@ -44,13 +44,18 @@ export const createStyle = (theme: CustomTheme) =>
       fontSize: 16,
     },
     resetTimeText: {
-      marginBottom: 41,
-      color: '#A9A9A9',
+      marginBottom: 21,
+      color: '#808080',
       fontFamily: Fonts.poppins,
       fontSize: 16,
     },
     resendText: {
       color: theme.colors.text,
+      fontFamily: Fonts.poppins,
+      fontSize: 16,
+    },
+    resendtimer: {
+      color: '#9C2A25',
       fontFamily: Fonts.poppins,
       fontSize: 16,
     },
