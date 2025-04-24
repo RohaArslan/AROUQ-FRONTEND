@@ -156,8 +156,7 @@ const SignInScreen = () => {
         </View>
       </View>
       <Button
-        // onPress={handleSubmit(handleSignIn)}
-        onPress={() => navigation.navigate('Home')}
+        onPress={handleSubmit(handleSignIn)}
         style={style.btnStyle}
         buttonColor="#9C2A25"
         labelStyle={{

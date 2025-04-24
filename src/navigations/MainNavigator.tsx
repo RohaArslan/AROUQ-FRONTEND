@@ -30,6 +30,7 @@ import BloodBankDetails from '../screens/BloodBanks/BloodBankDetailScreen/BloodB
 import RequestDetails from '../screens/BloodRequest/RequestDetails/index.tsx';
 import EligibilityInfo from '../screens/BloodRequest/EligibilityInfo/index.tsx';
 import MyRequest from '../screens/BloodRequest/MyRequest/index.tsx';
+import ChangePassword from '../screens/Authentication/ChangePasswordScreen/index.tsx';
 
 const Stack = createStackNavigator();
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
@@ -114,9 +115,9 @@ const MainNavigator = () => {
         <Stack.Screen name="BloodBankList" component={BloodBankScreen} />
         <Stack.Screen name="BloodBankDetails" component={BloodBankDetails} />
         <Stack.Screen name="EligibilityScreen" component={EligibilityInfo} />
+        <Stack.Screen name="ChangePasswordScreen" component={ChangePassword} />
         <Stack.Screen name="MyRequestScreen" component={MyRequest} />
-             </Stack.Navigator>
-
+      </Stack.Navigator>
     </NavigationContainer>
   );
 };

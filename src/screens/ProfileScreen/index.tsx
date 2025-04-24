@@ -74,6 +74,7 @@ const ProfileScreen = () => {
         )}
         {renderOption('forum-outline', 'My Request', 'MyRequestScreen')}
         {renderOption('charity', 'Donations History', 'DonationHistoryScreen')}
+        {renderOption('onepassword', 'Change Password', 'ChangePasswordScreen')}
         {renderOption('file-document-outline', 'Terms & Conditions')}
         {renderOption(
           'alert-circle-outline',
