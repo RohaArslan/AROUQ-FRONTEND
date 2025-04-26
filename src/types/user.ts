@@ -9,4 +9,5 @@ export type User = {
   eligible: boolean;
   lastDonationDate: string | null;
   verified: boolean;
+  donations: number;
 };

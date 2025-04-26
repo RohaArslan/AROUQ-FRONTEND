@@ -16,6 +16,7 @@ export const createStyle = (theme: CustomTheme) =>
     header: {
       flexDirection: 'row',
       alignItems: 'center',
+      justifyContent: 'space-between',
     },
     bloodType: {
       backgroundColor: '#a8261c',
@@ -36,8 +37,7 @@ export const createStyle = (theme: CustomTheme) =>
     pints: {
       fontSize: 16,
       fontWeight: 'bold',
-      marginLeft: 10,
-      flex: 1,
+      marginHorizontal: 10,
     },
     drops: {
       flexDirection: 'row',

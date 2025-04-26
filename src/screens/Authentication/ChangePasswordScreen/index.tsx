@@ -20,6 +20,9 @@ import {Toast} from 'react-native-toast-notifications';
 const formSchema = z.object({
   oldPassword: z.string().min(8, 'Password must be at least 8 characters long'),
   newPassword: z.string().min(8, 'Password must be at least 8 characters long'),
+  confirmPassword: z
+    .string()
+    .min(8, 'Password must be at least 8 characters long'),
 });
 
 const ChangePassword = () => {
@@ -37,10 +40,19 @@ const ChangePassword = () => {
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
   const [showPassword, setShowPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChangePassword = async (values: z.infer<typeof formSchema>) => {
     try {
-      await ChangePasswordService(values);
+      const data = {
+        oldPassword: values.oldPassword,
+        newPassword: values.newPassword,
+      };
+      if (values.newPassword !== values.confirmPassword) {
+        Toast.show('Both password must be same');
+        return;
+      }
+      await ChangePasswordService(data);
       Toast.show('Password Changed Successfully');
       navigation.navigate('ProfileScreen');
     } catch (error: any) {
@@ -101,7 +113,7 @@ const ChangePassword = () => {
               </Text>
             )}
           </View>
-          <View style={{marginBottom: 40}}>
+          <View>
             <Controller
               name="newPassword"
               control={control}
@@ -137,6 +149,47 @@ const ChangePassword = () => {
             {errors.newPassword && (
               <Text style={[styles.error]}>
                 {errors.newPassword.message as string}
+              </Text>
+            )}
+          </View>
+          <View style={{marginBottom: 40}}>
+            <Controller
+              name="confirmPassword"
+              control={control}
+              render={({field: {onChange, value}}) => (
+                <TextInput
+                  outlineColor="transparent"
+                  outlineStyle={{borderRadius: 10}}
+                  style={{
+                    backgroundColor: '#FFF1F1',
+                    height: 64,
+                  }}
+                  placeholderTextColor={'#A9A9A9'}
+                  placeholder="Confirm Password"
+                  value={value}
+                  textColor={isDarkMode ? '#fff' : '#000'}
+                  onChangeText={onChange}
+                  mode="outlined"
+                  keyboardType="default"
+                  autoCapitalize="none"
+                  secureTextEntry={!showConfirmPassword}
+                  right={
+                    <TextInput.Icon
+                      icon={showConfirmPassword ? 'eye-off-outline' : 'eye'}
+                      onPress={() =>
+                        setShowConfirmPassword(!showConfirmPassword)
+                      }
+                      size={25}
+                      color={isDarkMode ? '#fff' : '#000'}
+                    />
+                  }
+                  error={!!errors.confirmPassword}
+                />
+              )}
+            />
+            {errors.confirmPassword && (
+              <Text style={[styles.error]}>
+                {errors.confirmPassword.message as string}
               </Text>
             )}
           </View>

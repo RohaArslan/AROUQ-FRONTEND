@@ -6,15 +6,13 @@ interface ResendOtpResponse {
   message: string;
 }
 
-const ResendOtp = async ({
-  email,
-}: {
-  email: string;
-}): Promise<ResendOtpResponse> => {
+const ResendOtp = async (email: string): Promise<ResendOtpResponse> => {
   try {
     const response = await request<ResendOtpResponse>(
       async () =>
-        await axiosInstance.post<ResendOtpResponse>('/auth/resend-otp', email),
+        await axiosInstance.post<ResendOtpResponse>('/auth/resend-otp', {
+          email,
+        }),
     );
     return response.data;
   } catch (error: any) {

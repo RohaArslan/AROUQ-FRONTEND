@@ -16,6 +16,8 @@ export const userInitialState: UserState = {
     bloodGroup: '',
     eligible: false,
     lastDonationDate: null,
+    donations: 0,
+    verified: false,
   },
 };
 
