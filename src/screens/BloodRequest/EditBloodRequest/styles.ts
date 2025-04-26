@@ -33,6 +33,13 @@ export const createStyle = (theme: CustomTheme) =>
       paddingBottom: 4,
       fontSize: 16,
     },
+    editReqText: {
+      color: theme.colors.text,
+      fontFamily: Fonts.poppins,
+      paddingBottom: 0,
+      marginBottom: 0,
+      fontSize: 18,
+    },
     btnStyle: {
       borderRadius: 10,
       marginBottom: 50,

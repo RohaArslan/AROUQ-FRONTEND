@@ -69,6 +69,8 @@ const ChangePassword = () => {
         color={isDarkMode ? '#fff' : '#000'}
         style={styles.backArrow}
       />
+
+
       <View style={styles.forgotPassContainer}>
         <View>
           <Text style={styles.forgotPassText}>Change Password</Text>

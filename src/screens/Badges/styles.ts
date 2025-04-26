@@ -37,8 +37,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   badgeImage: {
-    width: 100,
-    height: 100,
+    width: 70,
+    height: 80,
     marginBottom: 12,
   },
 });
