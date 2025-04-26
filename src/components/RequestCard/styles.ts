@@ -131,4 +131,10 @@ export const createStyle = (theme: CustomTheme) =>
       color: '#fff',
       fontWeight: 'bold',
     },
+    cancelButton: {
+      color: '#fff',
+      fontWeight: 'bold',
+      flexDirection: 'row',
+      width: 5,
+    },
   });
