@@ -15,6 +15,7 @@ import Geolocation from '@react-native-community/geolocation';
 import {fetchRoadDistance} from '../../services/location/location';
 import {User} from '../../types/user';
 import webSocketSingleton from '../../../socket';
+import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {Toast} from 'react-native-toast-notifications';
 
 type RequestCardType = {
@@ -112,10 +113,29 @@ const RequestCard = ({
           navigate.navigate('RequestDetailScreen', {data: item, distance})
         }>
         <View style={styles.header}>
-          <View style={styles.bloodType}>
-            <Text style={styles.bloodText}>{bloodGroup}</Text>
+          <View
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
+            <View style={styles.bloodType}>
+              <Text style={styles.bloodText}>{bloodGroup}</Text>
+            </View>
+            <Text style={styles.pints}>{numberOfPints} Pints</Text>
+            {reqStatus?.length && (
+              <Icons
+                onPress={() =>
+                  navigate.navigate('EditRequestScreen', {
+                    _id: item?._id,
+                    numberOfPints: item?.amount,
+                  })
+                }
+                name="circle-edit-outline"
+                size={20}
+              />
+            )}
           </View>
-          <Text style={styles.pints}>{numberOfPints} Pints</Text>
           <View style={styles.drops}>
             {[...Array(numberOfPints)].map((_, index) => (
               <Image

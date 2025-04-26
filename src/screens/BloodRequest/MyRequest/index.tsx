@@ -18,24 +18,29 @@ const MyRequest = () => {
   return (
     <View>
       <View style={styles.requestHeader}>
-        <Pressable onPress={() => navigation.goBack()}>
+        <Pressable onPress={() => navigation.navigate('ProfileScreen')}>
           <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
         </Pressable>
         <Text style={styles.headerText}>My Requests</Text>
         <View></View>
       </View>
       <ScrollView style={{marginBottom: 110}}>
-        {myRequest.map(item => (
-          <RequestCard
-            reqStatus={item.requestStatus}
-            item={item}
-            bloodGroup={item.bloodGroup}
-            numberOfPints={item.amount}
-            dateTime={item.dateTime}
-            hospitalName={item.hospitalName}
-            status={item.status}
-          />
-        ))}
+        {myRequest.length ? (
+          myRequest.map((item, key) => (
+            <RequestCard
+              key={'My request' + key}
+              reqStatus={item.requestStatus}
+              item={item}
+              bloodGroup={item.bloodGroup}
+              numberOfPints={item.amount}
+              dateTime={item.dateTime}
+              hospitalName={item.hospitalName}
+              status={item.status}
+            />
+          ))
+        ) : (
+          <Text>You have not created any request.</Text>
+        )}
       </ScrollView>
     </View>
   );

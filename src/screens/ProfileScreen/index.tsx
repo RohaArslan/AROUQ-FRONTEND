@@ -6,6 +6,7 @@ import styles from '../ProfileScreen/styles';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {useAppSelector} from '../../redux/store';
 import logout from '../../services/auth/logout';
+import Icon from 'react-native-vector-icons/Feather';
 
 // Helper function to calculate age from the birth date
 const calculateAge = (dateOfBirth: string) => {
@@ -74,6 +75,8 @@ const ProfileScreen = () => {
         )}
         {renderOption('forum-outline', 'My Request', 'MyRequestScreen')}
         {renderOption('charity', 'Donations History', 'DonationHistoryScreen')}
+        {renderOption('onepassword', 'Change Password', 'ChangePasswordScreen')}
+        {renderOption('onepassword', 'Badges', 'Badges', 'award')}
         {renderOption('file-document-outline', 'Terms & Conditions')}
         {renderOption(
           'alert-circle-outline',
@@ -97,7 +100,12 @@ const ProfileScreen = () => {
 };
 
 /** 🔹 Function to Render Each Option Button */
-const renderOption = (iconName: string, label: string, routeName?: string) => {
+const renderOption = (
+  iconName: string,
+  label: string,
+  routeName?: string,
+  featherIcon?: string,
+) => {
   const navigation = useNavigation();
 
   return (
@@ -113,7 +121,11 @@ const renderOption = (iconName: string, label: string, routeName?: string) => {
           console.log(`${label} Pressed`);
         }
       }}>
-      <MaterialCommunityIcons name={iconName} size={24} color="black" />
+      {!featherIcon ? (
+        <MaterialCommunityIcons name={iconName} size={24} color="black" />
+      ) : (
+        <Icon name={featherIcon ?? ''} size={24} color={'black'} />
+      )}
       <Text style={styles.optionText}>{label}</Text>
       <MaterialCommunityIcons name="chevron-right" size={24} color="black" />
     </Pressable>

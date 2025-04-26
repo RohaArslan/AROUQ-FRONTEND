@@ -79,7 +79,7 @@ const ResetPasswordScreen = () => {
     try {
       setResendOtp(true);
 
-      await ResendOtp({email});
+      await ResendOtp(email);
       Toast.show('New otp sent to email');
       setTimer(60); // 60 second countdown
       const interval = setInterval(() => {
@@ -121,33 +121,33 @@ const ResetPasswordScreen = () => {
             <Text style={[styles.error]}>{errors.otp.message as string}</Text>
           )}
         </View>
-        <View style={styles.resetOtpContainer}>
-          <Button
-            onPress={handleResetOtp}
-            disabled={resendOtp}
-            labelStyle={{
-              padding: 7,
-              width: '100%',
-              color: !resendOtp ? '#9C2A25' : '#B0B0B0',
-            }}>
-            <Text style={{fontFamily: Fonts.poppinsBold}}>Resend Otp?</Text>
-          </Button>
-          {timer ? <Text>Resend code in {timer}</Text> : <></>}
-        </View>
-        {/* <View style={styles.resetTextWrapper}>
+
+        <View style={styles.resetTextWrapper}>
           <Text style={styles.resetTimeText}>
-            Resend code in <Text style={styles.resendtimer}>04.24</Text>
+            {timer ? (
+              <>
+                {' '}
+                Resend code in <Text style={styles.resendtimer}>{timer}</Text>
+              </>
+            ) : (
+              <></>
+            )}
           </Text>
 
           <Text style={styles.resendText}>
-            Didn’t receive the code? <Text style={styles.resend}>Resend</Text>
+            Didn’t receive the code?{' '}
+            <Text
+              onPress={handleResetOtp}
+              disabled={resendOtp}
+              style={styles.resend}>
+              Resend
+            </Text>
           </Text>
-        </View> */}
+        </View>
         <Button
           onPress={handleSubmit(handleVerifyOtp)}
           style={styles.btnStyle}
-          disabled={loading}
-          buttonColor="#9C2A25"
+          buttonColor={'#9C2A25'}
           labelStyle={{
             padding: 7,
             fontWeight: '800',

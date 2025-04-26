@@ -21,7 +21,6 @@ import uuid from 'react-native-uuid';
 import {formatISOTime} from '../../../utils/format-time';
 import moment from 'moment';
 import {User} from '../../../types/user';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 const ChatArea = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
