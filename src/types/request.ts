@@ -20,4 +20,5 @@ export type BloodRequest = {
     phoneNumber: string;
     bloodGroup: string;
   };
+  createdAt: string; // ISO date string
 };

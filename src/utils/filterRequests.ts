@@ -1,4 +1,6 @@
+import {get} from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
 import {BloodRequest} from '../types/request'; // adjust path
+import {any} from 'zod';
 
 // Hardcoded user location (you can replace this with dynamic data if needed)
 const userLocation = {lat: 51.5074, lon: -0.1278}; // Example: London coordinates
@@ -67,11 +69,26 @@ const filterRequests = ({
   switch (filterBy) {
     case 'nearest':
       filtered = filtered
-        .filter((req: any) => req.distance <= 20)
-        .sort((a: any, b: any) => a.distance - b.distance);
+              .sort((r: any, b: any) => r.distance - b.distance)
+        .filter((r: any) => {
+          console.log('Distance:', r.distance);
+      
+          return r.distance < 20;
+        });
+
       break;
     case 'farthest':
-      filtered.sort((a: any, b: any) => a.distance - b.distance);
+      filtered = filtered
+        .map(r => {
+          const distance = calculateDistance(
+            userLocation.lat,
+            userLocation.lon,
+            r?.coordinates?.lat ?? 0,
+            r?.coordinates?.lng ?? 0,
+          );
+          return {...r, distance}; // attach distance
+        })
+        .sort((a: any, b: any) => b.distance - a.distance); // sort farthest first
       break;
     case 'urgent':
       filtered = filtered
@@ -80,8 +97,8 @@ const filterRequests = ({
       break;
     case 'recent':
       filtered.sort(
-        (a, b) =>
-          new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime(),
+        (r: any, b: any) =>
+          new Date(r.createdAt).getTime() - new Date(b.dateTime).getTime(),
       );
       break;
     default:
