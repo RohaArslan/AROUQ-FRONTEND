@@ -5,19 +5,25 @@ export interface Donor {
   name: string;
   bloodGroup: string;
   donations: number;
-  requestId: string;
+  reqId: string;
   createdBy: string;
   userId: string;
+  status: string;
+}
+
+interface AcceptedRequest {
+  userId: string;
+  status: string;
 }
 
 interface DonorsState {
   pendingDonors: Donor[];
-  acceptedRequestIds: string[];
+  acceptedRequestIds: AcceptedRequest[]; // Storing userId and status
 }
 
 const initialState: DonorsState = {
   pendingDonors: [],
-  acceptedRequestIds: [],
+  acceptedRequestIds: [], // Initialize with empty accepted requests
 };
 
 const donorsSlice = createSlice({
@@ -27,8 +33,8 @@ const donorsSlice = createSlice({
     addDonor(state, action: PayloadAction<Donor>) {
       const exists = state.pendingDonors.some(
         v =>
-          v.userId === action.payload._id &&
-          v.requestId === action.payload.requestId, // check by both _id and requestId
+          v.userId === action.payload.userId &&
+          v.reqId === action.payload.reqId,
       );
       if (!exists) {
         state.pendingDonors.push(action.payload);
@@ -37,44 +43,93 @@ const donorsSlice = createSlice({
     setDonor(state, action: PayloadAction<Donor[]>) {
       state.pendingDonors = action.payload;
     },
-    clearDonors(state) {
-      state.pendingDonors = [];
+    setAcceptedRequests(state, action: PayloadAction<AcceptedRequest[]>) {
+      state.acceptedRequestIds = action.payload;
     },
-    removeDonors(
+    removeDonor(
       state,
       action: PayloadAction<{userId: string; requestId: string}>,
     ) {
       const {userId, requestId} = action.payload;
       state.pendingDonors = state.pendingDonors.filter(
-        v => !(v.userId === userId && v.requestId === requestId),
+        donor => donor.userId !== userId || donor.reqId !== requestId,
       );
     },
-    acceptRequest(state, action: PayloadAction<string>) {
-      const userId = action.payload;
-      if (!state.acceptedRequestIds.includes(userId)) {
-        state.acceptedRequestIds.push(userId);
+    acceptRequest(
+      state,
+      action: PayloadAction<{userId: string; status: string}>,
+    ) {
+      const {userId, status} = action.payload;
+      const exists = state.acceptedRequestIds.some(
+        request => request.userId === userId,
+      );
+      if (!exists) {
+        state.acceptedRequestIds.push({userId, status});
+      } else {
+        // If the user already exists, update their status
+        const requestIndex = state.acceptedRequestIds.findIndex(
+          request => request.userId === userId,
+        );
+        if (requestIndex !== -1) {
+          state.acceptedRequestIds[requestIndex].status = status;
+        }
       }
+    },
+    acceptDonor(
+      state,
+      action: PayloadAction<{userId: string; status: string}>,
+    ) {
+      const {userId, status} = action.payload;
+
+      const donorIndex = state.pendingDonors.findIndex(
+        request => request.userId === userId,
+      );
+
+      if (donorIndex !== -1) {
+        state.pendingDonors[donorIndex].status = status;
+      } else {
+        state.acceptedRequestIds.push({userId, status});
+      }
+    },
+    setRequest(state, action: PayloadAction<AcceptedRequest[]>) {
+      state.acceptedRequestIds = action.payload;
     },
     removeRequest(state, action: PayloadAction<string>) {
       const userId = action.payload;
       state.acceptedRequestIds = state.acceptedRequestIds.filter(
-        id => id !== userId,
+        request => request.userId !== userId,
       );
     },
     clearAcceptedRequests(state) {
       state.acceptedRequestIds = [];
+    },
+    deleteAllOtherDonors(state, action: PayloadAction<string>) {
+      const userId = action.payload;
+      state.pendingDonors = state.pendingDonors.filter(
+        donor => donor.userId === userId,
+      );
+    },
+    deleteAllOtherRequest(state, action: PayloadAction<string>) {
+      const userId = action.payload;
+      state.acceptedRequestIds = state.acceptedRequestIds.filter(
+        donor => donor.userId === userId,
+      );
     },
   },
 });
 
 export const {
   addDonor,
-  clearDonors,
-  removeDonors,
-  acceptRequest,
-  clearAcceptedRequests,
-  removeRequest,
   setDonor,
+  setAcceptedRequests,
+  removeDonor,
+  acceptRequest,
+  setRequest,
+  removeRequest,
+  clearAcceptedRequests,
+  acceptDonor,
+  deleteAllOtherDonors,
+  deleteAllOtherRequest,
 } = donorsSlice.actions;
 
 export default donorsSlice.reducer;

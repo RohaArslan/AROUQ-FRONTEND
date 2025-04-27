@@ -10,7 +10,16 @@ import {setSelectedBloodRequest} from './src/redux/slice/selectedRequestSlice';
 import {User} from './src/types/user';
 import {setUserData} from './src/redux/slice/userSlice';
 import {replace} from './src/navigations/MainNavigator';
-import {addDonor, Donor, removeRequest} from './src/redux/slice/donorSlice';
+import {
+  addDonor,
+  Donor,
+  removeRequest,
+  acceptRequest,
+  acceptDonor,
+  clearAcceptedRequests,
+  setDonor,
+  deleteAllOtherDonors,
+} from './src/redux/slice/donorSlice';
 
 const baseURL = BASE_URL;
 
@@ -93,8 +102,7 @@ class WebSocketSingleton {
   }
 
   handleReceiveDonorRequestCanceled = (id: string) => {
-    console.log({id});
-    store.dispatch(removeRequest(id));
+    store.dispatch(acceptRequest({userId: id, status: 'rejected'}));
     store.dispatch(setSelectedBloodRequest(null));
     replace('Home');
     Toast.show('Your Request was cancelled by recipient');
@@ -107,7 +115,8 @@ class WebSocketSingleton {
     id: string;
     request: BloodRequest;
   }) => {
-    store.dispatch(removeRequest(id));
+    store.dispatch(acceptRequest({userId: id, status: 'accepted'}));
+    store.dispatch(deleteAllOtherDonors(id));
     store.dispatch(setSelectedBloodRequest(request));
     Toast.show('Recipient accepted your request. You can now chat with him');
   };
@@ -147,7 +156,9 @@ class WebSocketSingleton {
   };
 
   handleRequestAccept = ({
+    data,
     conversationId,
+    id,
   }: {
     data: BloodRequest;
     id: string;
@@ -157,6 +168,8 @@ class WebSocketSingleton {
     if (conversationId) {
       this.socket?.emit('join-conversation', {conversationId});
     }
+    store.dispatch(acceptDonor({userId: id, status: 'accepted'}));
+    store.dispatch(deleteAllOtherDonors(id));
   };
 
   handleNewDonor = ({donor, requestId}: {donor: Donor; requestId: string}) => {
@@ -166,9 +179,10 @@ class WebSocketSingleton {
         donations: donor.donations,
         name: donor.name,
         bloodGroup: donor.bloodGroup,
-        requestId,
+        reqId: requestId,
         createdBy: donor.createdBy,
         userId: donor.userId,
+        status: 'pending',
       }),
     );
     Toast.show(`Your Request was accepted by ${donor.name}`);
@@ -180,6 +194,7 @@ class WebSocketSingleton {
       userId: store.getState().user.user._id,
     });
     store.dispatch(setSelectedBloodRequest(null));
+
     replace('Home');
   };
 
@@ -189,8 +204,8 @@ class WebSocketSingleton {
 
   handleRemoveRequest = (data: string) => {
     const allRequests = store.getState().bloodRequests.bloodRequest;
-    allRequests.filter(req => req._id !== data);
-    store.dispatch(setBloodRequests(allRequests));
+    const filteredRequests = allRequests.filter(req => req._id !== data);
+    store.dispatch(setBloodRequests(filteredRequests));
   };
 
   handleNewRequest = (data: BloodRequest) => {
@@ -198,9 +213,9 @@ class WebSocketSingleton {
   };
 
   handleRequestComplete = (data: User) => {
-    console.log('complete data', {data});
-
     store.dispatch(setUserData(data));
+    store.dispatch(clearAcceptedRequests());
+
     Toast.show(
       'Your blood request is completed!. You can not donate blood for the next 40 days.',
     );
@@ -213,6 +228,7 @@ class WebSocketSingleton {
       req._id === data._id ? data : req,
     );
     store.dispatch(setBloodRequests(updatedRequests));
+    store.dispatch(setDonor([]));
     Toast.show('🎉 Blood request completed! Thank you for using Arouq.');
   };
 

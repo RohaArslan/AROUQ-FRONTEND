@@ -16,9 +16,14 @@ import webSocketSingleton from '../../../socket';
 import {ActivityIndicator, Button, Card} from 'react-native-paper';
 import {useFocusEffect} from '@react-navigation/core';
 import getTimeLeft from '../../utils/getTimeLeft';
-import {acceptRequest, setDonor} from '../../redux/slice/donorSlice';
+import {
+  acceptRequest,
+  setDonor,
+  setRequest,
+} from '../../redux/slice/donorSlice';
 import DonorRequest from '../../components/DonorRequest';
 import {getDonors} from '../../services/donor/getDonor';
+import {getRecipient} from '../../services/donor/getRecipient';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -69,7 +74,21 @@ const Home = () => {
     }
   };
 
+  const getAllRecipient = async () => {
+    try {
+      const data = await getRecipient();
+      const allIdsWithStatus = data.map(donor => ({
+        userId: donor.userId,
+        status: donor.status,
+      }));
+      dispatch(setRequest(allIdsWithStatus));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
+    getAllRecipient();
     getAllRequests();
     getAllDonors();
   }, []);
@@ -90,7 +109,7 @@ const Home = () => {
 
   const handleConfirmRequest = () => {
     webSocketSingleton.acceptRequest(selectedBloodRequest);
-    dispatch(acceptRequest(user._id));
+    dispatch(acceptRequest({userId: user._id, status: 'pending'}));
   };
 
   const filtered = filterRequests({
@@ -116,20 +135,33 @@ const Home = () => {
     }, []),
   );
 
+  useEffect(() => {
+    const allRejected = acceptedRequestIds.every(
+      request => request.status === 'rejected',
+    );
+
+    if (allRejected) {
+      dispatch(setSelectedBloodRequest(null));
+    }
+  }, [acceptedRequestIds]);
+
   return (
     <View style={styles.homeWrapper}>
-      {pendingDonors?.length ? (
+      {pendingDonors &&
+      pendingDonors.filter(item => item.status === 'pending').length > 0 ? (
         <ScrollView style={{margin: 15}}>
-          {pendingDonors?.map((donor, index) => (
-            <DonorRequest
-              reqId={donor.requestId}
-              id={donor.userId}
-              key={'Donor request' + index}
-              name={donor.name}
-              bloodGroup={donor.bloodGroup}
-              donations={donor.donations}
-            />
-          ))}
+          {pendingDonors
+            ?.filter(item => item.status === 'pending')
+            .map((donor, index) => (
+              <DonorRequest
+                reqId={donor.reqId}
+                id={donor.userId}
+                key={'Donor request' + index}
+                name={donor.name}
+                bloodGroup={donor.bloodGroup}
+                donations={donor.donations}
+              />
+            ))}
         </ScrollView>
       ) : !selectedBloodRequest?.name?.length ? (
         <>
@@ -215,22 +247,35 @@ const Home = () => {
                 </View>
               </View>
               <View style={styles.btnWrapper}>
-                {selectedBloodRequest?.acceptedBy?._id &&
-                !acceptedRequestIds?.includes(user._id) ? (
-                  <Button
-                    onPress={handleCompleteRequest}
-                    style={styles.completeBtn}
-                    buttonColor="#007BFF"
-                    labelStyle={{
-                      padding: 7,
-                      fontWeight: '800',
-                      width: '100%',
-                      color: 'white',
-                    }}>
-                    <Text>Complete Request</Text>
-                  </Button>
-                ) : (
-                  !acceptedRequestIds?.includes(user._id) && (
+                {(() => {
+                  const isPending = acceptedRequestIds.some(
+                    req => req.status === 'pending',
+                  );
+                  const isAccepted = acceptedRequestIds.some(
+                    req => req.status === 'accepted',
+                  );
+                  if (isPending) {
+                    return null;
+                  }
+
+                  if (isAccepted) {
+                    return (
+                      <Button
+                        onPress={handleCompleteRequest}
+                        style={styles.completeBtn}
+                        buttonColor="#007BFF"
+                        labelStyle={{
+                          padding: 7,
+                          fontWeight: '800',
+                          width: '100%',
+                          color: 'white',
+                        }}>
+                        <Text>Complete Request</Text>
+                      </Button>
+                    );
+                  }
+
+                  return (
                     <>
                       <Button
                         onPress={handleCancelRequest}
@@ -257,8 +302,8 @@ const Home = () => {
                         <Text>Confirm Request</Text>
                       </Button>
                     </>
-                  )
-                )}
+                  );
+                })()}
               </View>
             </Card>
           )}

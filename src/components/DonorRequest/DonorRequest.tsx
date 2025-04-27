@@ -5,7 +5,7 @@ import Images from '../../assets/images';
 import styles from './styles';
 import {Button} from 'react-native-paper';
 import {useDispatch} from 'react-redux';
-import {clearDonors, removeDonors} from '../../redux/slice/donorSlice';
+import {clearDonor, removeDonor} from '../../redux/slice/donorSlice';
 import webSocketSingleton from '../../../socket';
 import {useAppSelector} from '../../redux/store';
 
@@ -30,18 +30,23 @@ const DonorRequest = ({
 
   const handleCancelRequest = ({id, reqId}: {id: string; reqId: string}) => {
     console.log({id});
-    dispatch(removeDonors({userId: id, requestId: reqId}));
+    dispatch(removeDonor({userId: id, requestId: reqId}));
     webSocketSingleton.handleCancelDonorRequest(id);
   };
 
-  const handleAcceptDonorRequest = (id: string) => {
+  const handleAcceptDonorRequest = ({
+    id,
+    reqId,
+  }: {
+    id: string;
+    reqId: string;
+  }) => {
     webSocketSingleton.handleAcceptDonorRequest(
       {
         participants: [id, user._id],
       },
       reqId,
     );
-    dispatch(clearDonors());
   };
 
   useEffect(() => {
@@ -119,7 +124,7 @@ const DonorRequest = ({
         </Button>
 
         <Button
-          onPress={() => handleAcceptDonorRequest(id)}
+          onPress={() => handleAcceptDonorRequest({id, reqId})}
           style={styles.confirmButton}
           buttonColor="#9C2A25"
           labelStyle={styles.buttonLabel}>
