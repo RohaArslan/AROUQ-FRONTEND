@@ -95,7 +95,12 @@ const EditBloodRequest = () => {
         <View>
           <Text style={styles.forgotPassText}>Edit Blood Request</Text>
         </View>
-        <View style={{display: 'flex', gap: 50}}>
+        <View>
+          <Text style={styles.editReqText}>
+            Enter the number of pints as per your new requirements
+          </Text>
+        </View>
+        <View style={{display: 'flex', gap: 25}}>
           <View>
             <Controller
               name="numberOfPints"
