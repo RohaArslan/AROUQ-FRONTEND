@@ -207,7 +207,6 @@ const RequestCard = ({
         <View style={styles.buttonContainer}>
           {showChatButton && (
             <TouchableOpacity
-              // disabled={!user?.eligible}
               onPress={() => acceptReq && item && acceptReq(item)}
               style={styles.chatButton}>
               <Text disabled={user?.eligible} style={styles.chatButtonText}>

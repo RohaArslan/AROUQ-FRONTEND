@@ -7,6 +7,7 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {useAppSelector} from '../../redux/store';
 import logout from '../../services/auth/logout';
 import Icon from 'react-native-vector-icons/Feather';
+import webSocketSingleton from '../../../socket';
 
 // Helper function to calculate age from the birth date
 const calculateAge = (dateOfBirth: string) => {
@@ -33,6 +34,7 @@ const ProfileScreen = () => {
   const handleLogout = async () => {
     try {
       await logout();
+      webSocketSingleton.close();
     } catch (error) {
       console.log(error);
     }

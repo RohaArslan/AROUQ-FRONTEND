@@ -16,6 +16,9 @@ import webSocketSingleton from '../../../socket';
 import {ActivityIndicator, Button, Card} from 'react-native-paper';
 import {useFocusEffect} from '@react-navigation/core';
 import getTimeLeft from '../../utils/getTimeLeft';
+import {acceptRequest, setDonor} from '../../redux/slice/donorSlice';
+import DonorRequest from '../../components/DonorRequest';
+import {getDonors} from '../../services/donor/getDonor';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -27,7 +30,9 @@ const Home = () => {
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
   const [loader, setLoader] = useState<boolean>(false);
   const dispatch = useDispatch();
+  const {acceptedRequestIds} = useAppSelector(state => state.donors);
   const {bloodRequest} = useAppSelector(state => state.bloodRequests);
+  const {pendingDonors} = useAppSelector(state => state.donors);
 
   const [filterType, setFilterType] = useState<
     'nearest' | 'farthest' | 'urgent' | 'recent'
@@ -55,8 +60,18 @@ const Home = () => {
     }
   };
 
+  const getAllDonors = async () => {
+    try {
+      const data = await getDonors();
+      dispatch(setDonor(data));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     getAllRequests();
+    getAllDonors();
   }, []);
 
   const acceptReq = (data: BloodRequest) => {
@@ -75,6 +90,7 @@ const Home = () => {
 
   const handleConfirmRequest = () => {
     webSocketSingleton.acceptRequest(selectedBloodRequest);
+    dispatch(acceptRequest(user._id));
   };
 
   const filtered = filterRequests({
@@ -90,11 +106,8 @@ const Home = () => {
   useFocusEffect(
     useCallback(() => {
       if (!selectedBloodRequest) {
-        console.log('no alert');
         setDestination({latitude: 0, longitude: 0});
       } else {
-        console.log('yes alert');
-
         setDestination({
           latitude: selectedBloodRequest?.coordinates?.lat ?? 0,
           longitude: selectedBloodRequest?.coordinates?.lng ?? 0,
@@ -105,11 +118,24 @@ const Home = () => {
 
   return (
     <View style={styles.homeWrapper}>
-      {!selectedBloodRequest?.name?.length ? (
+      {pendingDonors?.length ? (
+        <ScrollView style={{margin: 15}}>
+          {pendingDonors?.map((donor, index) => (
+            <DonorRequest
+              reqId={donor.requestId}
+              id={donor.userId}
+              key={'Donor request' + index}
+              name={donor.name}
+              bloodGroup={donor.bloodGroup}
+              donations={donor.donations}
+            />
+          ))}
+        </ScrollView>
+      ) : !selectedBloodRequest?.name?.length ? (
         <>
           {/* Filter Bar */}
           <View style={styles.filterContainer}>
-            {[ 'recent','nearest', 'farthest', 'urgent'].map(type => (
+            {['recent', 'nearest', 'farthest', 'urgent'].map(type => (
               <TouchableOpacity
                 key={type}
                 onPress={() => setFilterType(type as any)}
@@ -189,7 +215,8 @@ const Home = () => {
                 </View>
               </View>
               <View style={styles.btnWrapper}>
-                {selectedBloodRequest?.acceptedBy?._id ? (
+                {selectedBloodRequest?.acceptedBy?._id &&
+                !acceptedRequestIds?.includes(user._id) ? (
                   <Button
                     onPress={handleCompleteRequest}
                     style={styles.completeBtn}
@@ -203,32 +230,34 @@ const Home = () => {
                     <Text>Complete Request</Text>
                   </Button>
                 ) : (
-                  <>
-                    <Button
-                      onPress={handleCancelRequest}
-                      style={styles.btnStyle}
-                      buttonColor="#9C2A25"
-                      labelStyle={{
-                        padding: 7,
-                        fontWeight: '800',
-                        width: '100%',
-                        color: 'white',
-                      }}>
-                      <Text>Cancel Request</Text>
-                    </Button>
-                    <Button
-                      onPress={handleConfirmRequest}
-                      style={styles.confirmBtn}
-                      buttonColor="#9C2A25"
-                      labelStyle={{
-                        padding: 7,
-                        fontWeight: '800',
-                        width: '100%',
-                        color: 'white',
-                      }}>
-                      <Text>Confirm Request</Text>
-                    </Button>
-                  </>
+                  !acceptedRequestIds?.includes(user._id) && (
+                    <>
+                      <Button
+                        onPress={handleCancelRequest}
+                        style={styles.btnStyle}
+                        buttonColor="#9C2A25"
+                        labelStyle={{
+                          padding: 7,
+                          fontWeight: '800',
+                          width: '100%',
+                          color: 'white',
+                        }}>
+                        <Text>Cancel Request</Text>
+                      </Button>
+                      <Button
+                        onPress={handleConfirmRequest}
+                        style={styles.confirmBtn}
+                        buttonColor="#9C2A25"
+                        labelStyle={{
+                          padding: 7,
+                          fontWeight: '800',
+                          width: '100%',
+                          color: 'white',
+                        }}>
+                        <Text>Confirm Request</Text>
+                      </Button>
+                    </>
+                  )
                 )}
               </View>
             </Card>

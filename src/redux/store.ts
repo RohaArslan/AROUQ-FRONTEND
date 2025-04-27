@@ -9,6 +9,7 @@ import userSlice from './slice/userSlice';
 import chatSlice from './slice/chatSlice';
 import bloodRequestSlice from './slice/requestSlice';
 import selectedBloodRequestSlice from './slice/selectedRequestSlice';
+import donorsSlice from './slice/donorSlice';
 
 // Combine reducers
 const reducers = combineReducers({
@@ -18,6 +19,7 @@ const reducers = combineReducers({
   chat: chatSlice,
   bloodRequests: bloodRequestSlice,
   selectedBloodRequest: selectedBloodRequestSlice,
+  donors: donorsSlice,
 });
 
 // Configuration for redux-persist
@@ -31,6 +33,7 @@ const persistConfig = {
     'chat',
     'bloodRequests',
     'selectedBloodRequest',
+    'donors',
   ],
 };
 

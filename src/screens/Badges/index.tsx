@@ -39,7 +39,6 @@ const BadgesScreen = () => {
         <Image
           source={item.image}
           style={[styles.badgeImage, {opacity: unlocked ? 1 : 0.3}]} // faded if locked
-          resizeMode="contain"
         />
         <Text style={styles.badgeName}>{item.name}</Text>
         <Text style={styles.badgeStatus}>

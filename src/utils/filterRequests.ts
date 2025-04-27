@@ -1,9 +1,22 @@
-import {get} from 'react-native/Libraries/TurboModule/TurboModuleRegistry';
-import {BloodRequest} from '../types/request'; // adjust path
-import {any} from 'zod';
+import Geolocation from '@react-native-community/geolocation';
+import {BloodRequest} from '../types/request';
+import {geocodeLocation} from '../services/location/location';
+import {Linking} from 'react-native';
 
-// Hardcoded user location (you can replace this with dynamic data if needed)
-const userLocation = {lat: 51.5074, lon: -0.1278}; // Example: London coordinates
+let userLocation = {lat: 0, lng: 0};
+
+Geolocation.getCurrentPosition(
+  async info => {
+    await geocodeLocation(info.coords.latitude, info.coords.longitude);
+    userLocation = {lat: info.coords.latitude, lng: info.coords.longitude};
+  },
+  err => {
+    console.log(err.PERMISSION_DENIED);
+    if (err.PERMISSION_DENIED) {
+      Linking.sendIntent('android.settings.LOCATION_SOURCE_SETTINGS');
+    }
+  },
+);
 
 type FilterOptions = {
   requests: BloodRequest[];
@@ -58,7 +71,7 @@ const filterRequests = ({
   filtered = filtered.map(r => {
     const distance = calculateDistance(
       userLocation.lat,
-      userLocation.lon,
+      userLocation.lng,
       r?.coordinates?.lat ?? 0, // assuming r.location has lat and lon properties
       r?.coordinates?.lng ?? 0,
     );
@@ -69,10 +82,10 @@ const filterRequests = ({
   switch (filterBy) {
     case 'nearest':
       filtered = filtered
-              .sort((r: any, b: any) => r.distance - b.distance)
+        .sort((r: any, b: any) => r.distance - b.distance)
         .filter((r: any) => {
           console.log('Distance:', r.distance);
-      
+
           return r.distance < 20;
         });
 
@@ -82,7 +95,7 @@ const filterRequests = ({
         .map(r => {
           const distance = calculateDistance(
             userLocation.lat,
-            userLocation.lon,
+            userLocation.lng,
             r?.coordinates?.lat ?? 0,
             r?.coordinates?.lng ?? 0,
           );
