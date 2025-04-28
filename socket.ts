@@ -13,12 +13,12 @@ import {replace} from './src/navigations/MainNavigator';
 import {
   addDonor,
   Donor,
-  removeRequest,
   acceptRequest,
   acceptDonor,
   clearAcceptedRequests,
   setDonor,
   deleteAllOtherDonors,
+  deleteAllOtherRequest,
 } from './src/redux/slice/donorSlice';
 
 const baseURL = BASE_URL;
@@ -116,7 +116,7 @@ class WebSocketSingleton {
     request: BloodRequest;
   }) => {
     store.dispatch(acceptRequest({userId: id, status: 'accepted'}));
-    store.dispatch(deleteAllOtherDonors(id));
+    store.dispatch(deleteAllOtherRequest(id));
     store.dispatch(setSelectedBloodRequest(request));
     Toast.show('Recipient accepted your request. You can now chat with him');
   };
@@ -125,11 +125,11 @@ class WebSocketSingleton {
     data: {participants: string[]},
     reqId: string,
   ) => {
-    this.socket?.emit('accept-donor-request', {data, id: reqId});
     store.dispatch(
       acceptDonor({userId: data.participants[0], status: 'accepted'}),
     );
     store.dispatch(deleteAllOtherDonors(data.participants[0]));
+    this.socket?.emit('accept-donor-request', {data, id: reqId});
   };
 
   handleReceivedMessage = (data: ReceiveConversation) => {
@@ -160,9 +160,7 @@ class WebSocketSingleton {
   };
 
   handleRequestAccept = ({
-    data,
     conversationId,
-    id,
   }: {
     data: BloodRequest;
     id: string;
@@ -225,7 +223,6 @@ class WebSocketSingleton {
   };
 
   handleOwnerRequestComplete = (data: BloodRequest) => {
-    console.log({data});
     const allRequests = store.getState().bloodRequests.bloodRequest;
     const updatedRequests = allRequests.map(req =>
       req._id === data._id ? data : req,

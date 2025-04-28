@@ -86,8 +86,12 @@ const donorsSlice = createSlice({
       );
 
       if (donorIndex !== -1) {
-        state.pendingDonors[donorIndex].status = status;
+        // Only accept if the current status is 'pending'
+        if (state.pendingDonors[donorIndex].status === 'pending') {
+          state.pendingDonors[donorIndex].status = status;
+        }
       } else {
+        // If the donor isn't in the pendingDonors list, add them to acceptedRequestIds
         state.acceptedRequestIds.push({userId, status});
       }
     },
@@ -105,14 +109,15 @@ const donorsSlice = createSlice({
     },
     deleteAllOtherDonors(state, action: PayloadAction<string>) {
       const userId = action.payload;
-      state.pendingDonors = state.pendingDonors.filter(
-        donor => donor.userId === userId,
-      );
+
+      state.pendingDonors = state.pendingDonors.filter(donor => {
+        return donor.userId === userId || donor.status !== 'rejected';
+      });
     },
     deleteAllOtherRequest(state, action: PayloadAction<string>) {
       const userId = action.payload;
       state.acceptedRequestIds = state.acceptedRequestIds.filter(
-        donor => donor.userId === userId,
+        donor => donor.userId === userId || donor.status !== 'rejected',
       );
     },
   },

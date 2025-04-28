@@ -5,7 +5,7 @@ import Images from '../../assets/images';
 import styles from './styles';
 import {Button} from 'react-native-paper';
 import {useDispatch} from 'react-redux';
-import {clearDonor, removeDonor} from '../../redux/slice/donorSlice';
+import {removeDonor} from '../../redux/slice/donorSlice';
 import webSocketSingleton from '../../../socket';
 import {useAppSelector} from '../../redux/store';
 import {Toast} from 'react-native-toast-notifications';
