@@ -107,6 +107,9 @@ const donorsSlice = createSlice({
     clearAcceptedRequests(state) {
       state.acceptedRequestIds = [];
     },
+    clearDonor(state) {
+      state.pendingDonors = [];
+    },
     deleteAllOtherDonors(state, action: PayloadAction<string>) {
       const userId = action.payload;
 
@@ -135,6 +138,7 @@ export const {
   acceptDonor,
   deleteAllOtherDonors,
   deleteAllOtherRequest,
+  clearDonor,
 } = donorsSlice.actions;
 
 export default donorsSlice.reducer;

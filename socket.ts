@@ -65,6 +65,7 @@ class WebSocketSingleton {
       this.handleCancelRequestConfirmation,
     );
     this.socket.on('request-cancelled', this.handleRequestCancelled);
+    this.socket.on('request-cancelled-pending', this.handleRequestCancelled);
   }
 
   close() {
@@ -257,7 +258,9 @@ class WebSocketSingleton {
 
   handleRequestCancelled = (data: string) => {
     store.dispatch(setSelectedBloodRequest(null));
+    store.dispatch(clearAcceptedRequests());
     Toast.show(data);
+    replace('Home');
   };
 
   handleCancelRequestConfirmation = (data: BloodRequest) => {

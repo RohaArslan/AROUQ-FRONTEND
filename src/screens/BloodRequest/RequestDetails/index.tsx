@@ -12,6 +12,7 @@ import Images from '../../../assets/images';
 import {useDispatch} from 'react-redux';
 import {setSelectedBloodRequest} from '../../../redux/slice/selectedRequestSlice';
 import {replace} from '../../../navigations/MainNavigator';
+import Fonts from '../../../styles/font';
 
 type RequestType = {
   params: {
@@ -28,6 +29,7 @@ const RequestDetails = () => {
   const data = route.params?.data;
   const distance = route.params?.distance;
   const dispatch = useDispatch();
+  const {user} = useAppSelector(state => state.user);
 
   const handleRefer = async () => {
     try {
@@ -141,17 +143,48 @@ const RequestDetails = () => {
           </View>
           <Text>{data.status}</Text>
         </View>
-
-        <View style={style.buttonContainer}>
-          <TouchableOpacity onPress={handleRefer} style={style.referButton}>
-            <Text style={style.referButtonText}>Refer</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={handleGetDirection}
-            style={style.getDirection}>
-            <Text style={style.getDirectionText}>Get Directions</Text>
-          </TouchableOpacity>
-        </View>
+        {data?.acceptedBy?._id && (
+          <View>
+            <Text
+              style={{
+                marginBottom: 10,
+                fontSize: 20,
+                fontFamily: Fonts.poppinsBold,
+              }}>
+              Donor Details
+            </Text>
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <Text>Name</Text>
+              </View>
+              <Text>{data.acceptedBy.name}</Text>
+            </View>
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <Text>Phone Number</Text>
+              </View>
+              <Text>{data.acceptedBy.phoneNumber}</Text>
+            </View>
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <Text>Blood Group</Text>
+              </View>
+              <Text>{data.acceptedBy.bloodGroup}</Text>
+            </View>
+          </View>
+        )}
+        {data.createdBy._id !== user._id && (
+          <View style={style.buttonContainer}>
+            <TouchableOpacity onPress={handleRefer} style={style.referButton}>
+              <Text style={style.referButtonText}>Refer</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={handleGetDirection}
+              style={style.getDirection}>
+              <Text style={style.getDirectionText}>Get Directions</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </View>
   );

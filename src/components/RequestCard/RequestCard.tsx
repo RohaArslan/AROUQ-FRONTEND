@@ -17,6 +17,8 @@ import {User} from '../../types/user';
 import webSocketSingleton from '../../../socket';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {Toast} from 'react-native-toast-notifications';
+import {useDispatch} from 'react-redux';
+import {clearDonor} from '../../redux/slice/donorSlice';
 
 type RequestCardType = {
   item?: BloodRequest;
@@ -51,6 +53,7 @@ const RequestCard = ({
   });
 
   const [distance, setDistance] = useState<number | null>(null);
+  const dispatch = useDispatch();
 
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
   const handleRefer = async () => {
@@ -68,6 +71,7 @@ const RequestCard = ({
   const handleCancelRequest = () => {
     item && webSocketSingleton.handleCancelRequest(item);
     Toast.show('Request Canceled');
+    dispatch(clearDonor());
   };
 
   useEffect(() => {
