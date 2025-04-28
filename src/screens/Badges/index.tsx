@@ -69,7 +69,9 @@ const BadgesScreen = () => {
         />
         <Text style={styles.title}>Your Badges</Text>
       </View>
-
+      <Text style={styles.currentDonations}>
+        Current Donations: {user.donations}
+      </Text>
       <FlatList
         data={badges}
         renderItem={renderBadge}

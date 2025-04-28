@@ -3,13 +3,30 @@ import {View, Text, TextInput, Pressable} from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
+import {StackNavigationProp} from '@react-navigation/stack';
+import feedback from '../../services/feedback/submitFeedback';
+import ErrorToast from '../../components/ErrorToast';
+import {Toast} from 'react-native-toast-notifications';
 
 const ReportAProblem = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<StackNavigationProp<any>>();
   const [selectedCategory, setSelectedCategory] = useState<
     'Technical' | 'Personal' | null
   >(null);
   const [issueDescription, setIssueDescription] = useState('');
+
+  const handleFeedbackSubmit = async () => {
+    try {
+      await feedback({
+        issueCategory: selectedCategory ?? '',
+        feedback: issueDescription,
+      });
+      Toast.show('Your feedback has been submitted');
+      navigation.goBack();
+    } catch (error: any) {
+      ErrorToast(error.message);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -73,9 +90,7 @@ const ReportAProblem = () => {
       />
 
       {/* 🔹 Submit Button */}
-      <Pressable
-        style={styles.submitButton}
-        onPress={() => console.log('Issue Submitted')}>
+      <Pressable style={styles.submitButton} onPress={handleFeedbackSubmit}>
         <Text style={styles.submitButtonText}>Submit Issue</Text>
       </Pressable>
     </View>

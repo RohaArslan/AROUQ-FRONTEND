@@ -126,6 +126,10 @@ class WebSocketSingleton {
     reqId: string,
   ) => {
     this.socket?.emit('accept-donor-request', {data, id: reqId});
+    store.dispatch(
+      acceptDonor({userId: data.participants[0], status: 'accepted'}),
+    );
+    store.dispatch(deleteAllOtherDonors(data.participants[0]));
   };
 
   handleReceivedMessage = (data: ReceiveConversation) => {
@@ -164,12 +168,11 @@ class WebSocketSingleton {
     id: string;
     conversationId: string;
   }) => {
-    Toast.show(`You can now chat with the donor.`);
+    Toast.show(`Request Accepted, You can now chat with the donor.`);
+
     if (conversationId) {
       this.socket?.emit('join-conversation', {conversationId});
     }
-    store.dispatch(acceptDonor({userId: id, status: 'accepted'}));
-    store.dispatch(deleteAllOtherDonors(id));
   };
 
   handleNewDonor = ({donor, requestId}: {donor: Donor; requestId: string}) => {

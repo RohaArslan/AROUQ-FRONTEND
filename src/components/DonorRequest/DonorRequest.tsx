@@ -8,6 +8,7 @@ import {useDispatch} from 'react-redux';
 import {clearDonor, removeDonor} from '../../redux/slice/donorSlice';
 import webSocketSingleton from '../../../socket';
 import {useAppSelector} from '../../redux/store';
+import {Toast} from 'react-native-toast-notifications';
 
 type DonorRequestProp = {
   name: string;
@@ -32,6 +33,7 @@ const DonorRequest = ({
     console.log({id});
     dispatch(removeDonor({userId: id, requestId: reqId}));
     webSocketSingleton.handleCancelDonorRequest(id);
+    Toast.show('You rejected the request');
   };
 
   const handleAcceptDonorRequest = ({

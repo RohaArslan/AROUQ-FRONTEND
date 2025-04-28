@@ -24,6 +24,8 @@ import {
 import DonorRequest from '../../components/DonorRequest';
 import {getDonors} from '../../services/donor/getDonor';
 import {getRecipient} from '../../services/donor/getRecipient';
+import BadgeUnlockModal from '../../components/BadgeUnlock/BadgeUnlock';
+import Images from '../../assets/images';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -36,6 +38,11 @@ const Home = () => {
   const [loader, setLoader] = useState<boolean>(false);
   const dispatch = useDispatch();
   const {acceptedRequestIds} = useAppSelector(state => state.donors);
+  const [unlockedBadge, setUnlockedBadge] = useState<{
+    badgeId: string;
+    badgeImage: any;
+  } | null>(null);
+
   const {bloodRequest} = useAppSelector(state => state.bloodRequests);
   const {pendingDonors} = useAppSelector(state => state.donors);
 
@@ -89,7 +96,6 @@ const Home = () => {
 
   useEffect(() => {
     getAllRecipient();
-    getAllRequests();
     getAllDonors();
   }, []);
 
@@ -110,6 +116,7 @@ const Home = () => {
   const handleConfirmRequest = () => {
     webSocketSingleton.acceptRequest(selectedBloodRequest);
     dispatch(acceptRequest({userId: user._id, status: 'pending'}));
+    Toast.show('Your request has been sent to the recipient');
   };
 
   const filtered = filterRequests({
@@ -124,6 +131,8 @@ const Home = () => {
 
   useFocusEffect(
     useCallback(() => {
+      getAllRequests();
+
       if (!selectedBloodRequest) {
         setDestination({latitude: 0, longitude: 0});
       } else {
@@ -145,8 +154,35 @@ const Home = () => {
     }
   }, [acceptedRequestIds]);
 
+  useEffect(() => {
+    if (user.donations === 5) {
+      setUnlockedBadge({
+        badgeId: 'heroic',
+        badgeImage: Images.heroic,
+      });
+    } else if (user.donations === 10) {
+      setUnlockedBadge({
+        badgeId: 'guardian',
+        badgeImage: Images.guardian,
+      });
+    } else if (user.donations > 10) {
+      setUnlockedBadge({
+        badgeId: 'legend',
+        badgeImage: Images.legend,
+      });
+    }
+  }, [user.donations]);
+
   return (
     <View style={styles.homeWrapper}>
+      {unlockedBadge && (
+        <BadgeUnlockModal
+          badgeId={unlockedBadge.badgeId}
+          badgeImage={unlockedBadge.badgeImage}
+          visible={true}
+          onClose={() => setUnlockedBadge(null)}
+        />
+      )}
       {pendingDonors &&
       pendingDonors.filter(item => item.status === 'pending').length > 0 ? (
         <ScrollView style={{margin: 15}}>
