@@ -10,6 +10,16 @@ import {setSelectedBloodRequest} from './src/redux/slice/selectedRequestSlice';
 import {User} from './src/types/user';
 import {setUserData} from './src/redux/slice/userSlice';
 import {replace} from './src/navigations/MainNavigator';
+import {
+  addDonor,
+  Donor,
+  acceptRequest,
+  acceptDonor,
+  clearAcceptedRequests,
+  setDonor,
+  deleteAllOtherDonors,
+  deleteAllOtherRequest,
+} from './src/redux/slice/donorSlice';
 
 const baseURL = BASE_URL;
 
@@ -40,8 +50,14 @@ class WebSocketSingleton {
     this.socket.on('receive-message', this.handleReceivedMessage);
     this.socket.on('request', this.handleNewRequest);
     this.socket.on('request-accepted', this.handleRequestAccept);
+    this.socket.on('new-donor', this.handleNewDonor);
     this.socket.on('request-completed', this.handleRequestComplete);
     this.socket.on('request-completed-owner', this.handleOwnerRequestComplete);
+    this.socket.on('request-donor-accepted', this.handleRequestDonorAccepted);
+    this.socket.on(
+      'donor-request-cancelled',
+      this.handleReceiveDonorRequestCanceled,
+    );
     this.socket.on('eligibility-updated', this.handleEligibilityUpdated);
     this.socket.on('remove-accepted-request', this.handleRemoveRequest);
     this.socket.on(
@@ -49,10 +65,7 @@ class WebSocketSingleton {
       this.handleCancelRequestConfirmation,
     );
     this.socket.on('request-cancelled', this.handleRequestCancelled);
-    this.socket.on(
-      'request-accepted-confirmation',
-      this.handleRequestAcceptedConfirmation,
-    );
+    this.socket.on('request-cancelled-pending', this.handleRequestCancelled);
   }
 
   close() {
@@ -87,30 +100,40 @@ class WebSocketSingleton {
       data,
       userId: store.getState().user.user._id,
     });
-    console.log(data, data.createdBy, store.getState().user.user._id);
-    this.handleCreateConversation({
-      participants: [data.createdBy as any, store.getState().user.user._id],
-    });
   }
 
-  handleRequestAcceptedConfirmation = ({
+  handleReceiveDonorRequestCanceled = (id: string) => {
+    store.dispatch(acceptRequest({userId: id, status: 'rejected'}));
+    store.dispatch(setSelectedBloodRequest(null));
+    replace('Home');
+    Toast.show('Your Request was cancelled by recipient');
+  };
+
+  handleRequestDonorAccepted = ({
+    id,
     request,
-    conversationId,
   }: {
+    id: string;
     request: BloodRequest;
-    conversationId: string;
   }) => {
+    store.dispatch(acceptRequest({userId: id, status: 'accepted'}));
+    store.dispatch(deleteAllOtherRequest(id));
     store.dispatch(setSelectedBloodRequest(request));
-    Toast.show(
-      'Request successfully accepted! You can now chat with the recipient.😊',
+    Toast.show('Recipient accepted your request. You can now chat with him');
+  };
+
+  handleAcceptDonorRequest = (
+    data: {participants: string[]},
+    reqId: string,
+  ) => {
+    store.dispatch(
+      acceptDonor({userId: data.participants[0], status: 'accepted'}),
     );
-    if (conversationId) {
-      this.socket?.emit('join-conversation', {conversationId});
-    }
+    store.dispatch(deleteAllOtherDonors(data.participants[0]));
+    this.socket?.emit('accept-donor-request', {data, id: reqId});
   };
 
   handleReceivedMessage = (data: ReceiveConversation) => {
-    console.log('hello', {data});
     if (data.conversation._id === store.getState().chat.conversation?._id) {
       store.dispatch(setMessage(data.message));
     }
@@ -137,8 +160,34 @@ class WebSocketSingleton {
     upadtedConvo && store.dispatch(setAllChats(upadtedConvo));
   };
 
-  handleRequestAccept = (data: BloodRequest) => {
-    Toast.show(`Your Request was accepted by ${data.acceptedBy.name}`);
+  handleRequestAccept = ({
+    conversationId,
+  }: {
+    data: BloodRequest;
+    id: string;
+    conversationId: string;
+  }) => {
+    Toast.show(`Request Accepted, You can now chat with the donor.`);
+
+    if (conversationId) {
+      this.socket?.emit('join-conversation', {conversationId});
+    }
+  };
+
+  handleNewDonor = ({donor, requestId}: {donor: Donor; requestId: string}) => {
+    store.dispatch(
+      addDonor({
+        _id: donor._id,
+        donations: donor.donations,
+        name: donor.name,
+        bloodGroup: donor.bloodGroup,
+        reqId: requestId,
+        createdBy: donor.createdBy,
+        userId: donor.userId,
+        status: 'pending',
+      }),
+    );
+    Toast.show(`Your Request was accepted by ${donor.name}`);
   };
 
   handleCompleteRequest = (data: BloodRequest) => {
@@ -147,13 +196,18 @@ class WebSocketSingleton {
       userId: store.getState().user.user._id,
     });
     store.dispatch(setSelectedBloodRequest(null));
+
     replace('Home');
+  };
+
+  handleCancelDonorRequest = (id: string) => {
+    this.socket?.emit('cancel-donor-request', id);
   };
 
   handleRemoveRequest = (data: string) => {
     const allRequests = store.getState().bloodRequests.bloodRequest;
-    allRequests.filter(req => req._id !== data);
-    store.dispatch(setBloodRequests(allRequests));
+    const filteredRequests = allRequests.filter(req => req._id !== data);
+    store.dispatch(setBloodRequests(filteredRequests));
   };
 
   handleNewRequest = (data: BloodRequest) => {
@@ -161,21 +215,21 @@ class WebSocketSingleton {
   };
 
   handleRequestComplete = (data: User) => {
-    console.log('complete data', {data});
-
     store.dispatch(setUserData(data));
+    store.dispatch(clearAcceptedRequests());
+
     Toast.show(
       'Your blood request is completed!. You can not donate blood for the next 40 days.',
     );
   };
 
   handleOwnerRequestComplete = (data: BloodRequest) => {
-    console.log({data});
     const allRequests = store.getState().bloodRequests.bloodRequest;
     const updatedRequests = allRequests.map(req =>
       req._id === data._id ? data : req,
     );
     store.dispatch(setBloodRequests(updatedRequests));
+    store.dispatch(setDonor([]));
     Toast.show('🎉 Blood request completed! Thank you for using Arouq.');
   };
 
@@ -204,7 +258,9 @@ class WebSocketSingleton {
 
   handleRequestCancelled = (data: string) => {
     store.dispatch(setSelectedBloodRequest(null));
+    store.dispatch(clearAcceptedRequests());
     Toast.show(data);
+    replace('Home');
   };
 
   handleCancelRequestConfirmation = (data: BloodRequest) => {

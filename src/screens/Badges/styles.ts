@@ -1,14 +1,16 @@
 import {StyleSheet} from 'react-native';
+import Fonts from '../../styles/font';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
     backgroundColor: '#fff',
+    textAlign: 'center',
   },
   title: {
     fontSize: 24,
-    fontWeight: 'bold',
+    fontFamily: Fonts.poppinsBold,
     textAlign: 'center',
     flex: 1,
   },
@@ -26,6 +28,12 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#28a745',
   },
+  currentDonations: {
+    fontSize: 14,
+    fontFamily: Fonts.poppinsSemiBold,
+    textAlign: 'center',
+    flex: 1,
+  },
   badgeName: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -40,5 +48,6 @@ export const styles = StyleSheet.create({
     width: 70,
     height: 80,
     marginBottom: 12,
+    objectFit: 'contain',
   },
 });

@@ -8,6 +8,9 @@ const Images = {
   backArrow: require('./back-arrow.png'),
   backArrowLight: require('./back-arrow-light.png'),
   bloodDrop: require('./bloodDrop.png'),
+  heroic: require('./heroic.png'),
+  guardian: require('./guardian.png'),
+  legend: require('./legend.png'),
 };
 
 export default Images;

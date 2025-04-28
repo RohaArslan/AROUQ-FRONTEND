@@ -31,8 +31,6 @@ const formSchema = z.object({
 const ResetPasswordScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
 
-  const [loading, setLoading] = useState<boolean>();
-
   const [resendOtp, setResendOtp] = useState<boolean>(false);
   const [timer, setTimer] = useState(0);
 
@@ -55,7 +53,6 @@ const ResetPasswordScreen = () => {
   const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
 
   const handleVerifyOtp = async (values: z.infer<typeof formSchema>) => {
-    setLoading(true);
     try {
       const data = {email, otp: values.otp};
       await VerifyOtp(data);
@@ -71,8 +68,6 @@ const ResetPasswordScreen = () => {
       }
     } catch (err: any) {
       ErrorToast(err.message);
-    } finally {
-      setLoading(false);
     }
   };
   const handleResetOtp = async () => {

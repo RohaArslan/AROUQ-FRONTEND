@@ -17,6 +17,7 @@ import {setUserData} from '../../../redux/slice/userSlice';
 import {Toast} from 'react-native-toast-notifications';
 import ErrorToast from '../../../components/ErrorToast';
 import webSocketSingleton from '../../../../socket';
+import SendOtp from '../../../services/auth/sendOtp';
 
 const formSchema = z.object({
   phoneNumber: z
@@ -49,6 +50,7 @@ const SignInScreen = () => {
     try {
       const resp = await login(values);
       if (!resp.user.verified) {
+        await SendOtp(resp.user.email);
         navigation.replace('ResetPasswordScreen', {
           email: resp.user.email,
           signup: true,
