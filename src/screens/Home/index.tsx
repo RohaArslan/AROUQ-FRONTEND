@@ -172,7 +172,6 @@ const Home = () => {
       });
     }
   }, [user.donations]);
-
   return (
     <View style={styles.homeWrapper}>
       {unlockedBadge && (
