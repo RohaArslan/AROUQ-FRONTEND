@@ -11,70 +11,7 @@ import {useNavigation} from '@react-navigation/native';
 import styles from '../BloodBankList/BloodBankStyles';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {StackNavigationProp} from '@react-navigation/stack';
-
-const bloodBanks = [
-  {
-    id: '1',
-    name: 'Shaukat Khanum Blood Bank',
-    location: '7A Block R-3, Johar Town, Lahore',
-    website:
-      'https://shaukatkhanum.org.pk/join-us/blood-donors-club/donate-blood/',
-    latitude: 31.4697,
-    longitude: 74.2728,
-    rating: 4.8,
-    logo: require('../../../assets/logos/shaukat_khanum.png'),
-  },
-  {
-    id: '2',
-    name: 'Mayo Hospital Blood Bank',
-    location: 'Anarkali, Lahore',
-    website: 'https://ibts.punjab.gov.pk/blood_banks',
-    latitude: 31.5712,
-    longitude: 74.3152,
-    rating: 4.6,
-    logo: require('../../../assets/logos/mayo_hospital.png'),
-  },
-  {
-    id: '3',
-    name: 'Fatmid Foundation Blood Bank',
-    location: '2-B Khayaban-e-Firdousi, Lahore',
-    website: 'https://fatmid.org/',
-    latitude: 31.4724,
-    longitude: 74.2591,
-    rating: 4.5,
-    logo: require('../../../assets/logos/fatmid_foundation.png'),
-  },
-  {
-    id: '4',
-    name: 'Al Khidmat Blood Bank',
-    location: 'Khayaban-e-Jinnah, Lahore',
-    website: 'https://alkhidmat.org/blood-bank/',
-    latitude: 31.4543,
-    longitude: 74.2618,
-    rating: 4.7,
-    logo: require('../../../assets/logos/al_khidmat.png'),
-  },
-  {
-    id: '5',
-    name: 'Pakistan Red Crescent Blood Bank',
-    location: 'Ravi Rd, Shahdara, Lahore',
-    website: 'https://www.prcs.org.pk/',
-    latitude: 31.5925,
-    longitude: 74.309,
-    rating: 4.4,
-    logo: require('../../../assets/logos/red_crescent.png'),
-  },
-  {
-    id: '6',
-    name: 'Indus Hospital Blood Center',
-    location: 'Lahore Township, Lahore',
-    website: 'https://indushospital.org.pk/',
-    latitude: 31.459,
-    longitude: 74.2524,
-    rating: 4.6,
-    logo: require('../../../assets/logos/indus_hospital.png'),
-  },
-];
+import { bloodBanks } from '../../../mockData/bloodBanks';
 
 const BloodBankScreen = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -91,7 +28,11 @@ const BloodBankScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
+        <View style={styles.homeWrapper}>
+          <View style={styles.homeHeader}>
+            <Text style={styles.companyName}>Blood Banks</Text>
+          </View>
+    {/* <View style={styles.container}> */}
       {/* Search Bar (Fixed at the top) */}
       <View
         style={{
@@ -139,7 +80,8 @@ const BloodBankScreen = () => {
           )}
         />
       </View>
-    </View>
+    {/* </View> */}
+     </View>
   );
 };
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Text, View} from 'react-native';
 import CommonStyles from '../../../assets/CommonStyles';
 import {useAppSelector} from '../../../redux/store';
@@ -34,7 +34,7 @@ const SignInScreen = () => {
   const style = createStyle(isDarkMode ? darkTheme : lightTheme);
   const navigation = useNavigation<StackNavigationProp<any>>();
   const dispatch = useDispatch();
-
+  const [showPassword, setShowPassword] = useState(false);
   const {
     control,
     handleSubmit,
@@ -126,7 +126,7 @@ const SignInScreen = () => {
 
                 <TextInput
                   textColor={isDarkMode ? '#fff' : '#000'}
-                  secureTextEntry
+                  // secureTextEntry
                   outlineColor="transparent"
                   outlineStyle={{borderRadius: 10}}
                   style={{
@@ -140,6 +140,15 @@ const SignInScreen = () => {
                   mode="outlined"
                   keyboardType="default"
                   autoCapitalize="none"
+                  secureTextEntry={!showPassword}
+                  right={
+                    <TextInput.Icon
+                      icon={showPassword ? 'eye-off-outline' : 'eye'}
+                      onPress={() => setShowPassword(!showPassword)}
+                      size={25}
+                      color={isDarkMode ? '#fff' : '#000'}
+                    />
+                  }
                   error={!!errors.password}
                 />
               </>

@@ -37,7 +37,7 @@ const ResetPasswordScreen = () => {
   const route = useRoute<RouteProp<VerificationType>>();
   const email = route.params?.email;
   const signup = route.params?.signup;
-
+const [showPassword, setShowPassword] = useState(false);
   const navigation = useNavigation<StackNavigationProp<any>>();
 
   const {

@@ -24,9 +24,21 @@ const BloodBankDetails = () => {
     );
   }
 
+  // const openInMaps = () => {
+  //   const url = `https://www.google.com/maps/search/?api=1&query=${bank.latitude},${bank.longitude}`;
+  //   Linking.openURL(url);
+  // };
   const openInMaps = () => {
-    const url = `https://www.google.com/maps/search/?api=1&query=${bank.latitude},${bank.longitude}`;
-    Linking.openURL(url);
+    
+    const searchQuery = encodeURIComponent(
+      `${bank.name}, ${bank.location.split(', ').pop()}`,
+    );
+
+    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${searchQuery}`;
+
+    Linking.openURL(googleMapsUrl).catch(() => {
+
+    });
   };
 
   const openWebsite = () => {
