@@ -1,41 +1,55 @@
 import {StyleSheet} from 'react-native';
 import {CustomTheme} from '../../types/theme';
+import { black } from 'react-native-paper/lib/typescript/styles/themes/v2/colors';
 
 export const createStyle = (theme: CustomTheme) =>
   StyleSheet.create({
     card: {
-      backgroundColor: '#fdeaea',
-      borderRadius: 12,
+      backgroundColor: '#FFF5F5',
+      borderRadius: 15,
       padding: 15,
       margin: 10,
       shadowColor: '#000',
       shadowOpacity: 0.1,
       shadowRadius: 5,
-      elevation: 3,
+      elevation: 5,
     },
     header: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      padding:5,
     },
     bloodType: {
-      backgroundColor: '#a8261c',
-      padding: 5,
-      borderRadius: 99,
+      backgroundColor: '#9C2A25',
+      padding: 15,
+      borderRadius:99,
       minWidth: 40,
       alignItems: 'center',
+      
     },
+
+    iconTextRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      flex: 1,
+    },
+    
     bloodText: {
       color: '#fff',
       fontWeight: 'bold',
+      fontSize: 20,
     },
     hospitalText: {
       marginLeft: 5,
+    
       fontSize: 14,
-      width: 150,
+      color:'black',
+      maxWidth: '75%', // 3/4 of card width
     },
+    
     pints: {
-      fontSize: 16,
+      fontSize: 20,
       fontWeight: 'bold',
       marginHorizontal: 10,
     },
@@ -43,6 +57,7 @@ export const createStyle = (theme: CustomTheme) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       width: 'auto',
+      
     },
     row: {
       flexDirection: 'row',
@@ -56,11 +71,11 @@ export const createStyle = (theme: CustomTheme) =>
       fontSize: 14,
     },
     date: {
-      fontSize: 12,
+      fontSize: 14,
       color: 'gray',
     },
     distance: {
-      fontSize: 12,
+      fontSize: 14,
       color: 'gray',
     },
     severityContainer: {
@@ -73,8 +88,8 @@ export const createStyle = (theme: CustomTheme) =>
       fontSize: 14,
     },
     severityBadge: {
-      backgroundColor: '#a8261c',
-      paddingHorizontal: 10,
+      backgroundColor: '#FEC321',
+      paddingHorizontal: 40,
       paddingVertical: 2,
       borderRadius: 5,
     },
@@ -86,23 +101,32 @@ export const createStyle = (theme: CustomTheme) =>
     },
     buttonContainer: {
       flexDirection: 'row',
-      marginTop: 10,
+      marginTop: 20,
+    
+      
     },
     chatButton: {
       flex: 1,
       padding: 10,
-      borderRadius: 5,
+      borderRadius: 15,
       backgroundColor: '#fff',
       borderWidth: 1,
-      borderColor: '#a8261c',
+      borderColor: '#9C2A25',
       alignItems: 'center',
-      marginRight: 5,
+      marginRight: 20,
     },
     chatButtonText: {
       color: '#a8261c',
       fontWeight: 'bold',
     },
     referButton: {
+      flex: 1,
+      padding: 10,
+      borderRadius: 15,
+      backgroundColor: '#a8261c',
+      alignItems: 'center',
+    },
+    cancelButton: {
       flex: 1,
       padding: 10,
       borderRadius: 5,
@@ -131,10 +155,5 @@ export const createStyle = (theme: CustomTheme) =>
       color: '#fff',
       fontWeight: 'bold',
     },
-    cancelButton: {
-      color: '#fff',
-      fontWeight: 'bold',
-      flexDirection: 'row',
-      width: 5,
-    },
+
   });

@@ -19,6 +19,8 @@ import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {Toast} from 'react-native-toast-notifications';
 import {useDispatch} from 'react-redux';
 import {clearDonor} from '../../redux/slice/donorSlice';
+import Ionicons from 'react-native-vector-icons/Ionicons'; // add this at the top
+
 
 type RequestCardType = {
   item?: BloodRequest;
@@ -154,20 +156,24 @@ const RequestCard = ({
         </View>
 
         {/* Time & Date */}
-        <View style={styles.row}>
-          {/* <Ionicons name="time-outline" size={18} color="black" /> */}
-          <Text style={styles.text}>{getTimeLeft(dateTime)}</Text>
-          <Text style={styles.date}>
-            {' '}
-            {moment(dateTime).format('MMM D, YYYY - h:mm A')}
-          </Text>
-        </View>
+        
+<View style={styles.row}>
+  <View style={styles.iconTextRow}>
+    <Ionicons name="time-outline" size={16} color="gray" />
+    <Text style={styles.text}>{getTimeLeft(dateTime)}</Text>
+  </View>
+  <Text style={styles.date}>{moment(dateTime).format('MMM D, YYYY - h:mm A')}</Text>
+</View>
 
-        {/* Location */}
-        <View style={styles.row}>
-          <Text style={styles.hospitalText}>{hospitalName}</Text>
-          <Text style={styles.distance}>{distance?.toFixed(2)} km</Text>
-        </View>
+<View style={styles.row}>
+  <View style={styles.iconTextRow}>
+    <Ionicons name="location-outline" size={16} color="gray" />
+    <Text numberOfLines={1} ellipsizeMode="tail" style={styles.hospitalText}>
+      {hospitalName}
+    </Text>
+  </View>
+  <Text style={styles.distance}>{distance?.toFixed(2)} km</Text>
+</View>
 
         {/* Severity Level */}
         <View style={styles.severityContainer}>
@@ -194,7 +200,7 @@ const RequestCard = ({
         reqStatus === 'canceled' ? (
         <View style={styles.buttonContainer}>
           <TouchableOpacity
-            style={styles.referButton}
+            style={styles.cancelButton}
             onPress={handleCancelRequest}>
             <Text style={styles.referButtonText}>Cancel Request</Text>
           </TouchableOpacity>

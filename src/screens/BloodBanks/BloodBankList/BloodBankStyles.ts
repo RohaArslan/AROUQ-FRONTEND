@@ -1,6 +1,8 @@
 import {StyleSheet} from 'react-native';
 
 const styles = StyleSheet.create({
+
+
   container: {
     flex: 1,
     padding: 10,
@@ -13,16 +15,20 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   homeWrapper: {
-    margin: 15,
     display: 'flex',
     flex: 1,
+    backgroundColor:'white',
+    padding: 10,
   },
   homeHeader: {
-    marginBottom: 20,
+    paddingLeft:15,
+    paddingRight:15,
+    paddingTop:10,
+    paddingBottom: 20,
   },
 
   companyName: {
-    fontSize: 24,
+    fontSize: 30,
     fontWeight: 'bold',
     //color: theme.text,
   },
@@ -35,7 +41,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#fff',
     marginTop: 20,
-
     marginBottom: 20,
   },
   searchIcon: {
@@ -50,17 +55,17 @@ const styles = StyleSheet.create({
   },
 
   bloodBankItem: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFF5F5',
     borderRadius: 10,
     padding: 16,
     marginBottom: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000',
+    shadowColor: 'grey',
     shadowOpacity: 0.1,
     shadowOffset: {width: 0, height: 2},
-    shadowRadius: 4,
-    elevation: 3,
+    shadowRadius: 2,
+    elevation: 2,
   },
   bloodBankInfo: {
     flexDirection: 'row',
