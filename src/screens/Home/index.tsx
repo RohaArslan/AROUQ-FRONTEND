@@ -26,6 +26,8 @@ import {getDonors} from '../../services/donor/getDonor';
 import {getRecipient} from '../../services/donor/getRecipient';
 import BadgeUnlockModal from '../../components/BadgeUnlock/BadgeUnlock';
 import Images from '../../assets/images';
+import {getNotifications} from '../../services/notification/getNotifications';
+import {setNotifications} from '../../redux/slice/notificationSlice';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -94,9 +96,15 @@ const Home = () => {
     }
   };
 
+  const getAllNotifications = async () => {
+    const notification = await getNotifications();
+    dispatch(setNotifications(notification));
+  };
+
   useEffect(() => {
     getAllRecipient();
     getAllDonors();
+    getAllNotifications();
   }, []);
 
   const acceptReq = (data: BloodRequest) => {

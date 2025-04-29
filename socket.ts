@@ -20,6 +20,8 @@ import {
   deleteAllOtherDonors,
   deleteAllOtherRequest,
 } from './src/redux/slice/donorSlice';
+import {Notification} from './src/types/notification';
+import {addNotification} from './src/redux/slice/notificationSlice';
 
 const baseURL = BASE_URL;
 
@@ -51,6 +53,7 @@ class WebSocketSingleton {
     this.socket.on('request', this.handleNewRequest);
     this.socket.on('request-accepted', this.handleRequestAccept);
     this.socket.on('new-donor', this.handleNewDonor);
+    this.socket.on('notification', this.handleNewNotification);
     this.socket.on('request-completed', this.handleRequestComplete);
     this.socket.on('request-completed-owner', this.handleOwnerRequestComplete);
     this.socket.on('request-donor-accepted', this.handleRequestDonorAccepted);
@@ -158,6 +161,11 @@ class WebSocketSingleton {
       );
 
     upadtedConvo && store.dispatch(setAllChats(upadtedConvo));
+  };
+
+  handleNewNotification = (data: Notification) => {
+    store.dispatch(addNotification(data));
+    console.log('new notification');
   };
 
   handleRequestAccept = ({
