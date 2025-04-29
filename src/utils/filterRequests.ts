@@ -43,6 +43,31 @@ const calculateDistance = (
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c; // Distance in kilometers
 };
+const isCompatibleBloodType = (
+  donorType: string,
+  recipientType: string,
+): boolean => {
+  // Split into ABO and Rh components (e.g., "A+" -> "A" and "+")
+  const donorABO = donorType.slice(0, -1);
+  const donorRh = donorType.slice(-1);
+
+  const recipientABO = recipientType.slice(0, -1);
+  const recipientRh = recipientType.slice(-1);
+
+  // ABO Compatibility Rules
+  const isABOCompatible =
+    donorABO === 'O' || // O can donate to anyone (A, B, AB, O)
+    (donorABO === 'A' && (recipientABO === 'A' || recipientABO === 'AB')) ||
+    (donorABO === 'B' && (recipientABO === 'B' || recipientABO === 'AB')) ||
+    (donorABO === 'AB' && recipientABO === 'AB'); // AB can only donate to AB
+
+  // Rh Compatibility Rules
+  const isRhCompatible =
+    donorRh === '-' || // Rh- can donate to Rh+ and Rh-
+    (donorRh === '+' && recipientRh === '+'); // Rh+ can only donate to Rh+
+
+  return isABOCompatible && isRhCompatible;
+};
 
 const filterRequests = ({
   requests,
@@ -53,17 +78,17 @@ const filterRequests = ({
   let filtered = requests.filter(r => {
     if (!r.createdBy) return false;
 
-    // If selectedBloodGroup is set, use that
+    // If selectedBloodGroup is set, use that for manual filtering
     if (selectedBloodGroup) {
       return r.bloodGroup === selectedBloodGroup;
     }
 
-    // Otherwise, fallback to user's blood group
+    // Otherwise, filter by blood type compatibility
     if (userBloodGroup) {
-      return r.bloodGroup === userBloodGroup;
+      return isCompatibleBloodType(userBloodGroup, r.bloodGroup);
     }
 
-    // If neither is set, show all
+    // If neither is set, show all (fallback)
     return true;
   });
 

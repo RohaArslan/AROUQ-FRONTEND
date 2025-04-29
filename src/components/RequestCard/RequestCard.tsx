@@ -127,7 +127,7 @@ const RequestCard = ({
               <Text style={styles.bloodText}>{bloodGroup}</Text>
             </View>
             <Text style={styles.pints}>{numberOfPints} Pints</Text>
-            {reqStatus?.length && (
+            {/* {/* {reqStatus?.length && (
               <Icons
                 onPress={() =>
                   navigate.navigate('EditRequestScreen', {
@@ -137,8 +137,8 @@ const RequestCard = ({
                 }
                 name="circle-edit-outline"
                 size={20}
-              />
-            )}
+              /> 
+            )} */}
           </View>
           <View style={styles.drops}>
             {[...Array(numberOfPints)].map((_, index) => (
@@ -185,7 +185,7 @@ const RequestCard = ({
         </View>
       </TouchableOpacity>
 
-      {reqStatus && getTimeLeft(item?.dateTime ?? '') === 'Expired' ? (
+      {/* {reqStatus && getTimeLeft(item?.dateTime ?? '') === 'Expired' ? (
         <TouchableOpacity disabled={true} style={styles.expiredButton}>
           <Text style={styles.expiredButtonText}>Request Expired</Text>
         </TouchableOpacity>
@@ -205,8 +205,42 @@ const RequestCard = ({
         </TouchableOpacity>
       ) : (
         <></>
+      )} */}
+      {reqStatus && getTimeLeft(item?.dateTime ?? '') === 'Expired' ? (
+        <TouchableOpacity disabled={true} style={styles.expiredButton}>
+          <Text style={styles.expiredButtonText}>Request Expired</Text>
+        </TouchableOpacity>
+      ) : reqStatus === 'accepted' ||
+        reqStatus === 'pending' ||
+        reqStatus === 'canceled' ? (
+        <View style={styles.cancelButtonContainer}>
+          <TouchableOpacity
+            style={styles.cancelButton}
+            onPress={handleCancelRequest}>
+            <Text style={styles.referButtonText}>
+              {reqStatus === 'canceled' ? 'Canceled' : 'Cancel Request'}
+            </Text>
+          </TouchableOpacity>
+          {reqStatus === 'pending' && (
+            <TouchableOpacity
+              style={styles.editIconContainer}
+              onPress={() =>
+                navigate.navigate('EditRequestScreen', {
+                  _id: item?._id,
+                  numberOfPints: item?.amount,
+                })
+              }>
+              <Icons name="circle-edit-outline" size={23} color="#a8261c" />
+            </TouchableOpacity>
+          )}
+        </View>
+      ) : reqStatus === 'completed' ? (
+        <TouchableOpacity disabled={true} style={styles.completeButton}>
+          <Text style={styles.referButtonText}>Request Completed</Text>
+        </TouchableOpacity>
+      ) : (
+        <></>
       )}
-
       {!reqStatus && (
         <View style={styles.buttonContainer}>
           {showChatButton && (

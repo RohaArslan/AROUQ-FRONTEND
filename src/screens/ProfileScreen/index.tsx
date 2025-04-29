@@ -79,7 +79,7 @@ const ProfileScreen = () => {
         {renderOption('charity', 'Donations History', 'DonationHistoryScreen')}
         {renderOption('onepassword', 'Change Password', 'ChangePasswordScreen')}
         {renderOption('onepassword', 'Badges', 'Badges', 'award')}
-        {renderOption('file-document-outline', 'Terms & Conditions')}
+        {renderOption('file-document-outline', 'Terms & Conditions','TermsAndCondition')}
         {renderOption(
           'alert-circle-outline',
           'Report a Problem',
