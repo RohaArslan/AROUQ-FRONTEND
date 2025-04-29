@@ -55,16 +55,17 @@ export const createStyle = (theme: CustomTheme) =>
     icon: {
       width: 30,
       height: 30,
-      borderRadius: 15,
+      borderRadius: 999,
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 10,
+      backgroundColor: '#9C2A25',
     },
     iconText: {
       fontSize: 16,
       fontWeight: 'bold',
       textAlign: 'center',
-      color: 'white',
+      color: '#fff',
     },
     urgentIcon: {
       backgroundColor: '#9C2A25',
