@@ -1,34 +1,43 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback} from 'react';
 import {View, Text, FlatList, TouchableOpacity} from 'react-native';
 import {createStyle} from './styles';
 import {useAppSelector} from '../../redux/store';
 import {darkTheme, lightTheme} from '../../theme/theme';
 
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {useNavigation} from '@react-navigation/native';
-import {notificationData} from '../../mockData/notification';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useDispatch} from 'react-redux';
+import {
+  markAllAsRead,
+  setNotifications,
+} from '../../redux/slice/notificationSlice';
+import {getMarkAsReadNotifications} from '../../services/notification/getNotifications';
 
 const NotificationsScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const style = createStyle(isDarkMode ? darkTheme : lightTheme);
+  const {notifications} = useAppSelector(state => state.notifications);
+
   const navigation = useNavigation();
+  const dispatch = useDispatch();
 
-  const [notifications, setNotifications] = useState(notificationData);
+  const getAllMarkAsReadNotification = async () => {
+    const readNotification = await getMarkAsReadNotifications();
 
-  // Mark notifications as read when the screen is opened
-  useEffect(() => {
-    setNotifications(prevNotifications =>
-      prevNotifications.map(notification => ({...notification, unread: false})),
-    );
-  }, []);
+    dispatch(setNotifications(readNotification));
+  };
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(markAllAsRead());
+      getAllMarkAsReadNotification();
+    }, []),
+  );
 
   // Render message with blood type in bold
-  const renderMessage = (message: string, isUnread: boolean) => {
+  const renderMessage = (message: string) => {
     return message.split(' ').map((word, index) =>
       word.match(/(A\+|A-|B\+|B-|O\+|O-|AB\+|AB-)/) ? (
-        <Text
-          key={index}
-          style={isUnread ? style.bloodBoldUnread : style.bloodBold}>
+        <Text key={index} style={style.bloodBold}>
           {word}{' '}
         </Text>
       ) : (
@@ -36,8 +45,6 @@ const NotificationsScreen = () => {
       ),
     );
   };
-
-  const unreadCount = notifications.filter(n => n.unread).length;
 
   return (
     <View style={style.container}>
@@ -51,36 +58,18 @@ const NotificationsScreen = () => {
       {/* Header */}
       <Text style={style.header}>Notifications</Text>
 
-      {/* Dynamic Unread Notifications Counter */}
-      {unreadCount > 0 && (
-        <Text style={style.unreadCounter}>
-          <Text style={style.unreadCountNumber}>{unreadCount}</Text> NEW
-          NOTIFICATIONS
-        </Text>
-      )}
-
       {/* Notifications List */}
       <View style={{flex: 1}}>
         <FlatList
           data={notifications}
-          keyExtractor={item => item.id}
+          keyExtractor={item => item._id}
           renderItem={({item}) => (
-            <View
-              style={[
-                style.notificationItem,
-                item.unread && style.unreadBackground,
-              ]}>
-              <View
-                style={[
-                  style.icon,
-                  item.type === 'urgent' ? style.urgentIcon : style.infoIcon,
-                ]}>
-                <Text style={style.iconText}>
-                  {item.type === 'urgent' ? '!' : 'i'}
-                </Text>
+            <View style={[style.notificationItem]}>
+              <View style={[style.icon]}>
+                <Text style={style.iconText}>{'!'}</Text>
               </View>
               <Text style={style.notificationText}>
-                {renderMessage(item.message, item.unread)}
+                {renderMessage(item.message)}
               </Text>
             </View>
           )}

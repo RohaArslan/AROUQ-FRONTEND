@@ -133,6 +133,26 @@ export const createStyle = (theme: CustomTheme) =>
       backgroundColor: '#a8261c',
       alignItems: 'center',
     },
+    cancelButtonContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginTop: 10,
+    },
+    cancelButton: {
+      width: '91%', // Reduced width
+      padding: 10,
+      borderRadius: 5,
+      backgroundColor: '#a8261c',
+      alignItems: 'center',
+    },
+    editIconContainer: {
+      marginLeft: 5,
+      backgroundColor: '#fdeaea',
+      padding: 8,
+      borderRadius: 5,
+  
+    },
     completeButton: {
       flex: 1,
       padding: 10,
@@ -155,5 +175,4 @@ export const createStyle = (theme: CustomTheme) =>
       color: '#fff',
       fontWeight: 'bold',
     },
-
   });

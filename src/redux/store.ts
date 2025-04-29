@@ -11,6 +11,7 @@ import bloodRequestSlice from './slice/requestSlice';
 import selectedBloodRequestSlice from './slice/selectedRequestSlice';
 import donorsSlice from './slice/donorSlice';
 import badgeCelebrationSlice from './slice/badgeSlice';
+import notificationSlice from './slice/notificationSlice';
 
 // Combine reducers
 const reducers = combineReducers({
@@ -22,6 +23,7 @@ const reducers = combineReducers({
   selectedBloodRequest: selectedBloodRequestSlice,
   donors: donorsSlice,
   badgeCelebration: badgeCelebrationSlice,
+  notifications: notificationSlice,
 });
 
 // Configuration for redux-persist
@@ -37,6 +39,7 @@ const persistConfig = {
     'selectedBloodRequest',
     'donors',
     'badgeCelebration',
+    'notifications',
   ],
 };
 

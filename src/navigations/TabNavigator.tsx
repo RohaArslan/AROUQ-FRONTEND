@@ -2,10 +2,9 @@ import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Home from '../screens/Home';
-import {View, TouchableOpacity, StyleSheet} from 'react-native';
+import {View, TouchableOpacity, StyleSheet, Pressable} from 'react-native';
 import {TouchableOpacityProps} from 'react-native';
 import ProfileScreen from '../screens/ProfileScreen';
-import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Icon from 'react-native-vector-icons/Feather';
 
 import {useAppSelector} from '../redux/store';
@@ -22,6 +21,7 @@ const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const navigation = useNavigation<StackNavigationProp<any>>();
+  const {unreadCount} = useAppSelector(state => state.notifications);
 
   return (
     <Tab.Navigator
@@ -59,12 +59,17 @@ const TabNavigator = () => {
                   color={'#000'}
                   size={25}
                 />
-                <Icon
-                  onPress={() => navigation.navigate('NotificationScreen')} // ✅ Ensure this matches MainNavigator
-                  name="bell" // Bell icon for notifications
-                  color={'#000'}
-                  size={25}
-                />
+                <Pressable
+                  onPress={() => navigation.navigate('NotificationScreen')}>
+                  <Icon name="bell" color={'#000'} size={25} />
+                  {unreadCount > 0 && (
+                    <View style={styles.badgeContainer}>
+                      <Text style={styles.badgeText}>
+                        {unreadCount > 9 ? '9+' : unreadCount}
+                      </Text>
+                    </View>
+                  )}
+                </Pressable>
               </View>
             </View>
           ),
@@ -201,6 +206,25 @@ const styles = StyleSheet.create({
   },
   notificationIcon: {
     marginLeft: 10, // Adjust spacing if needed
+  },
+  badgeContainer: {
+    position: 'absolute',
+    right: -5,
+    top: -5,
+    backgroundColor: 'red',
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+    minWidth: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+  },
+
+  badgeText: {
+    color: 'white',
+    fontSize: 10,
+    fontWeight: 'bold',
   },
 });
 export default TabNavigator;
