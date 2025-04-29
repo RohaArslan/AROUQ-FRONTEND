@@ -36,7 +36,12 @@ const TabNavigator = () => {
           // borderTopLeftRadius: 20,
           // borderTopRightRadius: 20,
           backgroundColor: 'white',
-          elevation: 5,
+          elevation: 15, // Android shadow
+          borderTopWidth: 0, // Optional cleaner look
+          shadowColor: '#000', // iOS shadow
+          shadowOffset: {width: 0, height: -5},
+          shadowOpacity: 100,
+          shadowRadius: 10,
         },
         tabBarShowLabel: false,
       }}>
@@ -162,10 +167,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   innerCircle: {
-    width: 65,
-    height: 65,
+    width: 75,
+    height: 75,
     backgroundColor: '#8B0000', // Dark Red color for the middle button
-    borderRadius: 35,
+    borderRadius: 45,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -193,6 +198,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 15,
     paddingTop: 10,
+    backgroundColor:'white',
   },
   iconContainer: {
     flexDirection: 'row',

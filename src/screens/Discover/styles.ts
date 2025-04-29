@@ -4,48 +4,49 @@ import {CustomTheme} from '../../types/theme';
 export const createStyle = (theme: CustomTheme) =>
   StyleSheet.create({
     homeWrapper: {
-      margin: 15,
       display: 'flex',
       flex: 1,
+      backgroundColor:'white',
+
     },
 
     homeHeader: {
-      marginBottom: 20,
+    
+      paddingLeft:15,
+      paddingRight:15,
+      paddingTop:10,
+      
     },
 
     companyName: {
-      fontSize: 24,
+      fontSize: 30,
       fontWeight: 'bold',
       //color: theme.text,
     },
 
     filterContainer: {
       flexDirection: 'row',
-      flexWrap: 'wrap',
       justifyContent: 'space-between',
       alignItems: 'center',
+      paddingLeft:3,
+      paddingRight:5,
+      marginTop: 25,
       marginBottom: 10,
     },
 
     filterButton: {
       paddingVertical: 6,
-      paddingHorizontal: 11,
+      paddingHorizontal: 17,
       borderRadius: 20,
       borderWidth: 1,
-      borderColor: '#FFFFFF',
+      borderColor: '#D1D1D1',
       backgroundColor: '#fff',
-      margin: 3,
+      marginHorizontal: 5,
     },
 
     selectedFilterButton: {
       borderColor: '#9b1c1c',
-      // backgroundColor: '#fff5f5',
-      paddingVertical: 6,
-      paddingHorizontal: 11,
-      borderRadius: 20,
-      borderWidth: 1,
-      backgroundColor: '#fff',
-      margin: 3,
+      backgroundColor: '#fff5f5',
     },
 
     filterText: {
@@ -53,12 +54,7 @@ export const createStyle = (theme: CustomTheme) =>
       fontWeight: '500',
       fontSize: 14,
     },
-
-    selectedFilterText: {
-      color: '#9b1c1c',
-      fontWeight: '700',
-    },
-
+    
     pickerWrapper: {
       borderWidth: 1,
       borderColor: '#D1D1D1',
@@ -66,14 +62,7 @@ export const createStyle = (theme: CustomTheme) =>
       overflow: 'hidden',
       marginBottom: 15,
     },
-    // filterIconButton: {
-    //   padding: 6,
-    //   marginRight: 5,
-    //   borderRadius: 0,
-    //   backgroundColor: '#fff5f5',
-    //   borderWidth: 1,
-    //   borderColor: '#9b1c1c',
-    // },
+  
 
     modalOverlay: {
       flex: 1,

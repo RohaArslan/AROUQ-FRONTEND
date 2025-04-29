@@ -7,38 +7,49 @@ const styles = (theme: CustomTheme) =>
     header: {
       display: 'flex',
       justifyContent: 'space-between',
+      alignItems: 'center', 
       borderBottomColor: '#000',
-      borderBottomWidth: 1,
+      borderBottomWidth: 0.5,
       flexDirection: 'row',
-      alignItems: 'center',
       paddingHorizontal: 15,
       paddingTop: 25,
-      paddingBottom: 20,
+      paddingBottom: 10,
     },
     headerText: {
-      fontFamily: Fonts.poppinsBold,
-      fontSize: 20,
+      fontFamily: Fonts.poppinsSemiBold,
+      fontSize: 30,
+      textAlign: 'center', 
     },
+
     reqDetailWrapper: {
-      marginTop: 25,
+      marginTop: 40,
       display: 'flex',
       alignItems: 'center',
     },
     bloodGroupWrapper: {
-      backgroundColor: '#9C2A25',
-      padding: 15,
-
-      borderRadius: 999,
+      width: 100,
+      height: 100,
+      backgroundColor: '#8B0000', // Dark Red color for the middle button
+      borderRadius: 99,
+      justifyContent: 'center',
+      alignItems: 'center',
+      shadowColor: '#000',
+      shadowOffset: {width: 0, height: 4},
+      shadowOpacity: 0.3,
+      shadowRadius: 4,
+      elevation: 8,
     },
+
     bloodGroup: {
       color: '#fff',
-      fontSize: 24,
+      fontSize: 34,
       fontFamily: Fonts.poppinsSemiBold,
+      textAlign: 'center',
     },
     timeLeft: {
       marginTop: 8,
       fontFamily: Fonts.poppinsBold,
-      fontSize: 14,
+      fontSize: 20,
     },
     reqInfoWrapper: {
       marginBottom: 20,
@@ -63,7 +74,9 @@ const styles = (theme: CustomTheme) =>
     },
     hospitalName: {
       width: 150,
+      textAlign: 'right',
     },
+    
     bloodIcon: {
       display: 'flex',
       flexDirection: 'row',
@@ -82,7 +95,7 @@ const styles = (theme: CustomTheme) =>
     },
     getDirection: {
       padding: 10,
-      borderRadius: 5,
+      borderRadius: 25,
       backgroundColor: '#fff',
       borderWidth: 1,
       borderColor: '#000',
@@ -96,7 +109,7 @@ const styles = (theme: CustomTheme) =>
     },
     referButton: {
       padding: 10,
-      borderRadius: 5,
+      borderRadius: 25,
       backgroundColor: '#44BB62',
       alignItems: 'center',
     },
@@ -104,6 +117,22 @@ const styles = (theme: CustomTheme) =>
       color: '#fff',
       fontWeight: 'bold',
     },
+    infoGroupWrapper: {
+      padding: 15,
+      backgroundColor: 'white',
+      borderRadius: 10,
+      marginBottom: 20,
+      shadowColor: 'black',
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.1,
+      shadowRadius: 3.84,
+      elevation: 5, // Android shadow
+    },
+    
+    
   });
 
 export default styles;

@@ -52,6 +52,7 @@ const RequestDetails = () => {
     <View>
       <View style={style.header}>
         <View></View>
+        <Text style={style.headerText}>  </Text>
         <Text style={style.headerText}>Request Details</Text>
         <MaterialCommunityIcons
           onPress={() => navigation.goBack()}
@@ -65,86 +66,76 @@ const RequestDetails = () => {
           <Text style={style.bloodGroup}>{data.bloodGroup}</Text>
         </View>
         <Text style={style.timeLeft}>{getTimeLeft(data.dateTime)}</Text>
-        <Text>{distance} Km away</Text>
+        <Text>{distance} km Away</Text>
       </View>
+
       <View style={style.pageFormat}>
-        <View style={style.reqInfoWrapper}>
-          <View style={style.infoWrapper}>
-            <View style={style.iconWrapper}>
-              <MaterialCommunityIcons
-                name="timelapse"
-                color={'#000'}
-                size={20}
-              />
+        {/* Grouped wrapper starts here */}
+        <View style={style.infoGroupWrapper}>
+          <View style={style.reqInfoWrapper}>
+            <View style={style.infoWrapper}>
+              <View style={style.iconWrapper}>
+                <MaterialCommunityIcons name="timelapse" color={'#000'} size={20} />
+              </View>
+              <Text>Time</Text>
             </View>
-            <Text>Time</Text>
+            <Text>{moment(data.dateTime).format('MMM D, YYYY - h:mm A')}</Text>
           </View>
-          <Text>{moment(data.dateTime).format('MMM D, YYYY - h:mm A')}</Text>
-        </View>
-        <View style={style.reqInfoWrapper}>
-          <View style={style.infoWrapper}>
-            <View style={style.iconWrapper}>
-              <MaterialCommunityIcons
-                name="compass-outline"
-                color={'#000'}
-                size={20}
-              />
+
+          <View style={style.reqInfoWrapper}>
+            <View style={style.infoWrapper}>
+              <View style={style.iconWrapper}>
+                <MaterialCommunityIcons name="compass-outline" color={'#000'} size={20} />
+              </View>
+              <Text>Location</Text>
             </View>
-            <Text>Location</Text>
+            <Text style={style.hospitalName}>{data.hospitalName}</Text>
           </View>
-          <Text style={style.hospitalName}>{data.hospitalName}</Text>
-        </View>
-        <View style={style.reqInfoWrapper}>
-          <View style={style.infoWrapper}>
-            <View style={style.iconWrapper}>
-              <MaterialCommunityIcons
-                name="blood-bag"
-                color={'#000'}
-                size={20}
-              />
+
+          <View style={style.reqInfoWrapper}>
+            <View style={style.infoWrapper}>
+              <View style={style.iconWrapper}>
+                <MaterialCommunityIcons name="blood-bag" color={'#000'} size={20} />
+              </View>
+              <Text>Units</Text>
             </View>
-            <Text>Units</Text>
-          </View>
-          <View style={style.bloodIcon}>
-            {[...Array(data.amount)].map((_, index) => (
-              <Image
-                key={index + 'bloodIcon'}
-                width={5}
-                height={5}
-                source={Images.bloodDrop}
-                style={{objectFit: 'cover'}}
-              />
-            ))}
-          </View>
-        </View>
-        <View style={style.reqInfoWrapper}>
-          <View style={style.infoWrapper}>
-            <View style={style.iconWrapper}>
-              <MaterialCommunityIcons
-                name="account-outline"
-                color={'#000'}
-                size={20}
-              />
+            <View style={style.bloodIcon}>
+              {[...Array(data.amount)].map((_, index) => (
+                <Image
+                  key={index + 'bloodIcon'}
+                  width={5}
+                  height={5}
+                  source={Images.bloodDrop}
+                  style={{objectFit: 'cover'}}
+                />
+              ))}
             </View>
-            <Text>Patient Name</Text>
           </View>
-          <Text>{data.name}</Text>
-        </View>
-        <View style={style.reqInfoWrapper}>
-          <View style={style.infoWrapper}>
-            <View style={style.iconWrapper}>
-              <MaterialCommunityIcons
-                name="medical-bag"
-                color={'#000'}
-                size={20}
-              />
+
+          <View style={style.reqInfoWrapper}>
+            <View style={style.infoWrapper}>
+              <View style={style.iconWrapper}>
+                <MaterialCommunityIcons name="account-outline" color={'#000'} size={20} />
+              </View>
+              <Text>Patient Name</Text>
             </View>
-            <Text>Condition</Text>
+            <Text>{data.name}</Text>
           </View>
-          <Text>{data.status}</Text>
+
+          <View style={style.reqInfoWrapper}>
+            <View style={style.infoWrapper}>
+              <View style={style.iconWrapper}>
+                <MaterialCommunityIcons name="medical-bag" color={'#000'} size={20} />
+              </View>
+              <Text>Condition</Text>
+            </View>
+            <Text>{data.status}</Text>
+          </View>
         </View>
+        {/* Grouped wrapper ends here */}
+
         {data?.acceptedBy?._id && (
-          <View>
+          <>
             <Text
               style={{
                 marginBottom: 10,
@@ -171,16 +162,15 @@ const RequestDetails = () => {
               </View>
               <Text>{data.acceptedBy.bloodGroup}</Text>
             </View>
-          </View>
+          </>
         )}
+
         {data.createdBy._id !== user._id && (
           <View style={style.buttonContainer}>
             <TouchableOpacity onPress={handleRefer} style={style.referButton}>
               <Text style={style.referButtonText}>Refer</Text>
             </TouchableOpacity>
-            <TouchableOpacity
-              onPress={handleGetDirection}
-              style={style.getDirection}>
+            <TouchableOpacity onPress={handleGetDirection} style={style.getDirection}>
               <Text style={style.getDirectionText}>Get Directions</Text>
             </TouchableOpacity>
           </View>

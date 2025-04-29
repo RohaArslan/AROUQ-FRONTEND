@@ -45,17 +45,10 @@ const Discover = () => {
       <View style={styles.homeHeader}>
         <Text style={styles.companyName}>Discover</Text>
       </View>
-
+  
       {/* Filter Bar */}
       <View style={styles.filterContainer}>
-        {/* Filter Icon Button for Blood Group */}
-        <TouchableOpacity
-          onPress={() => setDropdownVisible(true)}
-          style={styles.filterContainer}>
-          <Icon name="filter" size={22} color="#9b1c1c" />
-        </TouchableOpacity>
-
-        {/* Pill Filters */}
+        {/* Pill Filters (now appear first) */}
         {filterTypes.map(type => (
           <TouchableOpacity
             key={type}
@@ -73,8 +66,16 @@ const Discover = () => {
             </Text>
           </TouchableOpacity>
         ))}
-      </View>
+  
+        {/* Filter Icon Button for Blood Group (now appears after the pills) */}
+        <TouchableOpacity
+          onPress={() => setDropdownVisible(true)}
+          style={styles.filterIconButton}>
+          <Icon name="filter" size={28} color="#9b1c1c" />
+        </TouchableOpacity>
 
+      </View>
+  
       {/* Blood Group Dropdown */}
       <Modal
         visible={isDropdownVisible}
@@ -105,7 +106,7 @@ const Discover = () => {
           </View>
         </Pressable>
       </Modal>
-
+  
       {/* Requests */}
       <ScrollView style={{height: '100%'}}>
         {filteredRequests
@@ -133,6 +134,7 @@ const Discover = () => {
       </ScrollView>
     </View>
   );
+  
 };
 
 export default Discover;
