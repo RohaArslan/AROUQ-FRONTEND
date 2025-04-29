@@ -18,7 +18,6 @@ type DonorRequestProp = {
   reqId: string;
 };
 
-
 const DonorRequest = ({
   id,
   name,
@@ -26,11 +25,13 @@ const DonorRequest = ({
   donations,
   reqId,
 }: DonorRequestProp) => {
-// const request = useAppSelector(state =>state.bloodRequests);
-
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const dispatch = useDispatch();
   const {user} = useAppSelector(state => state.user);
+  const {bloodRequest} = useAppSelector(state => state.bloodRequests);
+  const currentReq = bloodRequest.find(req => req._id === reqId);
+
+  bloodRequest.forEach(request => console.log(request._id));
 
   const handleCancelRequest = ({id, reqId}: {id: string; reqId: string}) => {
     console.log({id});
@@ -61,6 +62,7 @@ const DonorRequest = ({
       useNativeDriver: true,
     }).start();
   }, []);
+
   return (
     <Animated.View
       style={{
@@ -76,7 +78,6 @@ const DonorRequest = ({
         opacity: fadeAnim,
       }}>
       <View style={styles.donorRequestHeader}>
-
         <View style={styles.donorInfo}>
           <Text style={styles.donorInfoTitle}>Donor Information</Text>
 
