@@ -36,7 +36,7 @@ const NewPasswordScreen = () => {
   const route = useRoute<RouteProp<VerificationType>>();
 
   const email = route.params?.email;
-
+  const [showPassword, setShowPassword] = useState(false);
   const navigation = useNavigation<StackNavigationProp<any>>();
 
   const {
@@ -103,8 +103,17 @@ const NewPasswordScreen = () => {
                 onChangeText={onChange}
                 mode="outlined"
                 keyboardType="default"
-                secureTextEntry
+                // secureTextEntry
                 autoCapitalize="none"
+                secureTextEntry={!showPassword}
+                right={
+                  <TextInput.Icon
+                    icon={showPassword ? 'eye-off-outline' : 'eye'}
+                    onPress={() => setShowPassword(!showPassword)}
+                    size={25}
+                    color={isDarkMode ? '#fff' : '#000'}
+                  />
+                }
                 error={!!errors.password}
               />
             )}
@@ -135,7 +144,15 @@ const NewPasswordScreen = () => {
                 mode="outlined"
                 keyboardType="default"
                 autoCapitalize="none"
-                secureTextEntry
+                secureTextEntry={!showPassword}
+                right={
+                  <TextInput.Icon
+                    icon={showPassword ? 'eye-off-outline' : 'eye'}
+                    onPress={() => setShowPassword(!showPassword)}
+                    size={25}
+                    color={isDarkMode ? '#fff' : '#000'}
+                  />
+                }
                 error={!!errors.resetPassword}
               />
             )}

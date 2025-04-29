@@ -25,7 +25,10 @@ import Fonts from '../../../styles/font';
 import register from '../../../services/auth/register';
 import ErrorToast from '../../../components/ErrorToast';
 import {Toast} from 'react-native-toast-notifications';
-
+import {
+  verifyMinimumAge,
+  normalizeBirthDate,
+} from '../../../utils/ageVerification';
 const formSchema = z.object({
   phoneNumber: z
     .string()
@@ -43,7 +46,7 @@ const formSchema = z.object({
 const SignUpScreen = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
   const navigation = useNavigation<StackNavigationProp<any>>();
-
+  const [showPassword, setShowPassword] = useState(false);
   const [value, setValue] = useState<string | null>(null);
   const [items, setItems] = useState([
     {label: 'A+', value: 'A+'},
@@ -84,6 +87,11 @@ const SignUpScreen = () => {
     }
     if (!date) {
       ErrorToast('Please enter your date of birth');
+      return;
+    }
+
+    const normalizeDate = normalizeBirthDate(date);
+    if (!verifyMinimumAge(normalizeDate)) {
       return;
     }
     const signUpData = {
@@ -226,11 +234,20 @@ const SignUpScreen = () => {
                     placeholderTextColor={'#A9A9A9'}
                     placeholder="Password"
                     value={value}
-                    secureTextEntry
+                    // secureTextEntry
                     onChangeText={onChange}
                     mode="outlined"
                     keyboardType="default"
                     autoCapitalize="none"
+                    secureTextEntry={!showPassword}
+                    right={
+                      <TextInput.Icon
+                        icon={showPassword ? 'eye-off-outline' : 'eye'}
+                        onPress={() => setShowPassword(!showPassword)}
+                        size={25}
+                        color={isDarkMode ? '#fff' : '#000'}
+                      />
+                    }
                     error={!!errors.password}
                   />
                 </>
@@ -266,8 +283,16 @@ const SignUpScreen = () => {
                     onChangeText={onChange}
                     mode="outlined"
                     keyboardType="default"
-                    secureTextEntry
                     autoCapitalize="none"
+                    secureTextEntry={!showPassword}
+                    right={
+                      <TextInput.Icon
+                        icon={showPassword ? 'eye-off-outline' : 'eye'}
+                        onPress={() => setShowPassword(!showPassword)}
+                        size={25}
+                        color={isDarkMode ? '#fff' : '#000'}
+                      />
+                    }
                     error={!!errors.confirmPassword}
                   />
                 </>
@@ -380,7 +405,7 @@ const SignUpScreen = () => {
             date={new Date()}
             onConfirm={(selectedDate: Date) => {
               setDOB(false);
-              setDate(selectedDate);
+              setDate(normalizeBirthDate(selectedDate));
             }}
             onCancel={() => {
               setDOB(false);

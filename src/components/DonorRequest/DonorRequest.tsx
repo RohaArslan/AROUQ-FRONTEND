@@ -18,6 +18,7 @@ type DonorRequestProp = {
   reqId: string;
 };
 
+
 const DonorRequest = ({
   id,
   name,
@@ -25,6 +26,8 @@ const DonorRequest = ({
   donations,
   reqId,
 }: DonorRequestProp) => {
+// const request = useAppSelector(state =>state.bloodRequests);
+
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const dispatch = useDispatch();
   const {user} = useAppSelector(state => state.user);
@@ -73,6 +76,7 @@ const DonorRequest = ({
         opacity: fadeAnim,
       }}>
       <View style={styles.donorRequestHeader}>
+
         <View style={styles.donorInfo}>
           <Text style={styles.donorInfoTitle}>Donor Information</Text>
 

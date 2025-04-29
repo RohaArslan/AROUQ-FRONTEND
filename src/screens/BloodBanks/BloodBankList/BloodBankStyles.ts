@@ -12,6 +12,20 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     color: '#333',
   },
+  homeWrapper: {
+    margin: 15,
+    display: 'flex',
+    flex: 1,
+  },
+  homeHeader: {
+    marginBottom: 20,
+  },
+
+  companyName: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    //color: theme.text,
+  },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -31,7 +45,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     fontSize: 16,
-    
+
     // color: isDarkMode ? '#fff' : '#000',
   },
 

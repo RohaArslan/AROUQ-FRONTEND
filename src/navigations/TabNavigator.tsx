@@ -124,9 +124,10 @@ const TabNavigator = () => {
         }}
       />
       <Tab.Screen
-        name="Blood Banks Nearby"
+        name="Blood Banks"
         component={BloodBankScreen}
         options={{
+          header: () => <></>,
           tabBarIcon: ({color, size}) => (
             <MaterialCommunityIcons
               name="home-city-outline"
@@ -140,6 +141,7 @@ const TabNavigator = () => {
         name="Profile"
         component={ProfileScreen}
         options={{
+          header: () => <></>,
           tabBarIcon: ({color, size}) => (
             <Icon name="user" color={color} size={30} />
           ),
