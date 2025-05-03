@@ -21,6 +21,8 @@ const ProfileEditScreen = () => {
   const {user} = useAppSelector(state => state.user);
 
   const [name, setName] = useState<string>(user.name || '');
+  const [height, setHeight] = useState<number>(user.height);
+  const [weight, setWeight] = useState<number>(user.weight);
   const [diseases, setDiseases] = useState<ValueType[]>(
     user.bloodDisease || [],
   );
@@ -30,6 +32,8 @@ const ProfileEditScreen = () => {
       const updatedData = {
         name,
         bloodDisease: diseases,
+        height,
+        weight,
       };
 
       const resp = await editProfile(updatedData);
@@ -70,6 +74,32 @@ const ProfileEditScreen = () => {
                 onChangeText={setName}
                 placeholder="Enter your name"
                 placeholderTextColor="#888"
+              />
+            </View>
+          </View>
+          <View style={styles.field}>
+            <Text style={styles.label}>Height</Text>
+            <View style={styles.valueContainer}>
+              <TextInput
+                style={styles.value}
+                value={height.toString() || ''}
+                onChangeText={text => setHeight(Number(text))}
+                placeholder="Enter your height (cm)"
+                placeholderTextColor="#888"
+                keyboardType="number-pad"
+              />
+            </View>
+          </View>
+          <View style={styles.field}>
+            <Text style={styles.label}>Weight</Text>
+            <View style={styles.valueContainer}>
+              <TextInput
+                style={styles.value}
+                value={weight.toString() || ''}
+                onChangeText={text => setWeight(Number(text))}
+                placeholder="Enter your weight"
+                placeholderTextColor="#888"
+                keyboardType="number-pad"
               />
             </View>
           </View>

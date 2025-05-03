@@ -1,6 +1,5 @@
 import {StyleSheet} from 'react-native';
 import {CustomTheme} from '../../types/theme';
-import { black } from 'react-native-paper/lib/typescript/styles/themes/v2/colors';
 
 export const createStyle = (theme: CustomTheme) =>
   StyleSheet.create({
@@ -18,15 +17,14 @@ export const createStyle = (theme: CustomTheme) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      padding:5,
+      padding: 5,
     },
     bloodType: {
       backgroundColor: '#9C2A25',
       padding: 15,
-      borderRadius:99,
+      borderRadius: 99,
       minWidth: 40,
       alignItems: 'center',
-      
     },
 
     iconTextRow: {
@@ -34,7 +32,7 @@ export const createStyle = (theme: CustomTheme) =>
       alignItems: 'center',
       flex: 1,
     },
-    
+
     bloodText: {
       color: '#fff',
       fontWeight: 'bold',
@@ -42,12 +40,12 @@ export const createStyle = (theme: CustomTheme) =>
     },
     hospitalText: {
       marginLeft: 5,
-    
+
       fontSize: 14,
-      color:'black',
+      color: 'black',
       maxWidth: '75%', // 3/4 of card width
     },
-    
+
     pints: {
       fontSize: 20,
       fontWeight: 'bold',
@@ -57,7 +55,6 @@ export const createStyle = (theme: CustomTheme) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       width: 'auto',
-      
     },
     row: {
       flexDirection: 'row',
@@ -102,8 +99,6 @@ export const createStyle = (theme: CustomTheme) =>
     buttonContainer: {
       flexDirection: 'row',
       marginTop: 20,
-    
-      
     },
     chatButton: {
       flex: 1,
@@ -126,13 +121,7 @@ export const createStyle = (theme: CustomTheme) =>
       backgroundColor: '#a8261c',
       alignItems: 'center',
     },
-    cancelButton: {
-      flex: 1,
-      padding: 10,
-      borderRadius: 5,
-      backgroundColor: '#a8261c',
-      alignItems: 'center',
-    },
+
     cancelButtonContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -151,7 +140,6 @@ export const createStyle = (theme: CustomTheme) =>
       backgroundColor: '#fdeaea',
       padding: 8,
       borderRadius: 5,
-  
     },
     completeButton: {
       flex: 1,

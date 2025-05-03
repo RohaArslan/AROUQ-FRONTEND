@@ -26,8 +26,9 @@ import {getDonors} from '../../services/donor/getDonor';
 import {getRecipient} from '../../services/donor/getRecipient';
 import BadgeUnlockModal from '../../components/BadgeUnlock/BadgeUnlock';
 import Images from '../../assets/images';
-import {getNotifications} from '../../services/notification/getNotifications';
 import {setNotifications} from '../../redux/slice/notificationSlice';
+import {getMarkAsReadNotifications} from '../../services/notification/getNotifications';
+import DistanceModal from '../../components/DistanceOption/DistanceOption';
 
 const Home = () => {
   const isDarkMode = useAppSelector(state => state.theme.isDarkMode);
@@ -40,6 +41,10 @@ const Home = () => {
   const [loader, setLoader] = useState<boolean>(false);
   const dispatch = useDispatch();
   const {acceptedRequestIds} = useAppSelector(state => state.donors);
+
+  const [showDistanceModal, setShowDistanceModal] = useState(false);
+  const [selectedDistance, setSelectedDistance] = useState<number>(20);
+
   const [unlockedBadge, setUnlockedBadge] = useState<{
     badgeId: string;
     badgeImage: any;
@@ -61,6 +66,16 @@ const Home = () => {
     latitude: 0,
     longitude: 0,
   });
+
+  const handleFilterPress = (
+    type: 'nearest' | 'farthest' | 'urgent' | 'recent',
+  ) => {
+    if (type === 'nearest') {
+      setShowDistanceModal(true);
+    } else {
+      setFilterType(type);
+    }
+  };
 
   const getAllRequests = async () => {
     try {
@@ -97,7 +112,7 @@ const Home = () => {
   };
 
   const getAllNotifications = async () => {
-    const notification = await getNotifications();
+    const notification = await getMarkAsReadNotifications();
     dispatch(setNotifications(notification));
   };
 
@@ -131,6 +146,7 @@ const Home = () => {
     requests: bloodRequest,
     userBloodGroup: user.bloodGroup,
     filterBy: filterType,
+    nearestValue: selectedDistance,
   });
 
   const handleCompleteRequest = () => {
@@ -190,6 +206,17 @@ const Home = () => {
           onClose={() => setUnlockedBadge(null)}
         />
       )}
+      <DistanceModal
+        visible={showDistanceModal}
+        onClose={() => setShowDistanceModal(false)}
+        selectedDistance={selectedDistance}
+        onSelect={distance => {
+          setSelectedDistance(distance);
+          setFilterType('nearest');
+          setShowDistanceModal(false);
+        }}
+      />
+
       {pendingDonors &&
       pendingDonors.filter(item => item.status === 'pending').length > 0 ? (
         <ScrollView style={{margin: 15}}>
@@ -210,10 +237,10 @@ const Home = () => {
         <>
           {/* Filter Bar */}
           <View style={styles.filterContainer}>
-            {['recent', 'nearest', 'farthest', 'urgent'].map(type => (
+            {['recent', 'nearest', 'farthest', 'urgent'].map((type: any) => (
               <TouchableOpacity
                 key={type}
-                onPress={() => setFilterType(type as any)}
+                onPress={() => handleFilterPress(type)}
                 style={[
                   styles.filterButton,
                   filterType === type && styles.selectedFilterButton,

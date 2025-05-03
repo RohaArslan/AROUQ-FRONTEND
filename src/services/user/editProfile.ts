@@ -13,6 +13,8 @@ interface EditResponse {
 const editProfile = async (data: {
   name: string;
   bloodDisease: ValueType[];
+  height: number;
+  weight: number;
 }): Promise<EditResponse> => {
   try {
     console.log(store.getState().user.user);

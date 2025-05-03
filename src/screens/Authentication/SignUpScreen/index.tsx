@@ -41,6 +41,21 @@ const formSchema = z.object({
     .min(8, 'Password must be at least 8 characters long'),
   name: z.string().min(1, 'Name is required'),
   email: z.string().email('Please enter a valid email address'),
+  height: z
+    .number({
+      required_error: 'Height is required',
+      invalid_type_error: 'Height must be a number',
+    })
+    .min(50, 'Height must be at least 50 cm')
+    .max(300, 'Height must be at most 300 cm'),
+
+  weight: z
+    .number({
+      required_error: 'Weight is required',
+      invalid_type_error: 'Weight must be a number',
+    })
+    .min(20, 'Weight must be at least 20 kg')
+    .max(300, 'Weight must be at most 300 kg'),
 });
 
 const SignUpScreen = () => {
@@ -411,6 +426,77 @@ const SignUpScreen = () => {
               setDOB(false);
             }}
           />
+        </View>
+        <View>
+          <Controller
+            name="height"
+            control={control}
+            render={({field: {onChange, value}}) => (
+              <>
+                <View style={styles.inputHeader}>
+                  <Text style={styles.text_title}>Height (cm)*</Text>
+                </View>
+                <TextInput
+                  textColor={isDarkMode ? '#fff' : '#000'}
+                  outlineColor="transparent"
+                  outlineStyle={{borderRadius: 10}}
+                  style={{
+                    backgroundColor: '#FFF1F1',
+                    height: 64,
+                    marginBottom: 5,
+                  }}
+                  placeholderTextColor={'#A9A9A9'}
+                  placeholder="Height in centimeters"
+                  value={value?.toString() || ''}
+                  onChangeText={text => onChange(Number(text))}
+                  mode="outlined"
+                  keyboardType="number-pad"
+                  error={!!errors.height}
+                />
+              </>
+            )}
+          />
+          {errors.height && (
+            <Text style={[styles.error]}>
+              {errors.height.message as string}
+            </Text>
+          )}
+        </View>
+
+        <View>
+          <Controller
+            name="weight"
+            control={control}
+            render={({field: {onChange, value}}) => (
+              <>
+                <View style={styles.inputHeader}>
+                  <Text style={styles.text_title}>Weight (kg)*</Text>
+                </View>
+                <TextInput
+                  textColor={isDarkMode ? '#fff' : '#000'}
+                  outlineColor="transparent"
+                  outlineStyle={{borderRadius: 10}}
+                  style={{
+                    backgroundColor: '#FFF1F1',
+                    height: 64,
+                    marginBottom: 5,
+                  }}
+                  placeholderTextColor={'#A9A9A9'}
+                  placeholder="Weight in kilograms"
+                  value={value?.toString() || ''}
+                  onChangeText={text => onChange(Number(text))}
+                  mode="outlined"
+                  keyboardType="number-pad"
+                  error={!!errors.weight}
+                />
+              </>
+            )}
+          />
+          {errors.weight && (
+            <Text style={[styles.error]}>
+              {errors.weight.message as string}
+            </Text>
+          )}
         </View>
 
         <Button

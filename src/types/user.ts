@@ -10,4 +10,7 @@ export type User = {
   lastDonationDate: string | null;
   verified: boolean;
   donations: number;
+  height: number;
+  weight: number;
+  bmi: number;
 };
