@@ -21,7 +21,6 @@ import {useDispatch} from 'react-redux';
 import {clearDonor} from '../../redux/slice/donorSlice';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // add this at the top
 
-
 type RequestCardType = {
   item?: BloodRequest;
   bloodGroup: string;
@@ -129,18 +128,6 @@ const RequestCard = ({
               <Text style={styles.bloodText}>{bloodGroup}</Text>
             </View>
             <Text style={styles.pints}>{numberOfPints} Pints</Text>
-            {/* {/* {reqStatus?.length && (
-              <Icons
-                onPress={() =>
-                  navigate.navigate('EditRequestScreen', {
-                    _id: item?._id,
-                    numberOfPints: item?.amount,
-                  })
-                }
-                name="circle-edit-outline"
-                size={20}
-              /> 
-            )} */}
           </View>
           <View style={styles.drops}>
             {[...Array(numberOfPints)].map((_, index) => (
@@ -156,24 +143,29 @@ const RequestCard = ({
         </View>
 
         {/* Time & Date */}
-        
-<View style={styles.row}>
-  <View style={styles.iconTextRow}>
-    <Ionicons name="time-outline" size={16} color="gray" />
-    <Text style={styles.text}>{getTimeLeft(dateTime)}</Text>
-  </View>
-  <Text style={styles.date}>{moment(dateTime).format('MMM D, YYYY - h:mm A')}</Text>
-</View>
 
-<View style={styles.row}>
-  <View style={styles.iconTextRow}>
-    <Ionicons name="location-outline" size={16} color="gray" />
-    <Text numberOfLines={1} ellipsizeMode="tail" style={styles.hospitalText}>
-      {hospitalName}
-    </Text>
-  </View>
-  <Text style={styles.distance}>{distance?.toFixed(2)} km</Text>
-</View>
+        <View style={styles.row}>
+          <View style={styles.iconTextRow}>
+            <Ionicons name="time-outline" size={16} color="gray" />
+            <Text style={styles.text}>{getTimeLeft(dateTime)}</Text>
+          </View>
+          <Text style={styles.date}>
+            {moment(dateTime).format('MMM D, YYYY - h:mm A')}
+          </Text>
+        </View>
+
+        <View style={styles.row}>
+          <View style={styles.iconTextRow}>
+            <Ionicons name="location-outline" size={16} color="gray" />
+            <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
+              style={styles.hospitalText}>
+              {hospitalName}
+            </Text>
+          </View>
+          <Text style={styles.distance}>{distance?.toFixed(2)} km</Text>
+        </View>
 
         {/* Severity Level */}
         <View style={styles.severityContainer}>

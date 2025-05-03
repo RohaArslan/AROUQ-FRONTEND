@@ -61,6 +61,9 @@ const ProfileDetailsScreen = () => {
           {renderField('Email Address', user.email)}
           {renderField('Date of Birth', formatDateOfBirth(user.dateOfBirth))}
           {renderField('Any Diseases', user.bloodDisease)}
+          {renderField('Height', String(user.height))}
+          {renderField('Weight', String(user.weight))}
+          {renderField('BMI', String(user.bmi.toFixed(2)))}
         </View>
       </View>
     </ScrollView>

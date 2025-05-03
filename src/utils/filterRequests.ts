@@ -23,6 +23,7 @@ type FilterOptions = {
   userBloodGroup?: string;
   filterBy: 'nearest' | 'farthest' | 'urgent' | 'recent';
   selectedBloodGroup?: string;
+  nearestValue: number;
 };
 
 const calculateDistance = (
@@ -74,6 +75,7 @@ const filterRequests = ({
   userBloodGroup,
   filterBy,
   selectedBloodGroup,
+  nearestValue = 20,
 }: FilterOptions): BloodRequest[] => {
   let filtered = requests.filter(r => {
     if (!r.createdBy) return false;
@@ -109,9 +111,7 @@ const filterRequests = ({
       filtered = filtered
         .sort((r: any, b: any) => r.distance - b.distance)
         .filter((r: any) => {
-          console.log('Distance:', r.distance);
-
-          return r.distance < 20;
+          return r.distance < nearestValue;
         });
 
       break;

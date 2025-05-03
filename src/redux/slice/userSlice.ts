@@ -18,6 +18,9 @@ export const userInitialState: UserState = {
     lastDonationDate: null,
     donations: 0,
     verified: false,
+    height: 0,
+    weight: 0,
+    bmi: 0,
   },
 };
 

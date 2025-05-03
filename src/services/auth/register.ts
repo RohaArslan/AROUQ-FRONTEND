@@ -24,6 +24,8 @@ const register = async (data: {
   bloodGroup: string;
   bloodDisease: string[];
   dateOfBirth: string;
+  height: number;
+  weight: number;
 }): Promise<RegisterResponse> => {
   try {
     const response = await request<RegisterResponse>(
