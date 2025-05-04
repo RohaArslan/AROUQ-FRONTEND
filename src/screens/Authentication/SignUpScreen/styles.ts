@@ -121,11 +121,58 @@ export const createStyle = (theme: CustomTheme) =>
       paddingHorizontal: 12,
       borderRadius: 20, // Round edges for the badge
       marginRight: 8, // Space between badges
-      marginBottom: 8, // Space between badges vertically
+      marginBottom: 8,
+      boxShadow: '0px 4px 14px 0px rgba(0, 0, 0, 0.10)', // Space between badges vertically
     },
     badgeText: {
       color: '#fff', // White text color
       fontWeight: 'bold',
       fontSize: 14,
+    },
+    bloodworkContainer: {
+      marginTop: 20,
+    },
+    bloodworkDescription: {
+      color: theme.colors.text,
+      marginBottom: 10,
+      fontFamily: Fonts.poppins,
+      fontSize: 12,
+    },
+    uploadButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: '#FFF1F1',
+      borderRadius: 10,
+      marginBottom: 15,
+      paddingVertical: 15,
+      paddingHorizontal: 15,
+      height: 50,
+      boxShadow: '0px 4px 14px 0px rgba(0, 0, 0, 0.10)', // Space between badges vertically
+    },
+    uploadButtonText: {
+      color: '#888',
+      fontSize: 16,
+      fontFamily: Fonts.poppins,
+    },
+    fileItemContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: '#FFF1F1',
+      borderRadius: 10,
+      paddingVertical: 8,
+      paddingHorizontal: 15,
+      marginBottom: 8,
+      height: 40,
+    },
+    fileNameText: {
+      color: theme.colors.text,
+      marginLeft: 10,
+      marginRight: 10,
+      flex: 1,
+      fontFamily: Fonts.poppins,
+      fontSize: 14,
+    },
+    removeIcon: {
+      marginLeft: 'auto',
     },
   });
