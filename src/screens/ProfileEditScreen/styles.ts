@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white', // Ensures scroll view background is white
   },
   container: {
-    flex: 1,  // Ensures the container takes up the full screen
+    flex: 1, // Ensures the container takes up the full screen
     backgroundColor: 'white', // Makes the entire background white
     padding: 20, // Adds padding if needed
   },
@@ -53,12 +53,12 @@ const styles = StyleSheet.create({
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'white',  // Changed to white to remove grey background
+    backgroundColor: 'white', // Changed to white to remove grey background
     borderRadius: 8,
     paddingHorizontal: 10,
     height: 54,
-    borderColor: '#E0E0E0',  // Optional: Light border to distinguish the field
-    borderWidth: 1,  // Optional: Adds a border
+    borderColor: '#E0E0E0', // Optional: Light border to distinguish the field
+    borderWidth: 1, // Optional: Adds a border
   },
   passwordInput: {
     flex: 1,
@@ -77,6 +77,64 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  subLabel: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 10,
+  },
+  uploadButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F0F0F0',
+    borderRadius: 8,
+    paddingVertical: 15,
+    paddingHorizontal: 15,
+    marginBottom: 10,
+    height: 50,
+    borderColor: '#E0E0E0',
+    borderWidth: 1,
+  },
+  uploadButtonText: {
+    color: '#888',
+    fontSize: 16,
+  },
+  fileItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F0F0F0',
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    marginBottom: 8,
+    height: 40,
+    borderColor: '#E0E0E0',
+    borderWidth: 1,
+  },
+  fileNameText: {
+    color: 'black',
+    marginLeft: 10,
+    marginRight: 10,
+    flex: 1,
+    fontSize: 14,
+  },
+  removeIcon: {
+    marginLeft: 'auto',
+  },
+  existingFileItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F0F0F0',
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    marginBottom: 8,
+    height: 40,
+    borderColor: '#4CAF50',
+    borderWidth: 1,
+  },
+  requiredAsterisk: {
+    color: '#9C2A25',
   },
 });
 

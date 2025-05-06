@@ -21,6 +21,7 @@ export const userInitialState: UserState = {
     height: 0,
     weight: 0,
     bmi: 0,
+    // bloodworkFiles: [],
   },
 };
 
