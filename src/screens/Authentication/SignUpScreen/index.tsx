@@ -1,10 +1,6 @@
 import React, {useState} from 'react';
 import DatePicker from 'react-native-date-picker';
-import DocumentPicker, {
-  DocumentPickerResponse,
-  types,
-} from 'react-native-document-picker';
-
+import {pick, types} from '@react-native-documents/picker';
 import {TouchableOpacity} from 'react-native';
 import {
   KeyboardAvoidingView,
@@ -34,6 +30,7 @@ import {
   verifyMinimumAge,
   normalizeBirthDate,
 } from '../../../utils/ageVerification';
+import {uploadMedia} from '../../../services/upload';
 const formSchema = z.object({
   phoneNumber: z
     .string()
@@ -78,11 +75,10 @@ const SignUpScreen = () => {
     {label: 'AB+', value: 'AB+'},
     {label: 'AB-', value: 'AB-'},
   ]);
-type BloodworkFile = DocumentPickerResponse & {
+  type BloodworkFile = any;
 
-};
-
-const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);  const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
+  const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);
+  const commonStyle = CommonStyles(isDarkMode ? darkTheme : lightTheme);
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
   const [date, setDate] = useState<Date>();
   const [open, setOpen] = useState<boolean>(false);
@@ -112,17 +108,40 @@ const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);  cons
       ErrorToast('Please enter your date of birth');
       return;
     }
-    
+
     const normalizeDate = normalizeBirthDate(date);
     if (!verifyMinimumAge(normalizeDate)) {
       return;
     }
+    let bloodReports: string[] = [];
+
+    if (bloodworkFiles?.length) {
+      if (bloodworkFiles.length !== 3) {
+        ErrorToast('Upload all 3 files');
+        return;
+      }
+
+      const formData = new FormData();
+      bloodworkFiles.forEach(file => {
+        formData.append('files', {
+          uri: file.uri,
+          name: file.name,
+          type: file.type,
+        } as any);
+      });
+
+      const resp: any = await uploadMedia(formData);
+      bloodReports = resp.map((file: any) => file.url);
+    }
+
+    console.log(bloodReports);
+
     const signUpData = {
       ...values,
       bloodGroup: value,
       bloodDisease: disease,
       dateOfBirth: date,
-      // bloodworkFiles: bloodworkFiles,
+      bloodReports,
     };
 
     try {
@@ -136,37 +155,46 @@ const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);  cons
       ErrorToast(error.message);
     }
   };
+
   const handleFilePick = async () => {
-      try {
-        const res = await DocumentPicker.pick({
-          type: [types.pdf],
-          allowMultiSelection: true,
+    try {
+      const results = await pick({
+        allowMultiSelection: true,
+        type: [types.pdf],
+      });
+
+      if (results && results.length > 0) {
+        const validFiles = results.filter(file => {
+          return file.size && file.size <= 20 * 1024 * 1024 && file.name;
         });
 
-        // Type guard to filter valid files
-        const validFiles = res.filter((file: DocumentPickerResponse) => {
-          return file.size && file.size <= 20 * 1024 * 1024 && file.name;
-        }) as BloodworkFile[];
-
-        if (validFiles.length < res.length) {
+        if (validFiles.length < results.length) {
           ErrorToast('Some files were too large (max 20MB) or invalid');
         }
 
-        setBloodworkFiles([...bloodworkFiles, ...validFiles]);
-      } catch (err) {
-        if (DocumentPicker.isCancel(err)) {
-          // User cancelled the picker
-        } else {
-          ErrorToast('Error selecting files');
-          console.error(err);
-        }
+        setBloodworkFiles(prev => [
+          ...prev,
+          ...validFiles.map(file => ({
+            uri: file.uri,
+            name: file.name ?? 'unknown',
+            type: file.type ?? 'application/pdf',
+            size: file.size ?? 0,
+          })),
+        ]);
+      } else {
+        ErrorToast('No files selected');
       }
-    };
-    const removeFile = (index: number) => {
-      const newFiles = [...bloodworkFiles];
-      newFiles.splice(index, 1);
-      setBloodworkFiles(newFiles);
-    };
+    } catch (err) {
+      console.error('File pick failed:', err);
+      ErrorToast('File selection failed');
+    }
+  };
+
+  const removeFile = (index: number) => {
+    const newFiles = [...bloodworkFiles!];
+    newFiles.splice(index, 1);
+    setBloodworkFiles(newFiles);
+  };
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -483,7 +511,6 @@ const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);  cons
                     backgroundColor: '#FFF1F1',
                     height: 64,
                     marginBottom: 5,
-                    
                   }}
                   placeholderTextColor={'#A9A9A9'}
                   placeholder="Height in centimeters"
@@ -513,14 +540,14 @@ const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);  cons
                   <Text style={styles.text_title}>Weight (kg)*</Text>
                 </View>
                 <TextInput
-                    textColor={isDarkMode ? '#fff' : '#000'}
-                    outlineColor="transparent"
-                    outlineStyle={{borderRadius: 10}}
-                    style={{
-                      backgroundColor: '#FFF1F1',
-                      height: 64,
-                      marginBottom: 5,
-                    }}
+                  textColor={isDarkMode ? '#fff' : '#000'}
+                  outlineColor="transparent"
+                  outlineStyle={{borderRadius: 10}}
+                  style={{
+                    backgroundColor: '#FFF1F1',
+                    height: 64,
+                    marginBottom: 5,
+                  }}
                   placeholderTextColor={'#A9A9A9'}
                   placeholder="Weight in kilograms"
                   value={value?.toString() || ''}
@@ -550,7 +577,7 @@ const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);  cons
 
           <TouchableOpacity
             style={[styles.uploadButton, {backgroundColor: '#FFF1F1'}]}
-            onPress={handleFilePick}>
+            onPress={() => handleFilePick()}>
             <Icon
               name="file-upload-outline"
               size={25}
@@ -560,7 +587,7 @@ const [bloodworkFiles, setBloodworkFiles] = useState<BloodworkFile[]>([]);  cons
             <Text style={styles.dobtext}>Select PDF Files</Text>
           </TouchableOpacity>
 
-          {bloodworkFiles.map((file, index) => (
+          {bloodworkFiles?.map((file, index) => (
             <View key={index} style={styles.fileItemContainer}>
               <Icon name="file-pdf-box" size={20} color="#9C2A25" />
               <Text

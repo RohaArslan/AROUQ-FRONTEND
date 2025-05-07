@@ -15,24 +15,24 @@ import styles from './styles'; // Import the styles
 import {ValueType} from 'react-native-dropdown-picker';
 import editProfile from '../../services/user/editProfile';
 import {StackNavigationProp} from '@react-navigation/stack';
-import DocumentPicker, {
-  DocumentPickerResponse,
-  types,
-} from 'react-native-document-picker';
+// import DocumentPicker, {
+//   DocumentPickerResponse,
+//   types,
+// } from 'react-native-document-picker';
 const ProfileEditScreen = () => {
   const navigation = useNavigation<StackNavigationProp<any>>();
   const {user} = useAppSelector(state => state.user);
-const [bloodworkFiles, setBloodworkFiles] = useState<DocumentPickerResponse[]>(
-  user.bloodworkFiles
-    ? user.bloodworkFiles.map(file => ({
-        ...file,
-        // Ensure all files have required properties
-        name: file.name || 'Bloodwork Report',
-        size: file.size || 0,
-        type: file.type || 'application/pdf',
-      }))
-    : [],
-);
+  const [bloodworkFiles, setBloodworkFiles] = useState<[]>(
+    user.bloodReports
+      ? user.bloodReports.map(file => ({
+          ...file,
+          // Ensure all files have required properties
+          name: file.name || 'Bloodwork Report',
+          size: file.size || 0,
+          type: file.type || 'application/pdf',
+        }))
+      : [],
+  );
   const [name, setName] = useState<string>(user.name || '');
   const [height, setHeight] = useState<number>(user.height);
   const [weight, setWeight] = useState<number>(user.weight);
@@ -41,26 +41,19 @@ const [bloodworkFiles, setBloodworkFiles] = useState<DocumentPickerResponse[]>(
   );
   const handleFilePick = async () => {
     try {
-      const res = await DocumentPicker.pick({
-        type: [types.pdf],
-        allowMultiSelection: true,
-      });
-
-      const validFiles = res.filter(
-        (file: DocumentPickerResponse) =>
-          file.size && file.size <= 20 * 1024 * 1024 && file.name,
-      );
-
-      if (validFiles.length < res.length) {
-        Alert.alert('Notice', 'Some files were too large (max 20MB)');
-      }
-
-      setBloodworkFiles([...bloodworkFiles, ...validFiles]);
-    } catch (err) {
-      if (!DocumentPicker.isCancel(err)) {
-        Alert.alert('Error', 'Failed to select files');
-      }
-    }
+      // const res = await DocumentPicker.pick({
+      //   type: [types.pdf],
+      //   allowMultiSelection: true,
+      // });
+      // const validFiles = res.filter(
+      //   (file: DocumentPickerResponse) =>
+      //     file.size && file.size <= 20 * 1024 * 1024 && file.name,
+      // );
+      // if (validFiles.length < res.length) {
+      //   Alert.alert('Notice', 'Some files were too large (max 20MB)');
+      // }
+      // setBloodworkFiles([...bloodworkFiles, ...validFiles]);
+    } catch (err) {}
   };
 
   const removeFile = (index: number) => {
@@ -68,37 +61,37 @@ const [bloodworkFiles, setBloodworkFiles] = useState<DocumentPickerResponse[]>(
     newFiles.splice(index, 1);
     setBloodworkFiles(newFiles);
   };
-const handleSave = async () => {
-  try {
-    // Check if no files are selected and none existed before
-    if (
-      bloodworkFiles.length === 0 &&
-      (!user.bloodworkFiles || user.bloodworkFiles.length === 0)
-    ) {
-      Alert.alert(
-        'Required',
-        'Please upload your bloodwork reports (CBC, Hep B & C tests)',
-      );
-      return;
+  const handleSave = async () => {
+    try {
+      // Check if no files are selected and none existed before
+      if (
+        bloodworkFiles.length === 0 &&
+        (!user.bloodReports || user.bloodReports.length === 0)
+      ) {
+        Alert.alert(
+          'Required',
+          'Please upload your bloodwork reports (CBC, Hep B & C tests)',
+        );
+        return;
+      }
+
+      const updatedData = {
+        name,
+        bloodDisease: diseases,
+        height,
+        weight,
+        bloodworkFiles:
+          bloodworkFiles.length > 0 ? bloodworkFiles : user.bloodReports,
+      };
+
+      const resp = await editProfile(updatedData);
+      Alert.alert('Success', 'Profile updated successfully!');
+      navigation.goBack();
+    } catch (error: any) {
+      console.error('Error updating profile:', error);
+      Alert.alert('Error', error.message || 'Failed to update profile');
     }
-
-    const updatedData = {
-      name,
-      bloodDisease: diseases,
-      height,
-      weight,
-      bloodworkFiles:
-        bloodworkFiles.length > 0 ? bloodworkFiles : user.bloodworkFiles,
-    };
-
-    const resp = await editProfile(updatedData);
-    Alert.alert('Success', 'Profile updated successfully!');
-    navigation.goBack();
-  } catch (error) {
-    console.error('Error updating profile:', error);
-    Alert.alert('Error', error.message || 'Failed to update profile');
-  }
-};
+  };
 
   return (
     <ScrollView
@@ -186,7 +179,7 @@ const handleSave = async () => {
           </Pressable>
 
           {/* Show existing files from DB */}
-          {user.bloodworkFiles?.map((file, index) => (
+          {user.bloodReports?.map((file, index) => (
             <View
               key={`existing-${index}`}
               style={styles.existingFileItemContainer}>
@@ -216,7 +209,7 @@ const handleSave = async () => {
                 style={styles.fileNameText}
                 numberOfLines={1}
                 ellipsizeMode="middle">
-                {file.name}
+                {/* {file.name} */}
               </Text>
               <Pressable
                 style={styles.removeIcon}
