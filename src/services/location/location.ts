@@ -9,7 +9,7 @@ export const geocodeLocation = async (lat: number, lng: number) => {
         lng,
       {
         params: {
-          key: 'AIzaSyBkIX0rBK9ckrMmxKVxcRRoVspaPrEL8K4',
+          key: 'AIzaSyB0Iwmblt1LRRovpQiAFWIFXZ_61_RMiYU',
         },
       },
     );
@@ -27,7 +27,7 @@ export const fetchRoadDistance = async (origin, destination) => {
         origin.latitude
       },${origin.longitude}&destinations=${destination.lat},${
         destination.lng
-      }&key=${'AIzaSyBkIX0rBK9ckrMmxKVxcRRoVspaPrEL8K4'}`,
+      }&key=${'AIzaSyB0Iwmblt1LRRovpQiAFWIFXZ_61_RMiYU'}`,
     );
 
     const data = response.data;

@@ -293,7 +293,7 @@ const CreateRequestScreen = () => {
             setHospitalCoordinates(coordinates);
           }}
           query={{
-            key: 'AIzaSyBkIX0rBK9ckrMmxKVxcRRoVspaPrEL8K4',
+            key: 'AIzaSyB0Iwmblt1LRRovpQiAFWIFXZ_61_RMiYU',
             language: 'en',
             types: 'establishment',
             components: 'country:pk',
