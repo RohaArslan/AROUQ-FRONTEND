@@ -15,7 +15,9 @@ import CreateRequestScreen from '../screens/BloodRequest/CreateRequest';
 import BloodBankScreen from '../screens/BloodBanks/BloodBankList/BloodBankListScreen';
 import Fonts from '../styles/font';
 import Discover from '../screens/Discover';
+import Images from '../assets/images/index';
 
+import { Image } from 'react-native-animatable';
 const Tab = createBottomTabNavigator();
 
 const TabNavigator = () => {
@@ -52,7 +54,15 @@ const TabNavigator = () => {
           header: () => (
             <View style={styles.homeHeader}>
               <Text style={styles.companyName}>AROUQ</Text>
+
               <View style={styles.iconContainer}>
+                <Pressable onPress={() => navigation.navigate('FaqAgentScreen')}>
+                  <Image
+                    source={Images.chatbot}
+                    style={styles.chatBotIcon}
+                    resizeMode="contain"
+                  />
+                </Pressable>
                 <Icon
                   onPress={() => navigation.push('Conversation')}
                   name="message-square"
@@ -179,6 +189,11 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 8,
   },
+  chatBotIcon: {
+    width: 25,
+    height: 25,
+    marginRight: 10, // spacing between icons
+  },
   leftArrow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -198,7 +213,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 15,
     paddingTop: 10,
-    backgroundColor:'white',
+    backgroundColor: 'white',
   },
   iconContainer: {
     flexDirection: 'row',
