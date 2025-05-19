@@ -34,6 +34,7 @@ import ChangePassword from '../screens/Authentication/ChangePasswordScreen/index
 import EditBloodRequest from '../screens/BloodRequest/EditBloodRequest/index.tsx';
 import BadgesScreen from '../screens/Badges/index.tsx';
 import TermsAndConditionsScreen from '../screens/terms&conditions/TermsAndConditionsScreen.tsx';
+import FaqAgent from '../screens/faqAgent/FaqAgentScreen.tsx';
 const Stack = createStackNavigator();
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
 export function navigate(
@@ -121,10 +122,8 @@ const MainNavigator = () => {
         <Stack.Screen name="MyRequestScreen" component={MyRequest} />
         <Stack.Screen name="EditRequestScreen" component={EditBloodRequest} />
         <Stack.Screen name="Badges" component={BadgesScreen} />
-        <Stack.Screen
-          name="TermsAndCondition"
-          component={TermsAndConditionsScreen}
-        />
+
+        <Stack.Screen name="FaqAgentScreen" component={FaqAgent} />
       </Stack.Navigator>
     </NavigationContainer>
   );
