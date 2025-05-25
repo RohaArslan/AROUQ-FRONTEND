@@ -22,6 +22,7 @@ def download_pdf(url: str) -> str:
         raise HTTPException(status_code=400, detail=f"Download failed: {str(e)}")
 
 def extract_text_from_pdf(file_path: str) -> str:
+    doc = None
     try:
         doc = fitz.open(file_path)
         text = ""
@@ -29,6 +30,8 @@ def extract_text_from_pdf(file_path: str) -> str:
             text += page.get_text()
         return text.strip()
     finally:
+        if doc:
+            doc.close()  # Close the file before removing
         os.remove(file_path)
 
 def is_text_readable(text: str) -> bool:
@@ -62,33 +65,32 @@ def analyze_reports(cbc_text, hep_b_text, hep_c_text):
     return eligible, reasons
 
 @app.post("/analyze-reports")
-def analyze_blood_reports(report_urls: ReportURLs):
-    if len(report_urls.urls) != 3:
-        raise HTTPException(status_code=400, detail="Please provide exactly 3 report URLs")
+def analyze_blood_reports(report_urls: ReportURLs = None):
+    test_urls =  [
+    "https://arouq-cui-fyp-2025.s3.eu-north-1.amazonaws.com/uploads/1748193213191_1748191701886_Report%20-%20030525-06.pdf",
+    "https://arouq-cui-fyp-2025.s3.eu-north-1.amazonaws.com/uploads/1748193213655_cbc.pdf",
+    "https://arouq-cui-fyp-2025.s3.eu-north-1.amazonaws.com/uploads/1748193213726_CamScanner%2004-05-2025%2017.46.pdf"
+  ]
+    
+    urls_to_process = report_urls.urls if report_urls else test_urls
+
+    if len(urls_to_process) != 3:
+        raise HTTPException(status_code=400, detail="Missing one or more report types")
 
     texts = {}
     readability = {}
 
-    for url in report_urls.urls:
-        pdf_path = download_pdf(url)
-        text = extract_text_from_pdf(pdf_path)
-        label = classify_report(text)
-
-        if label in texts:
-            raise HTTPException(status_code=400, detail="Duplicate report types detected")
-        if label == "unknown":
-            raise HTTPException(status_code=400, detail="Could not classify one of the reports")
-
-        texts[label] = text
-        readability[label] = is_text_readable(text)
-
-    if len(texts) != 3:
-        raise HTTPException(status_code=400, detail="Missing one or more report types")
+    for url in urls_to_process:
+        file_path = download_pdf(url)
+        text = extract_text_from_pdf(file_path)
+        report_type = classify_report(text)
+        texts[report_type] = text
+        readability[report_type] = is_text_readable(text)
 
     eligible, reasons = analyze_reports(
-        cbc_text=texts["cbc"],
-        hep_b_text=texts["hep_b"],
-        hep_c_text=texts["hep_c"]
+        cbc_text=texts.get("cbc", ""),
+        hep_b_text=texts.get("hep_b", ""),
+        hep_c_text=texts.get("hep_c", "")
     )
 
     return {
