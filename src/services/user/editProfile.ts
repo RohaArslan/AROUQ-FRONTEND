@@ -17,7 +17,6 @@ const editProfile = async (data: {
   weight: number;
 }): Promise<EditResponse> => {
   try {
-    console.log(store.getState().user.user);
     const response = await request<EditResponse>(
       async () =>
         await axiosInstance.put<EditResponse>(
@@ -26,6 +25,7 @@ const editProfile = async (data: {
         ),
     );
 
+    console.log('helloooo', response.data);
     store.dispatch(setUserData(response.data));
 
     return response.data;

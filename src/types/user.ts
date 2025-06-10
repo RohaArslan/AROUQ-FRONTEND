@@ -13,4 +13,6 @@ export type User = {
   height: number;
   weight: number;
   bmi: number;
+  bloodReports: string[];
+  health: string;
 };

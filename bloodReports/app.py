@@ -1,14 +1,19 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import fitz  # PyMuPDF
+import fitz  # PyMuPDF (unused, can be removed if not used elsewhere)
 import requests
 import tempfile
+import re
 import os
+
+from pdf2image import convert_from_path
+from PIL import Image
+import pytesseract
 
 app = FastAPI()
 
 class ReportURLs(BaseModel):
-    urls: list[str]  # Accept any 3 PDF URLs
+    urls: list[str]
 
 def download_pdf(url: str) -> str:
     try:
@@ -22,11 +27,12 @@ def download_pdf(url: str) -> str:
         raise HTTPException(status_code=400, detail=f"Download failed: {str(e)}")
 
 def extract_text_from_pdf(file_path: str) -> str:
+    text = ""
     try:
-        doc = fitz.open(file_path)
-        text = ""
-        for page in doc:
-            text += page.get_text()
+        images = convert_from_path(file_path)
+        for img in images:
+            page_text = pytesseract.image_to_string(img)
+            text += page_text + "\n"
         return text.strip()
     finally:
         os.remove(file_path)
@@ -38,62 +44,69 @@ def classify_report(text: str) -> str:
     lower = text.lower()
     if "hemoglobin" in lower or "wbc" in lower or "platelet" in lower or "rbc" in lower:
         return "cbc"
-    if "hbsag" in lower or "hepatitis b" in lower:
-        return "hep_b"
-    if "hcv" in lower or "hepatitis c" in lower:
-        return "hep_c"
     return "unknown"
 
-def analyze_reports(cbc_text, hep_b_text, hep_c_text):
-    reasons = []
-    eligible = True
+def extract_cbc_values(text: str):
+    rbc = wbc = platelet = None
+    lines = text.lower().splitlines()
 
-    if "reactive" in hep_b_text.lower():
-        eligible = False
-        reasons.append("Hepatitis B is reactive")
+    for line in lines:
+        clean_line = line.strip()
+        parts = re.split(r'\s{1,}', clean_line)
 
-    if "reactive" in hep_c_text.lower():
-        eligible = False
-        reasons.append("Hepatitis C is reactive")
+        # RBC
+        if not rbc and "rbc" in clean_line and "total" in clean_line:
+            numbers = [float(p) for p in parts if re.match(r"^\d+\.?\d*$", p)]
+            if numbers:
+                val = numbers[-1]
+                if val > 10 and re.search(r"x10", clean_line):
+                    rbc = val / 10  # Normalize if unit implies ×10^12/L
+                else:
+                    rbc = val
 
-    if "hemoglobin" not in cbc_text.lower():
-        reasons.append("CBC report does not contain Hemoglobin info")
+        # WBC
+        if not wbc and ("wbc" in clean_line or "white" in clean_line):
+            numbers = [float(p) for p in parts if re.match(r"^\d+\.?\d*$", p)]
+            if numbers:
+                wbc = numbers[-1]  # Usually no normalization needed
 
-    return eligible, reasons
+        # Platelets
+        if not platelet and "platelet" in clean_line:
+            numbers = [float(p) for p in parts if re.match(r"^\d+\.?\d*$", p)]
+            if numbers:
+                platelet = numbers[-1]  # Use as-is; no multiplication
+
+    return rbc, wbc, platelet
+def analyze_cbc_report(rbc, wbc, platelet):
+    print("Extracted values:", rbc, wbc, platelet)
+    if rbc is None or wbc is None or platelet is None:
+        return "normal"  # Incomplete data, assume normal
+    if (
+        rbc < 4.5 or rbc > 6.0 or
+        wbc < 4.0 or wbc > 11.0 or
+        platelet < 150 or platelet > 450
+    ):
+        return "bad"
+    return "good"
 
 @app.post("/analyze-reports")
-def analyze_blood_reports(report_urls: ReportURLs):
-    if len(report_urls.urls) != 3:
-        raise HTTPException(status_code=400, detail="Please provide exactly 3 report URLs")
+def analyze_cbc_only(report_urls: ReportURLs):
+    if len(report_urls.urls) != 1:
+        raise HTTPException(status_code=400, detail="Exactly one report should be uploaded")
 
-    texts = {}
-    readability = {}
+    url = report_urls.urls[0]
 
-    for url in report_urls.urls:
-        pdf_path = download_pdf(url)
-        text = extract_text_from_pdf(pdf_path)
-        label = classify_report(text)
+    pdf_path = download_pdf(url)
+    text = extract_text_from_pdf(pdf_path)
 
-        if label in texts:
-            raise HTTPException(status_code=400, detail="Duplicate report types detected")
-        if label == "unknown":
-            raise HTTPException(status_code=400, detail="Could not classify one of the reports")
+    if not is_text_readable(text):
+        raise HTTPException(status_code=400, detail="The report is not readable")
 
-        texts[label] = text
-        readability[label] = is_text_readable(text)
+    report_type = classify_report(text)
+    if report_type != "cbc":
+        raise HTTPException(status_code=400, detail="Uploaded report is not a CBC report")
 
-    if len(texts) != 3:
-        raise HTTPException(status_code=400, detail="Missing one or more report types")
+    rbc, wbc, platelet = extract_cbc_values(text)
+    health = analyze_cbc_report(rbc, wbc, platelet)
 
-    eligible, reasons = analyze_reports(
-        cbc_text=texts["cbc"],
-        hep_b_text=texts["hep_b"],
-        hep_c_text=texts["hep_c"]
-    )
-
-    return {
-        "readability": readability,
-        "eligibility": eligible,
-        "reasons": reasons if not eligible else ["All parameters appear normal"],
-        "classified_reports": list(texts.keys())
-    }
+    return { "health": health }
