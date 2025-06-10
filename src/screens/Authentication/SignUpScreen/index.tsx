@@ -17,7 +17,7 @@ import {StackNavigationProp} from '@react-navigation/stack';
 import {useNavigation} from '@react-navigation/native';
 import {createStyle} from './styles';
 import {Controller, useForm} from 'react-hook-form';
-import {Button, TextInput} from 'react-native-paper';
+import {ActivityIndicator, Button, TextInput} from 'react-native-paper';
 import {z} from 'zod';
 import {zodResolver} from '@hookform/resolvers/zod';
 import DropDownPicker, {ValueType} from 'react-native-dropdown-picker';
@@ -84,6 +84,7 @@ const SignUpScreen = () => {
   const [open, setOpen] = useState<boolean>(false);
   const [dob, setDOB] = useState<boolean>(false);
   const [disease, setDisease] = useState<ValueType[]>([]);
+  const [loader, setLoader] = useState<boolean>(false);
 
   const {
     control,
@@ -100,6 +101,7 @@ const SignUpScreen = () => {
     password: string;
     confirmPassword: string;
   }) => {
+    setLoader(true);
     if (value === null) {
       ErrorToast('Please enter your blood group');
       return;
@@ -134,8 +136,6 @@ const SignUpScreen = () => {
       bloodReports = resp.map((file: any) => file.url);
     }
 
-    console.log(bloodReports);
-
     const signUpData = {
       ...values,
       bloodGroup: value,
@@ -146,12 +146,14 @@ const SignUpScreen = () => {
 
     try {
       await register(signUpData as any);
+      setLoader(false);
       navigation.push('ResetPasswordScreen', {
         email: values.email,
         signup: true,
       });
       Toast.show('Otp Sent to email for verification');
     } catch (error: any) {
+      setLoader(false);
       ErrorToast(error.message);
     }
   };
@@ -159,7 +161,7 @@ const SignUpScreen = () => {
   const handleFilePick = async () => {
     try {
       const results = await pick({
-        allowMultiSelection: true,
+        allowMultiSelection: false,
         type: [types.pdf],
       });
 
@@ -571,9 +573,7 @@ const SignUpScreen = () => {
               Upload Bloodwork Reports (Optional here)
             </Text>
           </View>
-          <Text style={styles.bloodworkDescription}>
-            CBC, Hep B & C tests (PDF, max 20MB each)
-          </Text>
+          <Text style={styles.bloodworkDescription}>CBC (PDF, max 20MB)</Text>
 
           <TouchableOpacity
             style={[styles.uploadButton, {backgroundColor: '#FFF1F1'}]}
@@ -607,6 +607,7 @@ const SignUpScreen = () => {
         <Button
           onPress={handleSubmit(handleSignUp)}
           style={styles.btnStyle}
+          disabled={loader}
           buttonColor="#9C2A25"
           labelStyle={{
             padding: 7,
@@ -615,7 +616,11 @@ const SignUpScreen = () => {
             width: '100%',
             color: 'white',
           }}>
-          <Text>Sign Up</Text>
+          {loader ? (
+            <ActivityIndicator animating={true} color={'007BFF'} />
+          ) : (
+            <Text>Sign Up</Text>
+          )}
         </Button>
       </ScrollView>
     </KeyboardAvoidingView>

@@ -16,6 +16,7 @@ type DonorRequestProp = {
   donations: number;
   id: string;
   reqId: string;
+  health: string;
 };
 
 const DonorRequest = ({
@@ -24,6 +25,7 @@ const DonorRequest = ({
   bloodGroup,
   donations,
   reqId,
+  health,
 }: DonorRequestProp) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const dispatch = useDispatch();

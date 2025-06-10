@@ -229,6 +229,7 @@ const Home = () => {
                 key={'Donor request' + index}
                 name={donor.name}
                 bloodGroup={donor.bloodGroup}
+                health={donor.health}
                 donations={donor.donations}
               />
             ))}

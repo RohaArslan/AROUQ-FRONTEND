@@ -15,6 +15,10 @@ import styles from './styles'; // Import the styles
 import {ValueType} from 'react-native-dropdown-picker';
 import editProfile from '../../services/user/editProfile';
 import {StackNavigationProp} from '@react-navigation/stack';
+import ErrorToast from '../../components/ErrorToast';
+import {pick, types} from '@react-native-documents/picker';
+import {uploadMedia} from '../../services/upload';
+import {ActivityIndicator} from 'react-native-paper';
 // import DocumentPicker, {
 //   DocumentPickerResponse,
 //   types,
@@ -22,18 +26,9 @@ import {StackNavigationProp} from '@react-navigation/stack';
 const ProfileEditScreen = () => {
   const navigation = useNavigation<StackNavigationProp<any>>();
   const {user} = useAppSelector(state => state.user);
-  const [bloodworkFiles, setBloodworkFiles] = useState<[]>(
-    user.bloodReports
-      ? user.bloodReports.map(file => ({
-          ...file,
-          // Ensure all files have required properties
-          name: file.name || 'Bloodwork Report',
-          size: file.size || 0,
-          type: file.type || 'application/pdf',
-        }))
-      : [],
-  );
+  const [bloodworkFiles, setBloodworkFiles] = useState<any[]>([]);
   const [name, setName] = useState<string>(user.name || '');
+  const [loader, setLoader] = useState<boolean>(false);
   const [height, setHeight] = useState<number>(user.height);
   const [weight, setWeight] = useState<number>(user.weight);
   const [diseases, setDiseases] = useState<ValueType[]>(
@@ -41,19 +36,36 @@ const ProfileEditScreen = () => {
   );
   const handleFilePick = async () => {
     try {
-      // const res = await DocumentPicker.pick({
-      //   type: [types.pdf],
-      //   allowMultiSelection: true,
-      // });
-      // const validFiles = res.filter(
-      //   (file: DocumentPickerResponse) =>
-      //     file.size && file.size <= 20 * 1024 * 1024 && file.name,
-      // );
-      // if (validFiles.length < res.length) {
-      //   Alert.alert('Notice', 'Some files were too large (max 20MB)');
-      // }
-      // setBloodworkFiles([...bloodworkFiles, ...validFiles]);
-    } catch (err) {}
+      const results = await pick({
+        allowMultiSelection: false,
+        type: [types.pdf],
+      });
+
+      if (results && results.length > 0) {
+        const validFiles = results.filter(file => {
+          return file.size && file.size <= 20 * 1024 * 1024 && file.name;
+        });
+
+        if (validFiles.length < results.length) {
+          ErrorToast('Some files were too large (max 20MB) or invalid');
+        }
+
+        setBloodworkFiles(prev => [
+          ...prev,
+          ...validFiles.map(file => ({
+            uri: file.uri,
+            name: file.name ?? 'unknown',
+            type: file.type ?? 'application/pdf',
+            size: file.size ?? 0,
+          })),
+        ]);
+      } else {
+        ErrorToast('No files selected');
+      }
+    } catch (err) {
+      console.error('File pick failed:', err);
+      ErrorToast('File selection failed');
+    }
   };
 
   const removeFile = (index: number) => {
@@ -61,35 +73,38 @@ const ProfileEditScreen = () => {
     newFiles.splice(index, 1);
     setBloodworkFiles(newFiles);
   };
-  const handleSave = async () => {
-    try {
-      // Check if no files are selected and none existed before
-      if (
-        bloodworkFiles.length === 0 &&
-        (!user.bloodReports || user.bloodReports.length === 0)
-      ) {
-        Alert.alert(
-          'Required',
-          'Please upload your bloodwork reports (CBC, Hep B & C tests)',
-        );
-        return;
-      }
 
+  const handleSave = async () => {
+    setLoader(true);
+    let files: string[] = [];
+    if (bloodworkFiles.length > 0) {
+      const formData = new FormData();
+      bloodworkFiles.forEach(file => {
+        formData.append('files', {
+          uri: file.uri,
+          name: file.name,
+          type: file.type,
+        } as any);
+      });
+      const resp: any = await uploadMedia(formData);
+      files = resp.map((file: any) => file.url);
+    }
+    try {
       const updatedData = {
         name,
         bloodDisease: diseases,
         height,
         weight,
-        bloodworkFiles:
-          bloodworkFiles.length > 0 ? bloodworkFiles : user.bloodReports,
+        bloodReports: files.length > 0 ? files : user.bloodReports,
       };
 
       const resp = await editProfile(updatedData);
       Alert.alert('Success', 'Profile updated successfully!');
+      setLoader(false);
       navigation.goBack();
     } catch (error: any) {
       console.error('Error updating profile:', error);
-      Alert.alert('Error', error.message || 'Failed to update profile');
+      setLoader(false);
     }
   };
 
@@ -160,9 +175,7 @@ const ProfileEditScreen = () => {
             Bloodwork Reports<Text style={styles.requiredAsterisk}>*</Text>
           </Text>
 
-          <Text style={styles.subLabel}>
-            CBC, Hep B & C tests (PDF, max 20MB each)
-          </Text>
+          <Text style={styles.subLabel}>CBC (PDF, max 20MB)</Text>
 
           <Pressable style={styles.uploadButton} onPress={handleFilePick}>
             <MaterialCommunityIcons
@@ -179,23 +192,27 @@ const ProfileEditScreen = () => {
           </Pressable>
 
           {/* Show existing files from DB */}
-          {user.bloodReports?.map((file, index) => (
-            <View
-              key={`existing-${index}`}
-              style={styles.existingFileItemContainer}>
-              <MaterialCommunityIcons
-                name="file-check"
-                size={20}
-                color="#4CAF50"
-              />
-              <Text
-                style={styles.fileNameText}
-                numberOfLines={1}
-                ellipsizeMode="middle">
-                {file.name || 'Previously uploaded file'}
-              </Text>
-            </View>
-          ))}
+          {user.bloodReports?.map((file, index) => {
+            const fileName = file?.split('/').pop(); // Extracts the filename from the URL
+
+            return (
+              <View
+                key={`existing-${index}`}
+                style={styles.existingFileItemContainer}>
+                <MaterialCommunityIcons
+                  name="file-check"
+                  size={20}
+                  color="#4CAF50"
+                />
+                <Text
+                  style={styles.fileNameText}
+                  numberOfLines={1}
+                  ellipsizeMode="middle">
+                  {fileName || 'Previously uploaded file'}
+                </Text>
+              </View>
+            );
+          })}
 
           {/* Show newly uploaded files */}
           {bloodworkFiles.map((file, index) => (
@@ -209,7 +226,7 @@ const ProfileEditScreen = () => {
                 style={styles.fileNameText}
                 numberOfLines={1}
                 ellipsizeMode="middle">
-                {/* {file.name} */}
+                {file.name}
               </Text>
               <Pressable
                 style={styles.removeIcon}
@@ -224,8 +241,15 @@ const ProfileEditScreen = () => {
           ))}
         </View>
         {/* Save Button */}
-        <Pressable style={styles.saveButton} onPress={handleSave}>
-          <Text style={styles.saveButtonText}>Save Changes</Text>
+        <Pressable
+          disabled={loader}
+          style={styles.saveButton}
+          onPress={handleSave}>
+          {!loader ? (
+            <Text style={styles.saveButtonText}>Save Changes</Text>
+          ) : (
+            <ActivityIndicator animating={true} color={'007BFF'} />
+          )}
         </Pressable>
       </View>
     </ScrollView>

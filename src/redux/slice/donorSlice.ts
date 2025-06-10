@@ -9,6 +9,7 @@ export interface Donor {
   createdBy: string;
   userId: string;
   status: string;
+  health: string;
 }
 
 interface AcceptedRequest {
