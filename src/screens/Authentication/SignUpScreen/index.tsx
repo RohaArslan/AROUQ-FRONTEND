@@ -118,11 +118,6 @@ const SignUpScreen = () => {
     let bloodReports: string[] = [];
 
     if (bloodworkFiles?.length) {
-      if (bloodworkFiles.length !== 3) {
-        ErrorToast('Upload all 3 files');
-        return;
-      }
-
       const formData = new FormData();
       bloodworkFiles.forEach(file => {
         formData.append('files', {

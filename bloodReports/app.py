@@ -1,8 +1,9 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import fitz  # PyMuPDF
+import fitz  # PyMuPDF (unused, can be removed if not used elsewhere)
 import requests
 import tempfile
+import re
 import os
 
 from pdf2image import convert_from_path
@@ -45,12 +46,46 @@ def classify_report(text: str) -> str:
         return "cbc"
     return "unknown"
 
-def analyze_cbc_report(text: str) -> str:
-    lower = text.lower()
+def extract_cbc_values(text: str):
+    rbc = wbc = platelet = None
+    lines = text.lower().splitlines()
 
-    if "hemoglobin" not in lower or "wbc" not in lower or "platelet" not in lower:
-        return "normal"
-    if "low" in lower or "high" in lower or "abnormal" in lower:
+    for line in lines:
+        clean_line = line.strip()
+        parts = re.split(r'\s{1,}', clean_line)
+
+        # RBC
+        if not rbc and "rbc" in clean_line and "total" in clean_line:
+            numbers = [float(p) for p in parts if re.match(r"^\d+\.?\d*$", p)]
+            if numbers:
+                val = numbers[-1]
+                if val > 10 and re.search(r"x10", clean_line):
+                    rbc = val / 10  # Normalize if unit implies ×10^12/L
+                else:
+                    rbc = val
+
+        # WBC
+        if not wbc and ("wbc" in clean_line or "white" in clean_line):
+            numbers = [float(p) for p in parts if re.match(r"^\d+\.?\d*$", p)]
+            if numbers:
+                wbc = numbers[-1]  # Usually no normalization needed
+
+        # Platelets
+        if not platelet and "platelet" in clean_line:
+            numbers = [float(p) for p in parts if re.match(r"^\d+\.?\d*$", p)]
+            if numbers:
+                platelet = numbers[-1]  # Use as-is; no multiplication
+
+    return rbc, wbc, platelet
+def analyze_cbc_report(rbc, wbc, platelet):
+    print("Extracted values:", rbc, wbc, platelet)
+    if rbc is None or wbc is None or platelet is None:
+        return "normal"  # Incomplete data, assume normal
+    if (
+        rbc < 4.5 or rbc > 6.0 or
+        wbc < 4.0 or wbc > 11.0 or
+        platelet < 150 or platelet > 450
+    ):
         return "bad"
     return "good"
 
@@ -68,10 +103,10 @@ def analyze_cbc_only(report_urls: ReportURLs):
         raise HTTPException(status_code=400, detail="The report is not readable")
 
     report_type = classify_report(text)
-
     if report_type != "cbc":
         raise HTTPException(status_code=400, detail="Uploaded report is not a CBC report")
 
-    health = analyze_cbc_report(text)
+    rbc, wbc, platelet = extract_cbc_values(text)
+    health = analyze_cbc_report(rbc, wbc, platelet)
 
     return { "health": health }

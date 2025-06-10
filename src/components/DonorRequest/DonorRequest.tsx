@@ -68,7 +68,12 @@ const DonorRequest = ({
   return (
     <Animated.View
       style={{
-        backgroundColor: '#ffe6e6',
+        backgroundColor:
+          health === 'bad'
+            ? '#facc15'
+            : health === 'normal'
+            ? '#ffe6e6'
+            : 'bg-green-100',
         padding: 16,
         shadowColor: '#ff4d4d', // reddish-pink shadow
         shadowOpacity: 0.2,
@@ -80,6 +85,13 @@ const DonorRequest = ({
         opacity: fadeAnim,
       }}>
       <View style={styles.donorRequestHeader}>
+        {health === 'good' ? (
+          <Text style={styles.donorInfoText}>
+            <Text style={styles.label}>Recommended </Text>
+          </Text>
+        ) : (
+          <></>
+        )}
         <View style={styles.donorInfo}>
           <Text style={styles.donorInfoTitle}>Donor Information</Text>
 
@@ -96,6 +108,10 @@ const DonorRequest = ({
           <Text style={styles.donorInfoText}>
             <Text style={styles.label}>Total Donations: </Text>
             {donations}
+          </Text>
+          <Text style={styles.donorInfoText}>
+            <Text style={styles.label}>Healt: </Text>
+            {health}
           </Text>
         </View>
 
