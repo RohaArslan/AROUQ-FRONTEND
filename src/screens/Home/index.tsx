@@ -196,6 +196,9 @@ const Home = () => {
       });
     }
   }, [user.donations]);
+
+  console.log(pendingDonors);
+
   return (
     <View style={styles.homeWrapper}>
       {unlockedBadge && (

@@ -110,7 +110,7 @@ const DonorRequest = ({
             {donations}
           </Text>
           <Text style={styles.donorInfoText}>
-            <Text style={styles.label}>Healt: </Text>
+            <Text style={styles.label}>Health: </Text>
             {health}
           </Text>
         </View>
