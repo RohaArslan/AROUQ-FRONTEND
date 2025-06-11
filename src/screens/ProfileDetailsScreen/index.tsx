@@ -64,6 +64,7 @@ const ProfileDetailsScreen = () => {
           {renderField('Height', String(user.height))}
           {renderField('Weight', String(user.weight))}
           {renderField('BMI', String(user.bmi.toFixed(2)))}
+          {renderField('Health', user.health)}
         </View>
       </View>
     </ScrollView>

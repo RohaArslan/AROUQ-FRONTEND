@@ -71,7 +71,6 @@ const AppNavigator = () => {
         );
         if (token && rehydrated) {
           replace('Home');
-          console.log({token});
         } else if (rehydrated) {
           replace('SignInScreen');
         }

@@ -193,6 +193,7 @@ class WebSocketSingleton {
         createdBy: donor.createdBy,
         userId: donor.userId,
         status: 'pending',
+        health: donor.health,
       }),
     );
     Toast.show(`Your Request was accepted by ${donor.name}`);
