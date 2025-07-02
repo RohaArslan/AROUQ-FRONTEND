@@ -86,7 +86,7 @@ const EditBloodRequest = () => {
     <View style={[commonStyle.authContainer, {height: '100%'}]}>
       <Icon
         onPress={() => navigation.goBack()}
-        name="arrow-left"
+        name="chevron-left"
         size={25}
         color={isDarkMode ? '#fff' : '#000'}
         style={styles.backArrow}

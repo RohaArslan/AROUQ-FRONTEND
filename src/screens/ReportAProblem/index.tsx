@@ -39,7 +39,7 @@ const ReportAProblem = () => {
               : navigation.navigate('Home')
           }
           style={styles.backButton}>
-          <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
+          <MaterialCommunityIcons name="chevron-left" size={28} color="black" />
         </Pressable>
         <Text style={styles.title}>Report a Problem</Text>
       </View>

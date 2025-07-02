@@ -71,9 +71,7 @@ const TermsAndConditionsScreen = ({navigation}) => {
           {renderListItem('All screenings must be done at certified centers')}
         </View>
 
-        <Text style={currentStyles.footer}>
-          Contact: tabaraksohail96@gmail.com
-        </Text>
+        <Text style={currentStyles.footer}>Contact: Arouqpak@gmail.com</Text>
       </ScrollView>
     </View>
   );

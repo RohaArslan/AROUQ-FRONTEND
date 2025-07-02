@@ -113,4 +113,5 @@ export const createStyle = (theme: CustomTheme) =>
     hospitalName: {
       width: 160,
     },
+    
   });

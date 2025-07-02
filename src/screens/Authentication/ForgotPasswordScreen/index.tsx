@@ -59,7 +59,7 @@ const ForgotPasswordScreen = () => {
     <View style={[commonStyle.authContainer, {height: '100%'}]}>
       <Icon
         onPress={() => navigation.navigate('SignInScreen')}
-        name="arrow-left"
+        name="chevron-left"
         size={25}
         color={isDarkMode ? '#fff' : '#000'}
         style={styles.backArrow}
@@ -68,8 +68,8 @@ const ForgotPasswordScreen = () => {
         <View>
           <Text style={styles.forgotPassText}>Forgot Password</Text>
           <Text style={styles.forgotPassDesc}>
-            Enter your registered Email and we will send you OTP code to reset your
-            password
+            Enter your registered Email and we will send you OTP code to reset
+            your password
           </Text>
         </View>
         <View>

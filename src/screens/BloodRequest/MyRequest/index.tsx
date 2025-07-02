@@ -19,7 +19,7 @@ const MyRequest = () => {
     <View>
       <View style={styles.requestHeader}>
         <Pressable onPress={() => navigation.navigate('ProfileScreen')}>
-          <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
+          <MaterialCommunityIcons name="chevron-left" size={28} color="black" />
         </Pressable>
         <Text style={styles.headerText}>My Requests</Text>
         <View></View>
@@ -39,7 +39,16 @@ const MyRequest = () => {
             />
           ))
         ) : (
-          <Text>You have not created any request.</Text>
+          <Text
+            style={{
+              textAlign: 'center', // Horizontal centering
+              alignSelf: 'center', // Cross-axis centering (if in flex container)
+              width: '100%', // Takes full width to center properly
+              fontSize: 18, // Adjust size as needed
+              marginVertical: 16, // Adds vertical spacing
+            }}>
+            You have not created any request.
+          </Text>
         )}
       </ScrollView>
     </View>

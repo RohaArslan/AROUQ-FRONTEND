@@ -87,10 +87,9 @@ const FaqAgentScreen: React.FC<FaqAgentScreenProps> = ({navigation}) => {
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}>
-          <Icon name="arrow-back" size={24} color="#FF5733" />
+          <Icon name="chevron-left" size={24} color="#FF5733" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>AROUQ FAQ Assistant</Text>
-
         Debug button - remove in production
         {/* <TouchableOpacity onPress={debugState}>
           <Text style={{color: '#FF5733', fontSize: 12}}>Debug</Text>
