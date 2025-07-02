@@ -124,6 +124,10 @@ const MainNavigator = () => {
         <Stack.Screen name="Badges" component={BadgesScreen} />
 
         <Stack.Screen name="FaqAgentScreen" component={FaqAgent} />
+        <Stack.Screen
+          name="TermsAndCondition"
+          component={TermsAndConditionsScreen}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
