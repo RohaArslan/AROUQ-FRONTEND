@@ -1,56 +1,32 @@
 // src/screens/faqAgent/FaqAgentStyles.ts
 import {StyleSheet} from 'react-native';
 
-interface StylesProps {
-  container: object;
-  header: object;
-  backButton: object;
-  headerTitle: object;
-  keyboardView: object;
-  scrollView: object;
-  title: object;
-  subtitle: object;
-  answerContainer: object;
-  questionLabel: object;
-  questionText: object;
-  answerLabel: object;
-  answerText: object;
-  inputContainer: object;
-  input: object;
-  button: object;
-  buttonDisabled: object;
-  buttonText: object;
-  errorContainer: object;
-  errorText: object;
-  suggestionsContainer: object;
-  suggestionsTitle: object;
-  suggestionButton: object;
-  suggestionText: object;
-  placeholderContainer: object;
-  placeholderText: object;
-}
-
-const styles = StyleSheet.create<StylesProps>({
+const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFF1F1',
+    backgroundColor: '#FFF5F5',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#FFE0E0',
+    borderBottomColor: '#FFD6D6',
+    backgroundColor: '#FFFFFF',
+    position: 'relative',
   },
   backButton: {
-    padding: 8,
+    position: 'absolute',
+    left: 16,
+    padding: 0,
+    zIndex: 5,
   },
   headerTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#FF5733',
+    color: '#9C2A25',
   },
   keyboardView: {
     flex: 1,
@@ -59,53 +35,41 @@ const styles = StyleSheet.create<StylesProps>({
     flex: 1,
     padding: 16,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#FF5733',
-    marginBottom: 8,
-  },
   subtitle: {
     fontSize: 16,
-    color: '#888',
-    marginBottom: 24,
-  },
-  answerContainer: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 16,
+    color: '#666',
     marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    textAlign: 'center',
   },
-  questionLabel: {
-    fontSize: 14,
-    color: '#888',
-    marginBottom: 4,
-  },
-  questionText: {
-    fontSize: 16,
-    fontWeight: '500',
+  chatContainer: {
     marginBottom: 16,
-    color: '#000',
   },
-  answerLabel: {
-    fontSize: 14,
-    color: '#888',
-    marginBottom: 4,
+  messageBubble: {
+    maxWidth: '80%',
+    padding: 12,
+    borderRadius: 16,
+    marginBottom: 8,
   },
-  answerText: {
-    fontSize: 16,
-    lineHeight: 24,
-    color: '#000',
+  userMessage: {
+    alignSelf: 'flex-end',
+    backgroundColor: '#FFBDBD',
+    borderTopRightRadius: 0,
+  },
+  botMessage: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 0,
+    borderWidth: 1,
+    borderColor: '#FFD6D6',
+  },
+  messageText: {
+    fontSize: 15,
+    color: '#333',
   },
   inputContainer: {
     flexDirection: 'row',
-    padding: 16,
-    backgroundColor: '#fff',
+    padding: 12,
+    backgroundColor: '#FFF',
     borderTopWidth: 1,
     borderTopColor: '#FFE0E0',
   },
@@ -114,74 +78,70 @@ const styles = StyleSheet.create<StylesProps>({
     backgroundColor: '#FFF1F1',
     borderRadius: 24,
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginRight: 8,
-    maxHeight: 100,
+    paddingVertical: 10,
     fontSize: 16,
     color: '#000',
+    marginRight: 8,
   },
   button: {
-    backgroundColor: '#FF5733',
+    backgroundColor: '#9C2A25',
     borderRadius: 24,
     width: 60,
     justifyContent: 'center',
     alignItems: 'center',
   },
   buttonDisabled: {
-    backgroundColor: '#FFAA99',
+    backgroundColor: '#D99999',
   },
   buttonText: {
     color: '#fff',
-    fontWeight: 'bold',
+    fontWeight: '600',
   },
   errorContainer: {
-    backgroundColor: '#FFEEEE',
+    backgroundColor: '#FFE6E6',
     borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    padding: 12,
+    marginTop: 8,
     borderLeftWidth: 4,
-    borderLeftColor: '#FF5733',
+    borderLeftColor: '#9C2A25',
   },
   errorText: {
-    color: '#FF5733',
+    color: '#9C2A25',
     fontSize: 14,
   },
   suggestionsContainer: {
-    marginVertical: 16,
+    marginBottom: 16,
   },
   suggestionsTitle: {
-    fontSize: 16,
-    fontWeight: '500',
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#555',
     marginBottom: 8,
-    color: '#888',
   },
   suggestionButton: {
-    backgroundColor: '#fff',
-    paddingHorizontal: 16,
+    backgroundColor: '#FFF',
+    paddingHorizontal: 14,
     paddingVertical: 8,
-    borderRadius: 16,
+    borderRadius: 20,
     marginRight: 8,
     borderWidth: 1,
-    borderColor: '#FF5733',
+    borderColor: '#9C2A25',
   },
   suggestionText: {
-    color: '#FF5733',
+    color: '#9C2A25',
+    fontWeight: '500',
   },
   placeholderContainer: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 16,
+    backgroundColor: 'transparent',
+    borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    height: 120,
-    borderWidth: 1,
-    borderColor: '#FFE0E0',
-    borderStyle: 'dashed',
+    marginVertical: 32,
   },
   placeholderText: {
-    color: '#888',
-    fontSize: 16,
+    fontSize: 15,
+    color: '#999',
+    fontStyle: 'italic',
   },
 });
 
