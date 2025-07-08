@@ -35,6 +35,8 @@ def extract_text_from_pdf(file_path: str) -> str:
             text += page_text + "\n"
         return text.strip()
     finally:
+        if doc:
+            doc.close()  # Close the file before removing
         os.remove(file_path)
 
 def is_text_readable(text: str) -> bool:
@@ -90,23 +92,38 @@ def analyze_cbc_report(rbc, wbc, platelet):
     return "good"
 
 @app.post("/analyze-reports")
-def analyze_cbc_only(report_urls: ReportURLs):
-    if len(report_urls.urls) != 1:
-        raise HTTPException(status_code=400, detail="Exactly one report should be uploaded")
+def analyze_blood_reports(report_urls: ReportURLs):
+    if len(report_urls.urls) != 3:
+        raise HTTPException(status_code=400, detail="Please provide exactly 3 report URLs")
 
-    url = report_urls.urls[0]
+    texts = {}
+    readability = {}
 
-    pdf_path = download_pdf(url)
-    text = extract_text_from_pdf(pdf_path)
+    for url in report_urls.urls:
+        pdf_path = download_pdf(url)
+        text = extract_text_from_pdf(pdf_path)
+        label = classify_report(text)
 
-    if not is_text_readable(text):
-        raise HTTPException(status_code=400, detail="The report is not readable")
+        if label in texts:
+            raise HTTPException(status_code=400, detail="Duplicate report types detected")
+        if label == "unknown":
+            raise HTTPException(status_code=400, detail="Could not classify one of the reports")
 
-    report_type = classify_report(text)
-    if report_type != "cbc":
-        raise HTTPException(status_code=400, detail="Uploaded report is not a CBC report")
+        texts[label] = text
+        readability[label] = is_text_readable(text)
 
-    rbc, wbc, platelet = extract_cbc_values(text)
-    health = analyze_cbc_report(rbc, wbc, platelet)
+    if len(texts) != 3:
+        raise HTTPException(status_code=400, detail="Missing one or more report types")
 
-    return { "health": health }
+    eligible, reasons = analyze_reports(
+        cbc_text=texts["cbc"],
+        hep_b_text=texts["hep_b"],
+        hep_c_text=texts["hep_c"]
+    )
+
+    return {
+        "readability": readability,
+        "eligibility": eligible,
+        "reasons": reasons if not eligible else ["All parameters appear normal"],
+        "classified_reports": list(texts.keys())
+    }

@@ -7,22 +7,23 @@ export const createStyle = (theme: CustomTheme) =>
     homeWrapper: {
       display: 'flex',
       flex: 1,
-      backgroundColor:'white',
+      backgroundColor: 'white',
     },
 
     filterContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      paddingLeft:3,
-      paddingRight:3,
+      paddingLeft: 3,
+      paddingRight: 3,
       marginTop: 15,
       marginBottom: 10,
+      
     },
 
     filterButton: {
       paddingVertical: 6,
-      paddingHorizontal: 21,
+      paddingHorizontal: 26,
       borderRadius: 20,
       borderWidth: 1,
       borderColor: '#D1D1D1',

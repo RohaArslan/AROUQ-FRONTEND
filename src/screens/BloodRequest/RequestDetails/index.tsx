@@ -13,6 +13,7 @@ import {useDispatch} from 'react-redux';
 import {setSelectedBloodRequest} from '../../../redux/slice/selectedRequestSlice';
 import {replace} from '../../../navigations/MainNavigator';
 import Fonts from '../../../styles/font';
+import { ScrollView } from 'react-native-gesture-handler';
 
 type RequestType = {
   params: {
@@ -33,7 +34,16 @@ const RequestDetails = () => {
 
   const handleRefer = async () => {
     try {
-      const message = `Urgent Blood Request!\n\nBlood Group: ${data.bloodGroup}\nHospital: ${data.hospitalName}\nNeeded: ${data.amount} pints\n\nHelp save a life!`;
+      const message = `🔴 *Urgent Blood Request!*\n
+  🩸 Blood Group: ${data.bloodGroup}
+  🏥 Hospital: ${data.hospitalName}
+  💉 Required: ${data.amount} pints
+  🕒 Needed By: ${data.dateTime}
+  
+  Download the AROUQ app to help or request more: 
+https://drive.google.com/drive/folders/1Ddhca_8Nxu91_ZzVBHkGMubtljmFpdXe?usp=sharing  
+  Help save a life today! ❤️`;
+
       await Share.share({
         message,
         title: 'Blood Donation Request',
@@ -42,6 +52,7 @@ const RequestDetails = () => {
       console.error('Error sharing referral:', error);
     }
   };
+  
 
   const handleGetDirection = async () => {
     dispatch(setSelectedBloodRequest(data));
@@ -49,6 +60,11 @@ const RequestDetails = () => {
   };
 
   return (
+    <ScrollView
+  contentContainerStyle={{ flexGrow: 1 }}
+  showsVerticalScrollIndicator={false}
+  keyboardShouldPersistTaps="handled"
+>
     <View>
       <View style={style.header}>
         <View></View>
@@ -177,6 +193,7 @@ const RequestDetails = () => {
         )}
       </View>
     </View>
+    </ScrollView>
   );
 };
 

@@ -36,7 +36,7 @@ export const createStyle = (theme: CustomTheme) =>
 
     filterButton: {
       paddingVertical: 6,
-      paddingHorizontal: 17,
+      paddingHorizontal: 20,
       borderRadius: 20,
       borderWidth: 1,
       borderColor: '#D1D1D1',

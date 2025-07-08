@@ -22,7 +22,7 @@ const DonationHistoryScreen = () => {
         <Pressable
           onPress={() => navigation.goBack()}
           style={styles.backButton}>
-          <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
+          <MaterialCommunityIcons name="chevron-left" size={28} color="black" />
         </Pressable>
 
         {/* 🔹 Title */}

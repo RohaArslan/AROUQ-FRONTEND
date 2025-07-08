@@ -148,7 +148,14 @@ const Home = () => {
     filterBy: filterType,
     nearestValue: selectedDistance,
   });
-
+  const visibleRequests = filtered.filter(
+    item =>
+      getTimeLeft(item.dateTime) !== 'Expired' &&
+      item.requestStatus !== 'accepted' &&
+      item.requestStatus !== 'completed' &&
+      item.createdBy._id !== user._id,
+  );
+  
   const handleCompleteRequest = () => {
     webSocketSingleton.handleCompleteRequest(selectedBloodRequest);
   };
@@ -240,25 +247,51 @@ const Home = () => {
       ) : !selectedBloodRequest?.name?.length ? (
         <>
           {/* Filter Bar */}
+          {/* Filter Bar with Horizontal Scroll */}
           <View style={styles.filterContainer}>
-            {['recent', 'nearest', 'farthest', 'urgent'].map((type: any) => (
-              <TouchableOpacity
-                key={type}
-                onPress={() => handleFilterPress(type)}
-                style={[
-                  styles.filterButton,
-                  filterType === type && styles.selectedFilterButton,
-                ]}>
-                <Text
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              >
+              {['recent', 'nearest', 'farthest', 'urgent'].map((type: any) => (
+                <TouchableOpacity
+                  key={type}
+                  onPress={() => handleFilterPress(type)}
                   style={[
-                    styles.filterText,
-                    filterType === type && styles.selectedFilterText,
+                    styles.filterButton,
+                    filterType === type && styles.selectedFilterButton,
                   ]}>
-                  {type.charAt(0).toUpperCase() + type.slice(1)}
-                </Text>
-              </TouchableOpacity>
-            ))}
+                  <Text
+                    style={[
+                      styles.filterText,
+                      filterType === type && styles.selectedFilterText,
+                    ]}>
+                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
           </View>
+          {/* <View style={styles.filterContainer}>
+              
+              {['recent', 'nearest', 'farthest', 'urgent'].map((type: any) => (
+                <TouchableOpacity
+                  key={type}
+                  onPress={() => handleFilterPress(type)}
+                  style={[
+                    styles.filterButton,
+                    filterType === type && styles.selectedFilterButton,
+                  ]}>
+                  <Text
+                    style={[
+                      styles.filterText,
+                      filterType === type && styles.selectedFilterText,
+                    ]}>
+                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View> */}
 
           {/* Filtered Blood Requests */}
           <ScrollView>
@@ -267,7 +300,7 @@ const Home = () => {
                 animating={true}
                 color={isDarkMode ? '#FD7E14' : '007BFF'}
               />
-            ) : filtered.length === 0 ? (
+            ) : visibleRequests.length === 0 ? (
               <Text style={{textAlign: 'center', marginTop: 20}}>
                 No matching requests found
               </Text>

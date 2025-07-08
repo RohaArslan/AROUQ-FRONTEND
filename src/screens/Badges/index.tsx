@@ -63,7 +63,7 @@ const BadgesScreen = () => {
         }}>
         <Icon
           onPress={() => navigation.goBack()}
-          name="arrow-left"
+          name="chevron-left"
           size={25}
           color={'#000'}
         />

@@ -1,5 +1,5 @@
 // src/screens/faqAgent/FaqAgentScreen.tsx
-import React, {useState, useEffect} from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -10,30 +10,34 @@ import {
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
-  Alert,
+  Keyboard,
 } from 'react-native';
-import {askFaqAgent} from './faqAgent';
+import {askFaqAgentCached as askFaqAgent} from '../faqAgent/cachedFaqAgent';
+
+
 import styles from './FaqAgentStyles';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {Keyboard} from 'react-native';
+
+interface Message {
+  role: 'user' | 'bot';
+  content: string;
+}
+
 interface FaqAgentScreenProps {
   navigation: any;
 }
 
 const FaqAgentScreen: React.FC<FaqAgentScreenProps> = ({navigation}) => {
   const [question, setQuestion] = useState<string>('');
-  const [answer, setAnswer] = useState<string>('');
+  const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
-
-  // Ref for the scroll view
-  const scrollViewRef = React.useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ScrollView>(null);
 
   const commonQuestions: string[] = [
     'How do I request blood?',
     'How do I become a donor?',
     'Is my data secure?',
-    'What is Emergency Mode?',
     'How often can I donate blood?',
   ];
 
@@ -42,36 +46,23 @@ const FaqAgentScreen: React.FC<FaqAgentScreenProps> = ({navigation}) => {
 
     setLoading(true);
     setError('');
-    setQuestion(questionText);
+    Keyboard.dismiss();
+
+    const userMessage: Message = {role: 'user', content: questionText};
+    setMessages(prev => [...prev, userMessage]);
+    setQuestion('');
 
     try {
-      console.log('Asking question:', questionText);
       const response = await askFaqAgent(questionText);
-      console.log('Received response type:', typeof response);
-      console.log(
-        'Response preview:',
-        typeof response === 'string'
-          ? response.substring(0, 100)
-          : JSON.stringify(response).substring(0, 100),
-      );
-
-      // Make sure response is a string
       const stringResponse =
         typeof response === 'string' ? response : JSON.stringify(response);
+      const botMessage: Message = {role: 'bot', content: stringResponse};
+      setMessages(prev => [...prev, botMessage]);
 
-      // Force a re-render by using a state update function
-      setAnswer(prevAnswer => {
-        console.log('Setting answer:', stringResponse);
-        return stringResponse;
-      });
-
-      // Force another update after a short delay
-      setTimeout(() => {
-        setAnswer(currentAnswer => {
-          console.log('Re-setting answer to force update');
-          return currentAnswer;
-        });
-      }, 100);
+      setTimeout(
+        () => scrollViewRef.current?.scrollToEnd({animated: true}),
+        300,
+      );
     } catch (err) {
       console.error('Error in handleAskQuestion:', err);
       setError('Unable to get an answer at this time. Please try again later.');
@@ -82,19 +73,13 @@ const FaqAgentScreen: React.FC<FaqAgentScreenProps> = ({navigation}) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Header with back button */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}>
-          <Icon name="arrow-back" size={24} color="#FF5733" />
+          <Icon name="chevron-back" size={24} color="#9C2A25" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>AROUQ FAQ Assistant</Text>
-
-        Debug button - remove in production
-        {/* <TouchableOpacity onPress={debugState}>
-          <Text style={{color: '#FF5733', fontSize: 12}}>Debug</Text>
-        </TouchableOpacity> */}
       </View>
 
       <KeyboardAvoidingView
@@ -105,7 +90,7 @@ const FaqAgentScreen: React.FC<FaqAgentScreenProps> = ({navigation}) => {
           style={styles.scrollView}
           contentContainerStyle={{paddingBottom: 20}}>
           <Text style={styles.subtitle}>
-            Ask any question about the AROUQ app or blood donation
+            Ask anything about AROUQ or blood donation
           </Text>
 
           <View style={styles.suggestionsContainer}>
@@ -122,24 +107,25 @@ const FaqAgentScreen: React.FC<FaqAgentScreenProps> = ({navigation}) => {
             </ScrollView>
           </View>
 
-          {/* Answer display - with conditional rendering and debug info */}
-          {answer ? (
-            <View style={styles.answerContainer}>
-              <Text style={styles.questionLabel}>Your question:</Text>
-              <Text style={styles.questionText}>{question}</Text>
-              <Text style={styles.answerLabel}>Answer:</Text>
-              <Text style={styles.answerText}>{answer}</Text>
-
-              {/* Debug info - remove in production */}
-              <Text style={{fontSize: 10, color: '#888', marginTop: 8}}>
-                Answer length: {answer.length} chars
-              </Text>
-            </View>
-          ) : (
+          {messages.length === 0 && !error ? (
             <View style={styles.placeholderContainer}>
               <Text style={styles.placeholderText}>
                 Ask a question to get started
               </Text>
+            </View>
+          ) : (
+            <View style={styles.chatContainer}>
+              {messages.map((msg, idx) => (
+                <View
+                  key={idx}
+                  style={
+                    msg.role === 'user'
+                      ? [styles.messageBubble, styles.userMessage]
+                      : [styles.messageBubble, styles.botMessage]
+                  }>
+                  <Text style={styles.messageText}>{msg.content}</Text>
+                </View>
+              ))}
             </View>
           )}
 
@@ -156,6 +142,7 @@ const FaqAgentScreen: React.FC<FaqAgentScreenProps> = ({navigation}) => {
             value={question}
             onChangeText={setQuestion}
             placeholder="Type your question here..."
+            placeholderTextColor="#999"
             multiline
           />
           <TouchableOpacity

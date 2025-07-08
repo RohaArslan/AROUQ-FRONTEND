@@ -45,6 +45,11 @@ const ProfileScreen = () => {
       style={styles.scrollContainer}
       contentContainerStyle={styles.container}
       keyboardShouldPersistTaps="handled">
+      <Pressable
+        style={styles.backButton}
+        onPress={() => navigation.navigate('Home')}>
+        <MaterialCommunityIcons name="chevron-left" size={28} color="black" />
+      </Pressable>
       {/* 🔹 Profile Title */}
       <Text style={styles.title}>Your Profile</Text>
 
@@ -79,7 +84,11 @@ const ProfileScreen = () => {
         {renderOption('charity', 'Donations History', 'DonationHistoryScreen')}
         {renderOption('onepassword', 'Change Password', 'ChangePasswordScreen')}
         {renderOption('onepassword', 'Badges', 'Badges', 'award')}
-        {renderOption('file-document-outline', 'Terms & Conditions','TermsAndCondition')}
+        {renderOption(
+          'file-document-outline',
+          'Terms & Conditions',
+          'TermsAndCondition',
+        )}
         {renderOption(
           'alert-circle-outline',
           'Report a Problem',
@@ -111,6 +120,7 @@ const renderOption = (
   const navigation = useNavigation();
 
   return (
+    
     <Pressable
       style={({pressed}) => [
         styles.optionButton,

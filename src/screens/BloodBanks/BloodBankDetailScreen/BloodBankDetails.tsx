@@ -54,7 +54,7 @@ const BloodBankDetails = () => {
       <TouchableOpacity
         onPress={() => navigation.goBack()}
         style={styles.backButton}>
-        <Icon name="arrow-left" size={24} color="black" />
+        <Icon name="chevron-left" size={24} color="black" />
       </TouchableOpacity>
 
       {/* Bank Logo */}

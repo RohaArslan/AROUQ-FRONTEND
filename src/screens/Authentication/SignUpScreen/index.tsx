@@ -202,7 +202,7 @@ const SignUpScreen = () => {
         keyboardShouldPersistTaps="handled">
         <Icon
           onPress={() => navigation.navigate('SignInScreen')}
-          name="arrow-left"
+          name="chevron-left"
           size={25}
           color={isDarkMode ? '#fff' : '#000'}
           style={styles.backArrow}

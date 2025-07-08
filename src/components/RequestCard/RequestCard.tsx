@@ -57,9 +57,20 @@ const RequestCard = ({
   const dispatch = useDispatch();
 
   const styles = createStyle(isDarkMode ? darkTheme : lightTheme);
+
   const handleRefer = async () => {
     try {
-      const message = `Urgent Blood Request!\n\nBlood Group: ${bloodGroup}\nHospital: ${hospitalName}\nNeeded: ${numberOfPints} pints\n\nHelp save a life!`;
+      const message = `🔴 *Urgent Blood Request!*\n
+  🩸 Blood Group: ${bloodGroup}
+  🏥 Hospital: ${hospitalName}
+  💉 Required: ${numberOfPints} pints
+  🕒 Needed By: ${dateTime}
+  
+  Download the AROUQ app to help or request more: 
+ https://drive.google.com/drive/folders/1Ddhca_8Nxu91_ZzVBHkGMubtljmFpdXe?usp=sharing
+  
+  Help save a life today! ❤️`;
+
       await Share.share({
         message,
         title: 'Blood Donation Request',
@@ -68,7 +79,6 @@ const RequestCard = ({
       console.error('Error sharing referral:', error);
     }
   };
-
   const handleCancelRequest = () => {
     item && webSocketSingleton.handleCancelRequest(item);
     Toast.show('Request Canceled');

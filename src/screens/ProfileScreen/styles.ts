@@ -107,6 +107,21 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginLeft: 10,
   },
+  backButton: {
+    position: 'absolute',
+    top: 16,
+    left: 11,
+    zIndex: 1,
+    padding: 8,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginTop: 11, 
+    marginBottom: 20,
+    paddingHorizontal: 40, // Add padding to account for back button
+  },
 });
 
 export default styles;

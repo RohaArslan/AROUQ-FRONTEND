@@ -15,7 +15,7 @@ const EligibilityInfo = () => {
     <View>
       <View style={styles.trackingHeader}>
         <Pressable onPress={() => navigation.goBack()}>
-          <MaterialCommunityIcons name="arrow-left" size={28} color="black" />
+          <MaterialCommunityIcons name="chevron-left" size={28} color="black" />
         </Pressable>
         <Text style={styles.headerText}>Track Your Eligibility</Text>
         <View></View>
