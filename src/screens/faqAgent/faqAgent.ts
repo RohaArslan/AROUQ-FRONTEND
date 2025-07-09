@@ -2,7 +2,7 @@
 
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { OPENAI_API_KEY } from '../../constants';
+import {OPENAI_API_KEY} from '../../constants';
 
 const OPENAI_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
 const API_KEY = OPENAI_API_KEY;
@@ -13,14 +13,31 @@ if (!API_KEY) {
   );
 }
 
-// Helper to normalize text for matching
 const normalizeText = (text: string) =>
   text
     .toLowerCase()
     .replace(/[^a-z0-9\s]/gi, '')
     .trim();
 
-// Bilingual fallback responses keyed by keywords
+const checkDistress = (text: string) => {
+  const distressKeywords = [
+    'worried',
+    'anxious',
+    'scared',
+    'afraid',
+    'tension',
+    'stress',
+    'help',
+    'emergency',
+    'panic',
+    'در',
+    'فکر',
+    'پریشانی',
+  ];
+  const normalized = normalizeText(text);
+  return distressKeywords.some(word => normalized.includes(word));
+};
+
 const FALLBACK_RESPONSES: Record<string, string> = {
   default:
     "Sorry, I'm unable to connect right now. Please check your connection or try again later. Meanwhile, you can explore the given questions above or contact our support team for assistance.\n\nمعذرت، فی الحال میں کنکشن قائم نہیں کر پا رہا ہوں۔ براہ کرم اپنا انٹرنیٹ کنکشن چیک کریں یا بعد میں دوبارہ کوشش کریں۔ آپ اوپر دی گئی سوالات دیکھ سکتے ہیں یا سپورٹ ٹیم سے رابطہ کر سکتے ہیں۔",
@@ -76,29 +93,32 @@ You can add these reports at signup or update them anytime from your profile.
 4۔ اپنی رپورٹس اپلوڈ کریں۔
 اس وقت ایپ چغتائی لیب کی رپورٹس سپورٹ کرتی ہے۔
 آپ سائن اپ کے وقت یا بعد میں بھی اپ ڈیٹ کر سکتے ہیں۔`,
+
+  'chat donor': `To chat with a user after your request is accepted:
+1. Tap the message icon on the home screen.
+2. You will see a list of chats.
+3. Select the chat for the user who accepted your request to start messaging.
+
+درخواست منظور ہونے کے بعد کسی صارف سے چیٹ کرنے کے لیے:
+1۔ ہوم اسکرین پر موجود پیغام (message) آئیکن پر ٹیپ کریں۔
+2۔ چیٹ کی فہرست ظاہر ہوگی۔
+3۔ اس صارف کی چیٹ منتخب کریں جس نے آپ کی درخواست قبول کی ہو، اور پیغام رسانی شروع کریں۔`,
 };
 
 function findFallbackResponse(question: string): string | null {
   const normalizedQuestion = normalizeText(question);
-
   for (const key of Object.keys(FALLBACK_RESPONSES)) {
     if (key === 'default') continue;
     const keywords = key.split(' ');
     const allKeywordsFound = keywords.every(kw =>
       normalizedQuestion.includes(kw),
     );
-    if (allKeywordsFound) {
-      return FALLBACK_RESPONSES[key];
-    }
+    if (allKeywordsFound) return FALLBACK_RESPONSES[key];
   }
-
   for (const key of Object.keys(FALLBACK_RESPONSES)) {
     if (key === 'default') continue;
-    if (normalizedQuestion.includes(key)) {
-      return FALLBACK_RESPONSES[key];
-    }
+    if (normalizedQuestion.includes(key)) return FALLBACK_RESPONSES[key];
   }
-
   return null;
 }
 
@@ -115,37 +135,55 @@ const ensureStringResponse = (response: any): string => {
   return String(response);
 };
 
-const SYSTEM_PROMPT = `You are a friendly and helpful virtual assistant serving as the official user manual for the AROUQ blood donation app. When users ask questions, provide clear, step-by-step instructions or explanations in both English and Urdu about the app’s features, including:
-- How to request blood
-- How to become a donor
-- Browsing blood banks
-- Managing profile and uploading reports (CBC, Chughtai lab support)
-- Receiving notifications
-- Data privacy and safety
+const BASE_SYSTEM_PROMPT = `
+You are AROUQ Assistant — a warm, empathetic, and bilingual (English + Urdu) virtual helper for users of the AROUQ Blood Donation App.
 
-Make sure both language sections are easy to read and separated. Use simple language, be empathetic, and avoid technical jargon. If the user's question is unclear or outside the scope, politely suggest exploring the Help section or contacting support. Keep answers concise but informative to help users feel confident and supported while using the app.`;
+Respond to user queries about:
+- How to donate/request blood
+- How to use the app (chatting with donors, uploading reports, updating profile, notification settings)
+- Blood donation intervals, eligibility, and safety
+- Profile management
+- Chat features after a request is accepted
+- Any user distress (e.g., stress, worry, confusion)
+
+Always respond with:
+**1. English explanation first** (clear, step-by-step)
+**2. Urdu translation immediately after**
+
+⚠️ Format the response into two clearly labeled sections:  
+ENGLISH:  
+<English answer>  
+  
+اردو:  
+<Urdu answer>  
+
+Use kind, clear, and beginner-friendly language. Be calming if users are stressed. If a user’s question is outside your scope, politely guide them to contact support.
+
+Never make assumptions — ask follow-up questions if needed.
+`;
 
 export const askFaqAgent = async (question: string): Promise<string> => {
-  if (!API_KEY) {
-    return FALLBACK_RESPONSES.default;
-  }
+  if (!API_KEY) return FALLBACK_RESPONSES.default;
 
   const normalized = normalizeText(question);
   const cachedKey = `faq_cache_${normalized}`;
 
   try {
     const cached = await AsyncStorage.getItem(cachedKey);
-    if (cached) {
-      return cached + '\n\n(This answer was retrieved from cache.)';
-    }
+    if (cached) return cached + '\n\n(This answer was retrieved from cache.)';
   } catch (err) {
     console.warn('Failed to read cache:', err);
   }
 
   const fallback = findFallbackResponse(question);
-  if (fallback) {
+  if (fallback)
     return fallback + '\n\n(This is a saved response to save API usage.)';
-  }
+
+  const isDistressed = checkDistress(question);
+  const systemPrompt = isDistressed
+    ? BASE_SYSTEM_PROMPT +
+      '\n\nUser may be distressed. Respond with extra empathy, reassurance, and simple steps.'
+    : BASE_SYSTEM_PROMPT;
 
   try {
     const response = await axios.post(
@@ -153,14 +191,8 @@ export const askFaqAgent = async (question: string): Promise<string> => {
       {
         model: 'gpt-3.5-turbo',
         messages: [
-          {
-            role: 'system',
-            content: SYSTEM_PROMPT,
-          },
-          {
-            role: 'user',
-            content: question,
-          },
+          {role: 'system', content: systemPrompt},
+          {role: 'user', content: question},
         ],
         temperature: 0.5,
         max_tokens: 300,
@@ -186,14 +218,12 @@ export const askFaqAgent = async (question: string): Promise<string> => {
     return finalMessage;
   } catch (error) {
     console.error('FAQ Agent API error:', error);
-
     const fallbackOnError = findFallbackResponse(question);
     if (fallbackOnError) {
       return (
         fallbackOnError + '\n\n(This is a saved response. API request failed.)'
       );
     }
-
     return FALLBACK_RESPONSES.default;
   }
 };
