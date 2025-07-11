@@ -39,6 +39,7 @@ const RequestDetails = () => {
   🏥 Hospital: ${data.hospitalName}
   💉 Required: ${data.amount} pints
   🕒 Needed By: ${data.dateTime}
+   For: ${data.reason}
   
   Download the AROUQ app to help or request more: 
 https://drive.google.com/drive/folders/1Ddhca_8Nxu91_ZzVBHkGMubtljmFpdXe?usp=sharing  
