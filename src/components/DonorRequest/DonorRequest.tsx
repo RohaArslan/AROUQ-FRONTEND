@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Animated, Image} from 'react-native';
 import {Text, View} from 'react-native';
 import Images from '../../assets/images';
@@ -30,6 +30,12 @@ const DonorRequest = ({
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const dispatch = useDispatch();
   const {user} = useAppSelector(state => state.user);
+  const [showWarning, setShowWarning] = useState(false);
+  const [pendingAccept, setPendingAccept] = useState<{
+    id: string;
+    reqId: string;
+  } | null>(null);
+
   const {bloodRequest} = useAppSelector(state => state.bloodRequests);
   const currentReq = bloodRequest.find(req => req._id === reqId);
 
@@ -55,6 +61,15 @@ const DonorRequest = ({
       },
       reqId,
     );
+  };
+
+  const onAcceptPress = (payload: {id: string; reqId: string}) => {
+    if (health === 'bad') {
+      setPendingAccept(payload);
+      setShowWarning(true);
+    } else {
+      handleAcceptDonorRequest(payload);
+    }
   };
 
   useEffect(() => {
@@ -149,13 +164,47 @@ const DonorRequest = ({
         </Button>
 
         <Button
-          onPress={() => handleAcceptDonorRequest({id, reqId})}
+          onPress={() => onAcceptPress({id, reqId})}
           style={styles.confirmButton}
           buttonColor="#9C2A25"
           labelStyle={styles.buttonLabel}>
           Accept Donation
         </Button>
       </View>
+      {showWarning && (
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <Text style={styles.modalTitle}>Warning</Text>
+            <Text style={styles.modalText}>
+              This donor has been marked with bad health. Are you sure you want
+              to accept this donation?
+            </Text>
+            <View style={styles.modalButtons}>
+              <Button
+                onPress={() => {
+                  if (pendingAccept) handleAcceptDonorRequest(pendingAccept);
+                  setShowWarning(false);
+                  setPendingAccept(null);
+                }}
+                style={styles.confirmButton}
+                buttonColor="#4CAF50"
+                labelStyle={styles.buttonLabel}>
+                Accept Anyway
+              </Button>
+              <Button
+                onPress={() => {
+                  setShowWarning(false);
+                  setPendingAccept(null);
+                }}
+                style={styles.cancelButton}
+                buttonColor="#cc0033"
+                labelStyle={styles.buttonLabel}>
+                Cancel
+              </Button>
+            </View>
+          </View>
+        </View>
+      )}
     </Animated.View>
   );
 };
