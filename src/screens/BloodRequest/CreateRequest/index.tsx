@@ -230,7 +230,7 @@ const CreateRequestScreen = () => {
         <Text style={styles.errorText}>{errors.amount.message}</Text>
       )}
 
-      {/* Date and Time */}
+      Date and Time
       <Text style={styles.label}>Date and Time *</Text>
       <View>
         {/* <Text style={styles.inputHeader}>Date of Birth*</Text> */}

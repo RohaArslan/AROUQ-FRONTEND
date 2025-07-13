@@ -28,6 +28,7 @@ const createStyles = (theme: CustomTheme) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       width: '100%',
+  
     },
     dobPicker: {
       borderRadius: 10,
@@ -35,6 +36,8 @@ const createStyles = (theme: CustomTheme) =>
       borderWidth: 1,
       borderColor: '#A9A9A9',
       backgroundColor: '#FFF1F1',
+      width: '100%'
+      
     },
     dobtext: {
       color: '#888',

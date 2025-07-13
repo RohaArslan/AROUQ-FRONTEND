@@ -91,7 +91,7 @@ const ReportAProblem = () => {
 
       {/* 🔹 Submit Button */}
       <Pressable style={styles.submitButton} onPress={handleFeedbackSubmit}>
-        <Text style={styles.submitButtonText}>Submit Issue</Text>
+        <Text style={styles.submitButtonText}>Submit Issue by Mail</Text>
       </Pressable>
     </View>
   );
