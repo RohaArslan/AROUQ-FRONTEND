@@ -138,7 +138,7 @@ const filterRequests = ({
         .filter(r => r.status === 'Severe') // Only urgent status
         .sort(
           (a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.dateTime).getTime(),
+            new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime(),
         );
       break;
     case 'recent':
