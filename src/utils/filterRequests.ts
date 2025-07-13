@@ -128,15 +128,23 @@ const filterRequests = ({
         })
         .sort((a: any, b: any) => b.distance - a.distance); // sort farthest first
       break;
+    // case 'urgent':
+    //   filtered = filtered
+    //     .filter(r => r.amount > 3) // Urgency based on amount
+    //     .sort((a, b) => b.amount - a.amount);
+    //   break;
     case 'urgent':
       filtered = filtered
-        .filter(r => r.amount > 3) // Urgency based on amount
-        .sort((a, b) => b.amount - a.amount);
+        .filter(r => r.status === 'Severe') // Only urgent status
+        .sort(
+          (a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.dateTime).getTime(),
+        ); 
       break;
     case 'recent':
       filtered.sort(
-        (r: any, b: any) =>
-          new Date(r.createdAt).getTime() - new Date(b.dateTime).getTime(),
+        (a, b) =>
+          new Date(a.createdAt).getTime() - new Date(b.dateTime).getTime(),
       );
       break;
     default:

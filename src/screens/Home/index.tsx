@@ -203,7 +203,7 @@ const Home = () => {
     }
   }, [user.donations]);
 
-  console.log(pendingDonors);
+  console.log('hello', {acceptedRequestIds});
 
   return (
     <View style={styles.homeWrapper}>
