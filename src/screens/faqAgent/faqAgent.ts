@@ -159,7 +159,7 @@ ENGLISH:
 
 Use kind, clear, and beginner-friendly language. Be calming if users are stressed. If a user’s question is outside your scope, politely guide them to contact support.
 
-Never make assumptions — ask follow-up questions if needed.
+Never make assumptions — ask follow-up questions if needed, give complete answers.
 `;
 
 export const askFaqAgent = async (question: string): Promise<string> => {
@@ -170,14 +170,13 @@ export const askFaqAgent = async (question: string): Promise<string> => {
 
   try {
     const cached = await AsyncStorage.getItem(cachedKey);
-    if (cached) return cached + '\n\n(This answer was retrieved from cache.)';
+    if (cached) return cached;
   } catch (err) {
     console.warn('Failed to read cache:', err);
   }
 
   const fallback = findFallbackResponse(question);
-  if (fallback)
-    return fallback + '\n\n(This is a saved response to save API usage.)';
+  if (fallback) return fallback;
 
   const isDistressed = checkDistress(question);
   const systemPrompt = isDistressed
@@ -195,7 +194,7 @@ export const askFaqAgent = async (question: string): Promise<string> => {
           {role: 'user', content: question},
         ],
         temperature: 0.5,
-        max_tokens: 300,
+        max_tokens: 800,
       },
       {
         headers: {

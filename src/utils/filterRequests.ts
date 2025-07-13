@@ -139,14 +139,15 @@ const filterRequests = ({
         .sort(
           (a, b) =>
             new Date(b.createdAt).getTime() - new Date(a.dateTime).getTime(),
-        ); 
+        );
       break;
     case 'recent':
       filtered.sort(
         (a, b) =>
-          new Date(a.createdAt).getTime() - new Date(b.dateTime).getTime(),
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
       );
       break;
+
     default:
       return requests;
   }

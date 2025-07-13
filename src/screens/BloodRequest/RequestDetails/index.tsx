@@ -14,6 +14,7 @@ import {setSelectedBloodRequest} from '../../../redux/slice/selectedRequestSlice
 import {replace} from '../../../navigations/MainNavigator';
 import Fonts from '../../../styles/font';
 import {ScrollView} from 'react-native-gesture-handler';
+import {formatISOTime} from '../../../utils/format-time';
 
 type RequestType = {
   params: {
@@ -38,7 +39,7 @@ const RequestDetails = () => {
   🩸 Blood Group: ${data.bloodGroup}
   🏥 Hospital: ${data.hospitalName}
   💉 Required: ${data.amount} pints
-  🕒 Needed By: ${data.dateTime}
+  🕒 Needed By: ${formatISOTime(data.dateTime)}
    For: ${data.reason}
   
   Download the AROUQ app to help or request more: 
