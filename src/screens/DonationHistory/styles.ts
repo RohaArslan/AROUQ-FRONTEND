@@ -24,7 +24,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: 'bold',
     textAlign: 'center',
-    flex: 1, // Allows title to stake available space and stay centered
     color: '#000',
   },
 

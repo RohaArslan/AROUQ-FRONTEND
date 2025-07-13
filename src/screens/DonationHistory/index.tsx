@@ -27,6 +27,7 @@ const DonationHistoryScreen = () => {
 
         {/* 🔹 Title */}
         <Text style={styles.title}>Donation History</Text>
+        <View></View>
       </View>
 
       {/* 🔹 Lives Saved (Dynamic Number) */}
