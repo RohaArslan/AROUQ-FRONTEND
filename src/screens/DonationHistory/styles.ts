@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     color: '#000',
+    marginRight: 35,
   },
 
   /** 🔹 Lives Saved Section */
