@@ -35,8 +35,6 @@ def extract_text_from_pdf(file_path: str) -> str:
             text += page_text + "\n"
         return text.strip()
     finally:
-        if doc:
-            doc.close()  # Close the file before removing
         os.remove(file_path)
 
 def is_text_readable(text: str) -> bool:
@@ -79,6 +77,7 @@ def extract_cbc_values(text: str):
                 platelet = numbers[-1]  # Use as-is; no multiplication
 
     return rbc, wbc, platelet
+
 def analyze_cbc_report(rbc, wbc, platelet):
     print("Extracted values:", rbc, wbc, platelet)
     if rbc is None or wbc is None or platelet is None:
@@ -91,39 +90,46 @@ def analyze_cbc_report(rbc, wbc, platelet):
         return "bad"
     return "good"
 
-@app.post("/analyze-reports")
-def analyze_blood_reports(report_urls: ReportURLs):
-    if len(report_urls.urls) != 3:
-        raise HTTPException(status_code=400, detail="Please provide exactly 3 report URLs")
+@app.post("/analyze-report")
+def analyze_blood_report(report_urls: ReportURLs):
+    # Only one string will be in the array
+    if not report_urls.urls or len(report_urls.urls) == 0:
+        raise HTTPException(status_code=400, detail="No report URL provided")
+    url = report_urls.urls[0]
+    pdf_path = download_pdf(url)
+    text = extract_text_from_pdf(pdf_path)
+    label = classify_report(text)
 
-    texts = {}
-    readability = {}
+    if label == "unknown":
+        raise HTTPException(status_code=400, detail="Could not classify the report")
 
-    for url in report_urls.urls:
-        pdf_path = download_pdf(url)
-        text = extract_text_from_pdf(pdf_path)
-        label = classify_report(text)
+    readability = is_text_readable(text)
 
-        if label in texts:
-            raise HTTPException(status_code=400, detail="Duplicate report types detected")
-        if label == "unknown":
-            raise HTTPException(status_code=400, detail="Could not classify one of the reports")
-
-        texts[label] = text
-        readability[label] = is_text_readable(text)
-
-    if len(texts) != 3:
-        raise HTTPException(status_code=400, detail="Missing one or more report types")
-
-    eligible, reasons = analyze_reports(
-        cbc_text=texts["cbc"],
-        hep_b_text=texts["hep_b"],
-        hep_c_text=texts["hep_c"]
-    )
-
-    return {
+    result = {
         "readability": readability,
-        "eligibility": eligible,
-        "reasons": reasons if not eligible else ["All parameters appear normal"],
-        "classified_reports": list(texts.keys())
+        "classified_report": label,
     }
+
+    if label == "cbc":
+        rbc, wbc, platelet = extract_cbc_values(text)
+        cbc_status = analyze_cbc_report(rbc, wbc, platelet)
+        result["cbc_values"] = {
+            "rbc": rbc,
+            "wbc": wbc,
+            "platelet": platelet
+        }
+        result["cbc_status"] = cbc_status
+        if cbc_status == "good":
+            result["eligibility"] = True
+            result["reasons"] = ["All parameters appear normal"]
+        elif cbc_status == "normal":
+            result["eligibility"] = None
+            result["reasons"] = ["Incomplete data, unable to determine eligibility"]
+        else:
+            result["eligibility"] = False
+            result["reasons"] = ["CBC parameters out of normal range"]
+    else:
+        result["eligibility"] = None
+        result["reasons"] = ["Report type not supported for analysis"]
+
+    return result
