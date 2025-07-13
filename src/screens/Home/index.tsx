@@ -155,25 +155,24 @@ const Home = () => {
       item.requestStatus !== 'completed' &&
       item.createdBy._id !== user._id,
   );
-  
+
   const handleCompleteRequest = () => {
     webSocketSingleton.handleCompleteRequest(selectedBloodRequest);
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      getAllRequests();
+  useEffect(() => {
+    getAllRequests();
 
-      if (!selectedBloodRequest) {
-        setDestination({latitude: 0, longitude: 0});
-      } else {
-        setDestination({
-          latitude: selectedBloodRequest?.coordinates?.lat ?? 0,
-          longitude: selectedBloodRequest?.coordinates?.lng ?? 0,
-        });
-      }
-    }, []),
-  );
+    if (!selectedBloodRequest) {
+      setDestination({latitude: 0, longitude: 0});
+    } else {
+      setDestination({
+        latitude: selectedBloodRequest?.coordinates?.lat ?? 0,
+        longitude: selectedBloodRequest?.coordinates?.lng ?? 0,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const allRejected = acceptedRequestIds.every(
@@ -249,10 +248,7 @@ const Home = () => {
           {/* Filter Bar */}
           {/* Filter Bar with Horizontal Scroll */}
           <View style={styles.filterContainer}>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              >
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               {['recent', 'nearest', 'farthest', 'urgent'].map((type: any) => (
                 <TouchableOpacity
                   key={type}

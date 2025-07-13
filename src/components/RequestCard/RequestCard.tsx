@@ -20,6 +20,7 @@ import {Toast} from 'react-native-toast-notifications';
 import {useDispatch} from 'react-redux';
 import {clearDonor} from '../../redux/slice/donorSlice';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // add this at the top
+import ErrorToast from '../ErrorToast';
 
 type RequestCardType = {
   item?: BloodRequest;
@@ -253,7 +254,15 @@ const RequestCard = ({
         <View style={styles.buttonContainer}>
           {showChatButton && (
             <TouchableOpacity
-              onPress={() => acceptReq && item && acceptReq(item)}
+              onPress={() => {
+                if (user?.bloodReports && user.bloodReports.length > 0) {
+                  if (acceptReq && item) {
+                    acceptReq(item);
+                  }
+                } else {
+                  ErrorToast('Please upload your blood report first');
+                }
+              }}
               style={styles.chatButton}>
               <Text disabled={user?.eligible} style={styles.chatButtonText}>
                 Accept Request

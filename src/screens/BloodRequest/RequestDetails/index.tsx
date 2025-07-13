@@ -13,7 +13,7 @@ import {useDispatch} from 'react-redux';
 import {setSelectedBloodRequest} from '../../../redux/slice/selectedRequestSlice';
 import {replace} from '../../../navigations/MainNavigator';
 import Fonts from '../../../styles/font';
-import { ScrollView } from 'react-native-gesture-handler';
+import {ScrollView} from 'react-native-gesture-handler';
 
 type RequestType = {
   params: {
@@ -53,7 +53,6 @@ https://drive.google.com/drive/folders/1Ddhca_8Nxu91_ZzVBHkGMubtljmFpdXe?usp=sha
       console.error('Error sharing referral:', error);
     }
   };
-  
 
   const handleGetDirection = async () => {
     dispatch(setSelectedBloodRequest(data));
@@ -62,138 +61,169 @@ https://drive.google.com/drive/folders/1Ddhca_8Nxu91_ZzVBHkGMubtljmFpdXe?usp=sha
 
   return (
     <ScrollView
-  contentContainerStyle={{ flexGrow: 1 }}
-  showsVerticalScrollIndicator={false}
-  keyboardShouldPersistTaps="handled"
->
-    <View>
-      <View style={style.header}>
-        <View></View>
-        <Text style={style.headerText}>  </Text>
-        <Text style={style.headerText}>Request Details</Text>
-        <MaterialCommunityIcons
-          onPress={() => navigation.goBack()}
-          name="close"
-          color={'#000'}
-          size={30}
-        />
-      </View>
-      <View style={style.reqDetailWrapper}>
-        <View style={style.bloodGroupWrapper}>
-          <Text style={style.bloodGroup}>{data.bloodGroup}</Text>
+      contentContainerStyle={{flexGrow: 1}}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled">
+      <View>
+        <View style={style.header}>
+          <View></View>
+          <Text style={style.headerText}> </Text>
+          <Text style={style.headerText}>Request Details</Text>
+          <MaterialCommunityIcons
+            onPress={() => navigation.goBack()}
+            name="close"
+            color={'#000'}
+            size={30}
+          />
         </View>
-        <Text style={style.timeLeft}>{getTimeLeft(data.dateTime)}</Text>
-        <Text>{distance} km Away</Text>
-      </View>
-
-      <View style={style.pageFormat}>
-        {/* Grouped wrapper starts here */}
-        <View style={style.infoGroupWrapper}>
-          <View style={style.reqInfoWrapper}>
-            <View style={style.infoWrapper}>
-              <View style={style.iconWrapper}>
-                <MaterialCommunityIcons name="timelapse" color={'#000'} size={20} />
-              </View>
-              <Text>Time</Text>
-            </View>
-            <Text>{moment(data.dateTime).format('MMM D, YYYY - h:mm A')}</Text>
+        <View style={style.reqDetailWrapper}>
+          <View style={style.bloodGroupWrapper}>
+            <Text style={style.bloodGroup}>{data.bloodGroup}</Text>
           </View>
-
-          <View style={style.reqInfoWrapper}>
-            <View style={style.infoWrapper}>
-              <View style={style.iconWrapper}>
-                <MaterialCommunityIcons name="compass-outline" color={'#000'} size={20} />
-              </View>
-              <Text>Location</Text>
-            </View>
-            <Text style={style.hospitalName}>{data.hospitalName}</Text>
-          </View>
-
-          <View style={style.reqInfoWrapper}>
-            <View style={style.infoWrapper}>
-              <View style={style.iconWrapper}>
-                <MaterialCommunityIcons name="blood-bag" color={'#000'} size={20} />
-              </View>
-              <Text>Units</Text>
-            </View>
-            <View style={style.bloodIcon}>
-              {[...Array(data.amount)].map((_, index) => (
-                <Image
-                  key={index + 'bloodIcon'}
-                  width={5}
-                  height={5}
-                  source={Images.bloodDrop}
-                  style={{objectFit: 'cover'}}
-                />
-              ))}
-            </View>
-          </View>
-
-          <View style={style.reqInfoWrapper}>
-            <View style={style.infoWrapper}>
-              <View style={style.iconWrapper}>
-                <MaterialCommunityIcons name="account-outline" color={'#000'} size={20} />
-              </View>
-              <Text>Patient Name</Text>
-            </View>
-            <Text>{data.name}</Text>
-          </View>
-
-          <View style={style.reqInfoWrapper}>
-            <View style={style.infoWrapper}>
-              <View style={style.iconWrapper}>
-                <MaterialCommunityIcons name="medical-bag" color={'#000'} size={20} />
-              </View>
-              <Text>Condition</Text>
-            </View>
-            <Text>{data.status}</Text>
-          </View>
+          <Text style={style.timeLeft}>{getTimeLeft(data.dateTime)}</Text>
+          <Text>{distance} km Away</Text>
         </View>
-        {/* Grouped wrapper ends here */}
 
-        {data?.acceptedBy?._id && (
-          <>
-            <Text
-              style={{
-                marginBottom: 10,
-                fontSize: 20,
-                fontFamily: Fonts.poppinsBold,
-              }}>
-              Donor Details
-            </Text>
+        <View style={style.pageFormat}>
+          {/* Grouped wrapper starts here */}
+          <View style={style.infoGroupWrapper}>
             <View style={style.reqInfoWrapper}>
               <View style={style.infoWrapper}>
-                <Text>Name</Text>
+                <View style={style.iconWrapper}>
+                  <MaterialCommunityIcons
+                    name="timelapse"
+                    color={'#000'}
+                    size={20}
+                  />
+                </View>
+                <Text>Time</Text>
               </View>
-              <Text>{data.acceptedBy.name}</Text>
+              <Text>
+                {moment(data.dateTime).format('MMM D, YYYY - h:mm A')}
+              </Text>
             </View>
-            <View style={style.reqInfoWrapper}>
-              <View style={style.infoWrapper}>
-                <Text>Phone Number</Text>
-              </View>
-              <Text>{data.acceptedBy.phoneNumber}</Text>
-            </View>
-            <View style={style.reqInfoWrapper}>
-              <View style={style.infoWrapper}>
-                <Text>Blood Group</Text>
-              </View>
-              <Text>{data.acceptedBy.bloodGroup}</Text>
-            </View>
-          </>
-        )}
 
-        {data.createdBy._id !== user._id && (
-          <View style={style.buttonContainer}>
-            <TouchableOpacity onPress={handleRefer} style={style.referButton}>
-              <Text style={style.referButtonText}>Refer</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={handleGetDirection} style={style.getDirection}>
-              <Text style={style.getDirectionText}>Get Directions</Text>
-            </TouchableOpacity>
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <View style={style.iconWrapper}>
+                  <MaterialCommunityIcons
+                    name="compass-outline"
+                    color={'#000'}
+                    size={20}
+                  />
+                </View>
+                <Text>Location</Text>
+              </View>
+              <Text style={style.hospitalName}>{data.hospitalName}</Text>
+            </View>
+
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <View style={style.iconWrapper}>
+                  <MaterialCommunityIcons
+                    name="blood-bag"
+                    color={'#000'}
+                    size={20}
+                  />
+                </View>
+                <Text>Units</Text>
+              </View>
+              <View style={style.bloodIcon}>
+                {[...Array(data.amount)].map((_, index) => (
+                  <Image
+                    key={index + 'bloodIcon'}
+                    width={5}
+                    height={5}
+                    source={Images.bloodDrop}
+                    style={{objectFit: 'cover'}}
+                  />
+                ))}
+              </View>
+            </View>
+
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <View style={style.iconWrapper}>
+                  <MaterialCommunityIcons
+                    name="account-outline"
+                    color={'#000'}
+                    size={20}
+                  />
+                </View>
+                <Text>Patient Name</Text>
+              </View>
+              <Text>{data.name}</Text>
+            </View>
+
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <View style={style.iconWrapper}>
+                  <MaterialCommunityIcons
+                    name="medical-bag"
+                    color={'#000'}
+                    size={20}
+                  />
+                </View>
+                <Text>Condition</Text>
+              </View>
+              <Text>{data.status}</Text>
+            </View>
+            <View style={style.reqInfoWrapper}>
+              <View style={style.infoWrapper}>
+                <View style={style.iconWrapper}>
+                  <MaterialCommunityIcons
+                    name="medical-bag"
+                    color={'#000'}
+                    size={20}
+                  />
+                </View>
+                <Text>Reason</Text>
+              </View>
+              <Text>{data.reason}</Text>
+            </View>
           </View>
-        )}
+          {/* Grouped wrapper ends here */}
+
+          {data?.acceptedBy?._id && (
+            <>
+              <Text
+                style={{
+                  marginBottom: 10,
+                  fontSize: 20,
+                  fontFamily: Fonts.poppinsBold,
+                }}>
+                Donor Details
+              </Text>
+              <View style={style.reqInfoWrapper}>
+                <View style={style.infoWrapper}>
+                  <Text>Name</Text>
+                </View>
+                <Text>{data.acceptedBy.name}</Text>
+              </View>
+
+              <View style={style.reqInfoWrapper}>
+                <View style={style.infoWrapper}>
+                  <Text>Blood Group</Text>
+                </View>
+                <Text>{data.acceptedBy.bloodGroup}</Text>
+              </View>
+            </>
+          )}
+
+          {data.createdBy._id !== user._id && (
+            <View style={style.buttonContainer}>
+              <TouchableOpacity onPress={handleRefer} style={style.referButton}>
+                <Text style={style.referButtonText}>Refer</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleGetDirection}
+                style={style.getDirection}>
+                <Text style={style.getDirectionText}>Get Directions</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
       </View>
-    </View>
     </ScrollView>
   );
 };
