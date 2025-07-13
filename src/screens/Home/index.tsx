@@ -395,7 +395,6 @@ const Home = () => {
                       <Button
                         onPress={handleConfirmRequest}
                         style={styles.confirmBtn}
-                        disabled={user.bloodReports.length > 0}
                         buttonColor="#9C2A25"
                         labelStyle={{
                           padding: 7,

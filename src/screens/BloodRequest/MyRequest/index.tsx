@@ -18,7 +18,7 @@ const MyRequest = () => {
   return (
     <View>
       <View style={styles.requestHeader}>
-        <Pressable onPress={() => navigation.navigate('ProfileScreen')}>
+        <Pressable onPress={() => navigation.goBack()}>
           <MaterialCommunityIcons name="chevron-left" size={28} color="black" />
         </Pressable>
         <Text style={styles.headerText}>My Requests</Text>
