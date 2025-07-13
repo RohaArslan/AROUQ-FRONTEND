@@ -53,6 +53,7 @@ const styles = StyleSheet.create({
   modalButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    gap: 15,
   },
 
   confirmButton: {

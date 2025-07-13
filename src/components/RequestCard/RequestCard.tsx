@@ -21,6 +21,7 @@ import {useDispatch} from 'react-redux';
 import {clearDonor} from '../../redux/slice/donorSlice';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // add this at the top
 import ErrorToast from '../ErrorToast';
+import {formatISOTime} from '../../utils/format-time';
 
 type RequestCardType = {
   item?: BloodRequest;
@@ -65,7 +66,7 @@ const RequestCard = ({
   🩸 Blood Group: ${bloodGroup}
   🏥 Hospital: ${hospitalName}
   💉 Required: ${numberOfPints} pints
-  🕒 Needed By: ${dateTime}
+  🕒 Needed By: ${formatISOTime(dateTime)}
   
   Download the AROUQ app to help or request more: 
  https://drive.google.com/drive/folders/1Ddhca_8Nxu91_ZzVBHkGMubtljmFpdXe?usp=sharing

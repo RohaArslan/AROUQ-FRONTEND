@@ -61,7 +61,7 @@ const EditBloodRequest = () => {
 
   const handleEditRequest = async (values: z.infer<typeof formSchema>) => {
     try {
-      const data = {_id, amount: Number(values.numberOfPints)};
+      const data = {_id, amount: Math.floor(Number(values.numberOfPints))};
 
       await editRequest(data);
       const updatedRequests = bloodRequest.map(request => {
